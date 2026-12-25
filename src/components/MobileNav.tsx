@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, ListTodo, Dumbbell, Settings, Plus, X, Sparkles, Flame, House } from 'lucide-react';
+import { Home, ListTodo, Dumbbell, Settings, Plus, X, Sparkles, Flame, GraduationCap } from 'lucide-react';
 
 interface MobileNavProps {
   currentView: string;
@@ -23,7 +23,6 @@ export const MobileNav: React.FC<MobileNavProps> = ({
     { id: 'home', label: 'Home', icon: <Home className="w-5 h-5" /> },
     { id: 'tasks', label: 'Tasks', icon: <ListTodo className="w-5 h-5" /> },
     { id: 'fab', label: '', icon: <Plus className="w-6 h-6" /> },
-    { id: 'house', label: 'Kuća', icon: <House className="w-5 h-5" /> },
     { id: 'fitness', label: 'Fitness', icon: <Dumbbell className="w-5 h-5" /> },
     { id: 'settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
   ];
@@ -32,14 +31,20 @@ export const MobileNav: React.FC<MobileNavProps> = ({
     {
       label: 'New Task',
       icon: <ListTodo className="w-4 h-4" />,
-      color: 'bg-[#c8ff00] text-[#0a0a0a]',
+      color: 'bg-[#191817] text-[#f5f2ec] border border-white/[0.1]',
       onClick: () => { onNewTask(); setShowActions(false); },
     },
     {
       label: 'Workout Mode',
       icon: <Flame className="w-4 h-4" />,
-      color: 'bg-orange-500 text-white',
+      color: 'bg-[#c6a667] text-[#14120e]',
       onClick: () => { onLogWorkout(); setShowActions(false); },
+    },
+    {
+      label: 'Study / Fokus',
+      icon: <GraduationCap className="w-4 h-4" />,
+      color: 'bg-[#191817] text-[#f5f2ec] border border-white/[0.1]',
+      onClick: () => { onViewChange('study'); setShowActions(false); },
     },
   ];
 
@@ -72,7 +77,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
       {/* Bottom Nav */}
       <nav
         className={`fixed bottom-0 left-0 right-0 z-50 sm:hidden safe-area-bottom ${
-          isLight ? 'bg-white/95' : 'bg-[#111113]/95'
+          isLight ? 'bg-white/95' : 'bg-[#121110]/95'
         } backdrop-blur-xl`}
         style={{
           boxShadow: isLight
@@ -87,13 +92,10 @@ export const MobileNav: React.FC<MobileNavProps> = ({
                 <button
                   key={tab.id}
                   onClick={() => setShowActions(!showActions)}
-                  className="relative -mt-5 w-14 h-14 rounded-2xl bg-gradient-to-br from-[#c8ff00] to-[#b8f000] flex items-center justify-center shadow-lg active:scale-95 transition-all"
-                  style={{
-                    boxShadow: '0 4px 20px rgba(200, 255, 0, 0.3)',
-                  }}
+                  className="relative -mt-5 w-14 h-14 rounded-2xl bg-[#c6a667] hover:bg-[#d0b078] flex items-center justify-center active:scale-95 transition-all"
                 >
                   <div className={`transition-transform duration-200 ${showActions ? 'rotate-45' : ''}`}>
-                    {showActions ? <X className="w-6 h-6 text-[#0a0a0a]" /> : tab.icon}
+                    {showActions ? <X className="w-6 h-6 text-[#14120e]" /> : tab.icon}
                   </div>
                 </button>
               );
@@ -104,23 +106,16 @@ export const MobileNav: React.FC<MobileNavProps> = ({
               <button
                 key={tab.id}
                 onClick={() => onViewChange(tab.id)}
-                className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl min-w-[52px] transition-all ${
+                className={`flex flex-col items-center gap-1 px-3 py-1.5 rounded-lg min-w-[52px] transition-colors ${
                   isActive
-                    ? isLight
-                      ? 'text-[#c8ff00]'
-                      : 'text-[#c8ff00]'
+                    ? 'text-[#c6a667]'
                     : isLight
                       ? 'text-gray-400'
-                      : 'text-white/30'
+                      : 'text-white/25'
                 }`}
               >
-                <div className={`transition-transform ${isActive ? 'scale-110' : ''}`}>
-                  {tab.icon}
-                </div>
-                <span className="text-[10px] font-medium">{tab.label}</span>
-                {isActive && (
-                  <div className="w-1 h-1 rounded-full bg-[#c8ff00] mt-0.5" />
-                )}
+                {tab.icon}
+                <span className={`text-[10px] ${isActive ? 'font-semibold' : 'font-medium'}`}>{tab.label}</span>
               </button>
             );
           })}

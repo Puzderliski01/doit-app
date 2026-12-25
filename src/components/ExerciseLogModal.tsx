@@ -41,13 +41,13 @@ function MuscleEngagementPreview({ exerciseId, isLight }: { exerciseId: string; 
 
   return (
     <div className="space-y-1">
-      <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+      <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
         Muscle XP Split
       </p>
       <div className="flex flex-wrap gap-1.5">
         {entries.map(([muscle, percent]) => (
           <span key={muscle} className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${
-            isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/10 text-white/60'
+            isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'
           }`}>
             {MUSCLE_GROUP_ICONS[muscle as MuscleGroup]} {MUSCLE_GROUP_LABELS[muscle as MuscleGroup]} {percent}%
           </span>
@@ -291,19 +291,19 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
     return (
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label className={`text-xs font-medium ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+          <label className={`text-xs font-medium ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
             Sets
           </label>
           <button
             onClick={onAddSet}
-            className="text-[11px] font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1"
+            className="text-[11px] font-semibold text-[#c6a667] hover:text-[#c6a667]/70 flex items-center gap-1"
           >
             <Plus className="w-3 h-3" />
             Add Set
           </button>
         </div>
         {isBW && (
-          <p className={`text-[11px] px-1 mb-1 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+          <p className={`text-[11px] px-1 mb-1 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
             Bodyweight — weight optional (weighted vest, etc.)
           </p>
         )}
@@ -319,31 +319,31 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
             >
               <div className={`flex items-center justify-between p-3 rounded-xl ${
                 restRemaining > 10
-                  ? 'bg-blue-500/10 border border-blue-500/20'
-                  : 'bg-amber-500/10 border border-amber-500/20'
+                  ? 'bg-[#6e8ca0]/10 border border-[#6e8ca0]/20'
+                  : 'bg-[#c6a667]/10 border border-[#c6a667]/20'
               }`}>
                 <div className="flex items-center gap-2">
-                  <Timer className={`w-4 h-4 ${restRemaining > 10 ? 'text-blue-400' : 'text-amber-400'}`} />
-                  <span className={`text-xs font-semibold ${restRemaining > 10 ? 'text-blue-400' : 'text-amber-400'}`}>
+                  <Timer className={`w-4 h-4 ${restRemaining > 10 ? 'text-[#6e8ca0]' : 'text-[#c6a667]'}`} />
+                  <span className={`text-xs font-semibold ${restRemaining > 10 ? 'text-[#6e8ca0]' : 'text-[#c6a667]'}`}>
                     Rest Timer
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className={`text-lg font-bold font-mono ${restRemaining > 10 ? 'text-blue-400' : 'text-amber-400'}`}>
+                  <span className={`text-lg font-bold font-mono ${restRemaining > 10 ? 'text-[#6e8ca0]' : 'text-[#c6a667]'}`}>
                     {formatTime(restRemaining)}
                   </span>
-                  <button onClick={stopRestTimer} className={`p-1 rounded-lg ${isLight ? 'text-slate-400 hover:text-red-500' : 'text-white/40 hover:text-red-400'}`}>
+                  <button onClick={stopRestTimer} className={`p-1 rounded-lg ${isLight ? 'text-stone-400 hover:text-[#c24b3e]' : 'text-white/40 hover:text-[#c24b3e]'}`}>
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
               {/* Progress bar */}
-              <div className={`h-1 rounded-full mt-1 overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+              <div className={`h-1 rounded-full mt-1 overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
                 <motion.div
                   initial={{ width: '100%' }}
                   animate={{ width: '0%' }}
                   transition={{ duration: restTimer, ease: 'linear' }}
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400"
+                  className="h-full rounded-full bg-[#6e8ca0]"
                 />
               </div>
             </motion.div>
@@ -358,7 +358,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                 key={secs}
                 onClick={() => startRestTimer(secs)}
                 className={`flex-1 py-1.5 rounded-lg text-[10px] font-semibold transition-all ${
-                  isLight ? 'bg-slate-100 text-slate-500 hover:bg-slate-200' : 'bg-white/5 text-white/40 hover:bg-white/10'
+                  isLight ? 'bg-stone-100 text-stone-500 hover:bg-stone-200' : 'bg-white/5 text-white/40 hover:bg-white/10'
                 }`}
               >
                 {formatTime(secs)} rest
@@ -373,11 +373,11 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
             return (
               <div key={index} className={`flex items-center gap-2 p-2.5 rounded-xl transition-all ${
                 set.completed
-                  ? isLight ? 'bg-green-50/80 border border-green-200/50' : 'bg-green-500/5 border border-green-500/10'
-                  : isLight ? 'bg-slate-50' : 'bg-white/5'
+                  ? isLight ? 'bg-[#7f9c78] border border-[#7f9c78]/30' : 'bg-[#7f9c78]/5 border border-[#7f9c78]/10'
+                  : isLight ? 'bg-stone-50' : 'bg-white/5'
               }`}>
                 <span className={`text-xs font-bold w-6 text-center ${
-                  set.completed ? 'text-green-400' : isLight ? 'text-slate-400' : 'text-white/30'
+                  set.completed ? 'text-[#7f9c78]' : isLight ? 'text-stone-400' : 'text-white/30'
                 }`}>
                   {index + 1}
                 </span>
@@ -388,11 +388,11 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   placeholder="Reps"
                   className={`w-14 rounded-lg px-2 py-1.5 text-xs text-center focus:outline-none ${
                     isLight
-                      ? 'bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                      ? 'bg-white border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                   }`}
                 />
-                <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>×</span>
+                <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>×</span>
                 <input
                   type="number"
                   value={set.weight || ''}
@@ -400,17 +400,17 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   placeholder={isBW ? 'Wt (opt)' : 'Wt'}
                   className={`w-14 rounded-lg px-2 py-1.5 text-xs text-center focus:outline-none ${
                     isLight
-                      ? 'bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                      ? 'bg-white border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                   }`}
                 />
-                <span className={`text-[10px] w-5 font-bold ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                <span className={`text-[10px] w-5 font-bold ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   {defaultWeightUnit}
                 </span>
 
                 {/* Volume per set */}
                 {set.completed && setVolume > 0 && (
-                  <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded ${isLight ? 'bg-slate-100 text-slate-500' : 'bg-white/5 text-white/30'}`}>
+                  <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded ${isLight ? 'bg-stone-100 text-stone-500' : 'bg-white/5 text-white/30'}`}>
                     {setVolume.toLocaleString()}
                   </span>
                 )}
@@ -425,7 +425,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                     onUpdateSet(index, 'reps', String(set.reps));
                   }}
                   className={`p-1 rounded-lg transition-colors ${
-                    isLight ? 'text-slate-300 hover:text-blue-500' : 'text-white/20 hover:text-blue-400'
+                    isLight ? 'text-stone-300 hover:text-[#6e8ca0]' : 'text-white/20 hover:text-[#6e8ca0]'
                   }`}
                   title="Duplicate set"
                 >
@@ -436,9 +436,9 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   onClick={() => onUpdateSet(index, 'completed', !set.completed)}
                   className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all ${
                     set.completed
-                      ? 'bg-green-500 text-white shadow-sm shadow-green-500/30'
+                      ? 'bg-[#7f9c78] text-white shadow-sm'
                       : isLight
-                      ? 'bg-slate-200 text-slate-400 hover:bg-slate-300'
+                      ? 'bg-stone-200 text-stone-400 hover:bg-stone-300'
                       : 'bg-white/10 text-white/30 hover:bg-white/20'
                   }`}
                 >
@@ -448,7 +448,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   <button
                     onClick={() => onRemoveSet(index)}
                     className={`p-1.5 rounded-lg transition-colors ${
-                      isLight ? 'text-slate-400 hover:text-red-500' : 'text-white/30 hover:text-red-400'
+                      isLight ? 'text-stone-400 hover:text-[#c24b3e]' : 'text-white/30 hover:text-[#c24b3e]'
                     }`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -463,26 +463,26 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
   };
 
   return (
-    <div className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 backdrop-blur-md ${
-      isLight ? 'bg-black/40' : 'bg-black/75'
+    <div className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 ${
+      isLight ? 'bg-black/40' : 'bg-black/70'
     }`}>
       <div className={`w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[90vh] overflow-hidden flex flex-col mb-20 sm:mb-0 ${
         isLight
-          ? 'bg-white/80 border border-white/40 text-slate-900 backdrop-blur-3xl shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_40px_rgba(0,0,0,0.12)]'
-          : 'bg-[#121215]/80 border border-white/15 text-white backdrop-blur-3xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_40px_rgba(0,0,0,0.5)]'
+          ? 'bg-white border border-black/[0.06] text-stone-900'
+          : 'bg-[#131211] border border-white/[0.07] text-white'
       }`}>
         {/* Header */}
-        <div className="p-5 border-b flex items-center justify-between shrink-0 backdrop-blur-2xl"
-          style={{ borderColor: isLight ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.1)' }}>
+        <div className="p-5 border-b flex items-center justify-between shrink-0"
+          style={{ borderColor: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.07)' }}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#c6a667] flex items-center justify-center">
               <Dumbbell className="w-5 h-5 text-black" />
             </div>
             <div>
-              <h2 className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <h2 className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 Log Workout
               </h2>
-              <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+              <p className={`text-xs ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
                 {mode === 'single'
                   ? (selectedExercise ? selectedExercise.name : 'Select an exercise')
                   : `${exerciseSlots.length} exercise${exerciseSlots.length !== 1 ? 's' : ''} added`
@@ -498,9 +498,9 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               }}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 mode === 'multi'
-                  ? 'bg-amber-500 text-black'
+                  ? 'bg-[#c6a667] text-black'
                   : isLight
-                  ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                   : 'bg-white/10 text-white/60 hover:bg-white/20'
               }`}
             >
@@ -509,7 +509,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
             </button>
             <button onClick={handleClose}
               className={`p-2 rounded-xl transition-colors ${
-                isLight ? 'bg-slate-100 hover:bg-slate-200 text-slate-400' : 'bg-white/5 hover:bg-white/10 text-white/60'
+                isLight ? 'bg-stone-100 hover:bg-stone-200 text-stone-400' : 'bg-white/5 hover:bg-white/10 text-white/60'
               }`}>
               <X className="w-5 h-5" />
             </button>
@@ -522,7 +522,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
             <>
               <div className="relative">
                 <Search className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
-                  isLight ? 'text-slate-400' : 'text-white/40'
+                  isLight ? 'text-stone-400' : 'text-white/40'
                 }`} />
                 <input
                   type="text"
@@ -531,8 +531,8 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   placeholder="Search exercises..."
                   className={`w-full rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none ${
                     isLight
-                      ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-40'
-                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                      ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                   }`}
                 />
               </div>
@@ -551,7 +551,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                 ).map(([group, exercises]) => (
                   <div key={group}>
                     <div className={`flex items-center gap-2 px-2 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${
-                      isLight ? 'text-slate-400' : 'text-white/30'
+                      isLight ? 'text-stone-400' : 'text-white/30'
                     }`}>
                       <span>{MUSCLE_GROUP_ICONS[group as MuscleGroup]}</span>
                       <span>{MUSCLE_GROUP_LABELS[group as MuscleGroup]}</span>
@@ -565,7 +565,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                         }
                         className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-colors ${
                           isLight
-                            ? 'hover:bg-slate-50 text-slate-700'
+                            ? 'hover:bg-stone-50 text-stone-700'
                             : 'hover:bg-white/5 text-white/80'
                         }`}
                       >
@@ -575,7 +575,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   </div>
                 ))}
                 {searchResults.length === 0 && (
-                  <p className={`text-center py-8 text-sm ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                  <p className={`text-center py-8 text-sm ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                     No exercises found
                   </p>
                 )}
@@ -584,7 +584,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               {mode === 'multi' && exerciseSlots.length > 0 && (
                 <button
                   onClick={() => setShowExerciseList(false)}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.99] transition-all"
+                  className="w-full py-3 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] font-semibold text-sm active:scale-[0.99] transition-all"
                 >
                   Done Adding ({exerciseSlots.length} exercises)
                 </button>
@@ -596,7 +596,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               <button
                 onClick={() => setShowExerciseList(true)}
                 className={`text-xs font-medium flex items-center gap-1 ${
-                  isLight ? 'text-amber-600 hover:text-amber-700' : 'text-amber-400 hover:text-amber-300'
+                  isLight ? 'text-[#7a6233] hover:text-[#7a6233]' : 'text-[#c6a667] hover:text-[#c6a667]/70'
                 }`}
               >
                 <ChevronDown className="w-3 h-3 rotate-90" />
@@ -604,7 +604,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               </button>
 
               <div>
-                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                   Date
                 </label>
                 <input
@@ -613,8 +613,8 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   onChange={(e) => setDate(e.target.value)}
                   className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none ${
                     isLight
-                      ? 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-amber-400'
-                      : 'bg-white/5 border border-white/10 text-white focus:border-amber-500'
+                      ? 'bg-stone-50 border border-stone-200 text-stone-900 focus:border-[#c6a667]'
+                      : 'bg-white/5 border border-white/10 text-white focus:border-[#c6a667]'
                   }`}
                 />
               </div>
@@ -639,7 +639,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               )}
 
               <div>
-                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                   Notes (optional)
                 </label>
                 <textarea
@@ -649,15 +649,15 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   rows={2}
                   className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none resize-none ${
                     isLight
-                      ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                      ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                   }`}
                 />
               </div>
 
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                     Duration (min)
                   </label>
                   <input
@@ -669,13 +669,13 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                     max="300"
                     className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none ${
                       isLight
-                        ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                     }`}
                   />
                 </div>
                 <div className="flex-1">
-                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                     Mood
                   </label>
                   <div className="flex gap-1">
@@ -692,8 +692,8 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                         title={m.label}
                         className={`flex-1 py-2 rounded-lg text-base transition-all ${
                           mood === m.value
-                            ? 'bg-amber-500/20 ring-1 ring-amber-500 scale-110'
-                            : isLight ? 'bg-slate-50 hover:bg-slate-100' : 'bg-white/5 hover:bg-white/10'
+                            ? 'bg-[#c6a667]/20 ring-1 ring-[#c6a667] scale-110'
+                            : isLight ? 'bg-stone-50 hover:bg-stone-100' : 'bg-white/5 hover:bg-white/10'
                         }`}
                       >
                         {m.emoji}
@@ -704,20 +704,20 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               </div>
 
               <div className={`p-3 rounded-xl space-y-2 ${
-                isLight ? 'bg-amber-50 border border-amber-200' : 'bg-amber-500/10 border border-amber-500/20'
+                isLight ? 'bg-[#c6a667]/[0.06] border border-[#c6a667]/30' : 'bg-[#c6a667]/10 border border-[#c6a667]/20'
               }`}>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className={`text-xs font-medium ${isLight ? 'text-slate-700' : 'text-white/80'}`}>
+                    <p className={`text-xs font-medium ${isLight ? 'text-stone-700' : 'text-white/80'}`}>
                       Volume: {isBodyweightExercise(selectedExercise?.id || '') && calculateTotalVolume(sets) === 0
                         ? `${sets.filter((s) => s.completed).reduce((sum, s) => sum + s.reps, 0)} reps`
                         : `${calculateTotalVolume(sets)} ${defaultWeightUnit}`}
                     </p>
-                    <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+                    <p className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
                       {totalCompletedSets} sets completed
                     </p>
                   </div>
-                  <div className="flex items-center gap-1 text-amber-400">
+                  <div className="flex items-center gap-1 text-[#c6a667]">
                     <Zap className="w-3.5 h-3.5" />
                     <span className="text-xs font-bold">+{totalXP} XP</span>
                   </div>
@@ -733,7 +733,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               <button
                 onClick={() => setShowExerciseList(true)}
                 className={`text-xs font-medium flex items-center gap-1 ${
-                  isLight ? 'text-amber-600 hover:text-amber-700' : 'text-amber-400 hover:text-amber-300'
+                  isLight ? 'text-[#7a6233] hover:text-[#7a6233]' : 'text-[#c6a667] hover:text-[#c6a667]/70'
                 }`}
               >
                 <Plus className="w-3 h-3" />
@@ -741,7 +741,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               </button>
 
               <div>
-                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                   Date
                 </label>
                 <input
@@ -750,15 +750,15 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                   onChange={(e) => setDate(e.target.value)}
                   className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none ${
                     isLight
-                      ? 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-amber-400'
-                      : 'bg-white/5 border border-white/10 text-white focus:border-amber-500'
+                      ? 'bg-stone-50 border border-stone-200 text-stone-900 focus:border-[#c6a667]'
+                      : 'bg-white/5 border border-white/10 text-white focus:border-[#c6a667]'
                   }`}
                 />
               </div>
 
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                     Duration (min)
                   </label>
                   <input
@@ -770,13 +770,13 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                     max="300"
                     className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none ${
                       isLight
-                        ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                     }`}
                   />
                 </div>
                 <div className="flex-1">
-                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                     Mood
                   </label>
                   <div className="flex gap-1">
@@ -793,8 +793,8 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                         title={m.label}
                         className={`flex-1 py-2 rounded-lg text-base transition-all ${
                           mood === m.value
-                            ? 'bg-amber-500/20 ring-1 ring-amber-500 scale-110'
-                            : isLight ? 'bg-slate-50 hover:bg-slate-100' : 'bg-white/5 hover:bg-white/10'
+                            ? 'bg-[#c6a667]/20 ring-1 ring-[#c6a667] scale-110'
+                            : isLight ? 'bg-stone-50 hover:bg-stone-100' : 'bg-white/5 hover:bg-white/10'
                         }`}
                       >
                         {m.emoji}
@@ -816,29 +816,29 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                       layout
                       className={`rounded-xl border overflow-hidden ${
                         isOpen
-                          ? isLight ? 'border-amber-300 shadow-sm' : 'border-amber-500/20'
-                          : isLight ? 'border-slate-200' : 'border-white/10'
+                          ? isLight ? 'border-[#c6a667]/70 shadow-sm' : 'border-[#c6a667]/20'
+                          : isLight ? 'border-stone-200' : 'border-white/10'
                       }`}
                     >
                       <button
                         onClick={() => setActiveSlotIndex(isOpen ? null : idx)}
                         className={`w-full flex items-center justify-between px-3 py-3 text-sm font-medium transition-colors ${
                           isOpen
-                            ? isLight ? 'bg-amber-50/80 text-slate-800' : 'bg-amber-500/5 text-white/90'
-                            : isLight ? 'bg-slate-50 text-slate-800' : 'bg-white/5 text-white/80'
+                            ? isLight ? 'bg-[#c6a667] text-stone-800' : 'bg-[#c6a667]/5 text-white/90'
+                            : isLight ? 'bg-stone-50 text-stone-800' : 'bg-white/5 text-white/80'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <span className={`w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-bold ${
                             completedInSlot === totalInSlot && completedInSlot > 0
-                              ? 'bg-green-500 text-white'
-                              : isLight ? 'bg-slate-200 text-slate-500' : 'bg-white/10 text-white/40'
+                              ? 'bg-[#7f9c78] text-white'
+                              : isLight ? 'bg-stone-200 text-stone-500' : 'bg-white/10 text-white/40'
                           }`}>
                             {completedInSlot === totalInSlot && completedInSlot > 0 ? '✓' : idx + 1}
                           </span>
                           <div className="text-left">
                             <span className="block">{slot.exercise.name}</span>
-                            <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                            <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                               {MUSCLE_GROUP_ICONS[slot.exercise.muscleGroup]} {completedInSlot}/{totalInSlot} sets
                               {slotVolume > 0 && ` · ${slotVolume.toLocaleString()} ${defaultWeightUnit}`}
                             </span>
@@ -848,13 +848,13 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                           <button
                             onClick={(e) => { e.stopPropagation(); handleRemoveSlot(idx); }}
                             className={`p-1.5 rounded-lg transition-colors ${
-                              isLight ? 'text-slate-400 hover:text-red-500 hover:bg-red-50' : 'text-white/30 hover:text-red-400 hover:bg-red-500/10'
+                              isLight ? 'text-stone-400 hover:text-[#c24b3e] hover:bg-[#c24b3e]/[0.06]' : 'text-white/30 hover:text-[#c24b3e] hover:bg-[#c24b3e]/10'
                             }`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                           <motion.div animate={{ rotate: isOpen ? 180 : 0 }}>
-                            <ChevronDown className={`w-4 h-4 ${isLight ? 'text-slate-400' : 'text-white/30'}`} />
+                            <ChevronDown className={`w-4 h-4 ${isLight ? 'text-stone-400' : 'text-white/30'}`} />
                           </motion.div>
                         </div>
                       </button>
@@ -867,7 +867,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                             transition={{ duration: 0.2 }}
                             className="overflow-hidden"
                           >
-                            <div className={`p-3 space-y-3 ${isLight ? 'bg-white' : 'bg-[#121215]'}`}>
+                            <div className={`p-3 space-y-3 ${isLight ? 'bg-white' : 'bg-[#131211]'}`}>
                               {renderSetsUI(
                                 slot.exercise,
                                 slot.sets,
@@ -894,8 +894,8 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
                                   placeholder="Notes (optional)"
                                   className={`w-full rounded-lg px-3 py-1.5 text-xs focus:outline-none ${
                                     isLight
-                                      ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                                      ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                                      : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                                   }`}
                                 />
                               </div>
@@ -910,24 +910,24 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
               </div>
 
               {exerciseSlots.length === 0 && (
-                <div className={`text-center py-8 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-                  <Dumbbell className={`w-8 h-8 mx-auto mb-2 ${isLight ? 'text-slate-300' : 'text-white/20'}`} />
-                  <p className={`text-sm ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                <div className={`text-center py-8 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+                  <Dumbbell className={`w-8 h-8 mx-auto mb-2 ${isLight ? 'text-stone-300' : 'text-white/20'}`} />
+                  <p className={`text-sm ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                     Tap "Add Exercise" to start building your workout
                   </p>
                 </div>
               )}
 
               <div className={`p-3 rounded-xl space-y-2 ${
-                isLight ? 'bg-amber-50 border border-amber-200' : 'bg-amber-500/10 border border-amber-500/20'
+                isLight ? 'bg-[#c6a667]/[0.06] border border-[#c6a667]/30' : 'bg-[#c6a667]/10 border border-[#c6a667]/20'
               }`}>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className={`text-xs font-medium ${isLight ? 'text-slate-700' : 'text-white/80'}`}>
+                    <p className={`text-xs font-medium ${isLight ? 'text-stone-700' : 'text-white/80'}`}>
                       {exerciseSlots.length} exercise{exerciseSlots.length !== 1 ? 's' : ''} · {totalCompletedSets} sets
                     </p>
                   </div>
-                  <div className="flex items-center gap-1 text-amber-400">
+                  <div className="flex items-center gap-1 text-[#c6a667]">
                     <Zap className="w-3.5 h-3.5" />
                     <span className="text-xs font-bold">+{totalXP} XP</span>
                   </div>
@@ -944,18 +944,18 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
             {/* Summary bar */}
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <span className={`text-[10px] font-semibold ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                <span className={`text-[10px] font-semibold ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   {totalCompletedSets} sets done
                 </span>
-                <span className={`text-[10px] ${isLight ? 'text-slate-300' : 'text-white/15'}`}>·</span>
-                <span className={`text-[10px] font-semibold ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                <span className={`text-[10px] ${isLight ? 'text-stone-300' : 'text-white/15'}`}>·</span>
+                <span className={`text-[10px] font-semibold ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   {calculateTotalVolume(mode === 'multi'
                     ? exerciseSlots.reduce((all, s) => [...all, ...s.sets], [] as ExerciseSet[])
                     : sets
                   ).toLocaleString()} {defaultWeightUnit} vol
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-amber-400">
+              <div className="flex items-center gap-1 text-[#c6a667]">
                 <Zap className="w-3 h-3" />
                 <span className="text-[10px] font-bold">+{totalXP} XP</span>
               </div>
@@ -963,7 +963,7 @@ export const ExerciseLogModal: React.FC<ExerciseLogModalProps> = ({
             <button
               onClick={mode === 'single' ? handleSaveSingle : handleSaveMulti}
               disabled={!hasCompleted}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.99] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full py-3.5 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] font-semibold text-sm active:scale-[0.99] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {mode === 'single' ? 'Save Workout' : `Save Workout (${exerciseSlots.filter((s) => s.sets.some((s) => s.completed)).length} exercises)`}
             </button>

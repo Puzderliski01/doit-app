@@ -28,7 +28,7 @@ export const TaskViewSwitcher: React.FC<TaskViewSwitcherProps> = ({
   return (
     <div className="flex items-center gap-2">
       {/* View Mode Tabs */}
-      <div className={`flex gap-0.5 p-0.5 rounded-lg ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+      <div className={`flex gap-0.5 p-0.5 rounded-lg ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
         {VIEW_OPTIONS.map((opt) => (
           <button
             key={opt.id}
@@ -36,10 +36,10 @@ export const TaskViewSwitcher: React.FC<TaskViewSwitcherProps> = ({
             className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[10px] font-medium transition-all ${
               view === opt.id
                 ? isLight
-                  ? 'bg-white text-amber-600 shadow-sm'
-                  : 'bg-white/10 text-amber-400'
+                  ? 'bg-white text-[#7a6233] shadow-sm'
+                  : 'bg-white/10 text-[#c6a667]'
                 : isLight
-                  ? 'text-slate-500 hover:text-slate-700'
+                  ? 'text-stone-500 hover:text-stone-700'
                   : 'text-white/40 hover:text-white/60'
             }`}
           >
@@ -53,7 +53,7 @@ export const TaskViewSwitcher: React.FC<TaskViewSwitcherProps> = ({
       <button
         onClick={onShowStats}
         className={`p-1.5 rounded-lg transition-colors ${
-          isLight ? 'text-slate-400 hover:text-blue-500 hover:bg-blue-50' : 'text-white/30 hover:text-blue-400 hover:bg-blue-500/10'
+          isLight ? 'text-stone-400 hover:text-[#7a6233] hover:bg-[#c6a667]/10' : 'text-white/30 hover:text-[#c6a667] hover:bg-[#c6a667]/10'
         }`}
         title="Task Statistics"
       >
@@ -64,7 +64,7 @@ export const TaskViewSwitcher: React.FC<TaskViewSwitcherProps> = ({
       <button
         onClick={onShowTemplates}
         className={`p-1.5 rounded-lg transition-colors ${
-          isLight ? 'text-slate-400 hover:text-amber-500 hover:bg-amber-50' : 'text-white/30 hover:text-amber-400 hover:bg-amber-500/10'
+          isLight ? 'text-stone-400 hover:text-[#c6a667] hover:bg-[#c6a667]/[0.08]' : 'text-white/30 hover:text-[#c6a667] hover:bg-[#c6a667]/10'
         }`}
         title="Task Templates"
       >

@@ -70,7 +70,7 @@ export const TrainerProfile: React.FC<TrainerProfileProps> = ({
 
         {/* Chat button */}
         <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-neon-400 flex items-center justify-center">
-          <MessageSquare className="w-5 h-5 text-[#0a0a0a]" />
+          <MessageSquare className="w-5 h-5 text-[#0b0a09]" />
         </button>
       </div>
 

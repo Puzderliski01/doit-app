@@ -36,9 +36,9 @@ export const GetReadyScreen: React.FC<GetReadyScreenProps> = ({
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center z-[60] overflow-hidden">
       {/* Animated background */}
-      <div className="absolute inset-0 bg-[#0a0a0a]">
+      <div className="absolute inset-0 bg-[#0b0a09]">
         <motion.div
-          className="absolute inset-0 bg-[#c8ff00]"
+          className="absolute inset-0 bg-[#c6a667]"
           initial={{ clipPath: 'circle(0% at 50% 50%)' }}
           animate={{ clipPath: 'circle(150% at 50% 50%)' }}
           transition={{ duration: 1.5, ease: 'easeInOut' }}
@@ -56,7 +56,7 @@ export const GetReadyScreen: React.FC<GetReadyScreenProps> = ({
               exit={{ scale: 2, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 15 }}
             >
-              <h1 className="text-7xl sm:text-9xl font-black text-[#0a0a0a] tracking-tighter">
+              <h1 className="text-7xl sm:text-9xl font-black text-[#0b0a09] tracking-tighter">
                 GO!
               </h1>
             </motion.div>
@@ -68,7 +68,7 @@ export const GetReadyScreen: React.FC<GetReadyScreenProps> = ({
               exit={{ scale: 1.5, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 15 }}
             >
-              <h1 className="text-8xl sm:text-9xl font-black text-[#0a0a0a] tracking-tighter">
+              <h1 className="text-8xl sm:text-9xl font-black text-[#0b0a09] tracking-tighter">
                 {count}
               </h1>
             </motion.div>
@@ -79,7 +79,7 @@ export const GetReadyScreen: React.FC<GetReadyScreenProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-[#0a0a0a]/60 text-sm font-bold uppercase tracking-widest mt-4"
+          className="text-[#0b0a09]/60 text-sm font-bold uppercase tracking-widest mt-4"
         >
           Get Ready
         </motion.p>
@@ -89,7 +89,7 @@ export const GetReadyScreen: React.FC<GetReadyScreenProps> = ({
       {[1, 2, 3].map(i => (
         <motion.div
           key={i}
-          className="absolute rounded-full border-2 border-[#0a0a0a]/10"
+          className="absolute rounded-full border-2 border-[#0b0a09]/10"
           initial={{ width: 100, height: 100, opacity: 0.5 }}
           animate={{
             width: [100, 400],

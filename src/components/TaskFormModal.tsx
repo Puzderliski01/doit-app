@@ -4,17 +4,9 @@ import {
   X,
   Flag,
   Calendar,
-  Clock,
-  Repeat,
-  Folder,
   ListPlus,
-  Tag,
-  Mail,
   Trash2,
   Check,
-  Sparkles,
-  Layers,
-  AlertTriangle,
   Plus,
   ChevronLeft,
   ChevronRight,
@@ -42,14 +34,14 @@ const STEPS = [
   { id: 'extras', label: 'Extras', icon: <ListPlus className="w-3.5 h-3.5" /> },
 ];
 
-const PRIORITY_OPTIONS: { value: Priority; label: string; desc: string; color: string; glow: string }[] = [
-  { value: 'urgent', label: 'Urgent', desc: 'Drop everything', color: '#ef4444', glow: 'shadow-[0_0_20px_rgba(239,68,68,0.25)]' },
-  { value: 'high', label: 'High', desc: 'Important & time-sensitive', color: '#f97316', glow: 'shadow-[0_0_20px_rgba(249,115,22,0.25)]' },
-  { value: 'medium', label: 'Medium', desc: 'Standard importance', color: '#3b82f6', glow: 'shadow-[0_0_20px_rgba(59,130,246,0.25)]' },
-  { value: 'low', label: 'Low', desc: 'Do when possible', color: '#22c55e', glow: 'shadow-[0_0_20px_rgba(34,197,94,0.25)]' },
+const PRIORITY_OPTIONS: { value: Priority; label: string; desc: string; color: string }[] = [
+  { value: 'urgent', label: 'Urgent', desc: 'Drop everything', color: '#c24b3e' },
+  { value: 'high', label: 'High', desc: 'Important & time-sensitive', color: '#c67a2e' },
+  { value: 'medium', label: 'Medium', desc: 'Standard importance', color: '#6e8ca0' },
+  { value: 'low', label: 'Low', desc: 'Do when possible', color: '#7f9c78' },
 ];
 
-const CATEGORY_COLORS = ['#f59e0b','#10b981','#ec4899','#38bdf8','#8b5cf6','#f97316','#06b6d4','#ef4444','#84cc16','#6366f1'];
+const CATEGORY_COLORS = ['#c6a667','#7f9c78','#6e8ca0','#a56a8c','#b3563e','#8a6d33','#5f7c58','#a83a2e','#96793f','#52707f'];
 
 export const TaskFormModal: React.FC<TaskFormModalProps> = ({
   isOpen,
@@ -76,7 +68,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
   const [tagsInput, setTagsInput] = useState('');
   const [showCategoryForm, setShowCategoryForm] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
-  const [newCategoryColor, setNewCategoryColor] = useState('#f59e0b');
+  const [newCategoryColor, setNewCategoryColor] = useState('#c6a667');
   const [reminderEmail, setReminderEmail] = useState('');
   const [reminderMinutesBefore, setReminderMinutesBefore] = useState(30);
 
@@ -185,43 +177,34 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/80 backdrop-blur-xl">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/70">
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 15 }}
+        initial={{ opacity: 0, scale: 0.97, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 15 }}
-        className={`w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl border shadow-2xl overflow-hidden mb-20 sm:mb-8 backdrop-blur-3xl max-h-[85vh] flex flex-col ${
+        exit={{ opacity: 0, scale: 0.97, y: 12 }}
+        className={`w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl border overflow-hidden mb-20 sm:mb-8 max-h-[85vh] flex flex-col ${
           isLight
-            ? 'bg-white/90 border-white/40 text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_40px_rgba(0,0,0,0.12)]'
-            : 'bg-[#0a0a0c]/90 border-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_40px_rgba(0,0,0,0.5)]'
+            ? 'bg-white border-black/[0.06] text-gray-900'
+            : 'bg-[#121110] border-white/[0.08] text-white'
         }`}
       >
         {/* Mobile drag handle */}
         <div className="sm:hidden flex justify-center pt-3 pb-1">
-          <div className={`w-10 h-1 rounded-full ${isLight ? 'bg-slate-300' : 'bg-white/20'}`} />
+          <div className={`w-10 h-1 rounded-full ${isLight ? 'bg-stone-300' : 'bg-white/20'}`} />
         </div>
 
         {/* Header with Step Indicator */}
-        <div className={`px-5 sm:px-6 py-4 border-b backdrop-blur-2xl ${
-          isLight ? 'border-gray-100 bg-white/60' : 'border-white/[0.06] bg-white/[0.02]'
+        <div className={`px-5 sm:px-6 py-4 border-b ${
+          isLight ? 'border-black/[0.06]' : 'border-white/[0.06]'
         }`}>
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-3">
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                isLight
-                  ? 'bg-[#c8ff00]/15 text-[#7da300]'
-                  : 'bg-[#c8ff00]/10 text-[#c8ff00]'
-              }`}>
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className={`text-base font-bold tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
-                  {initialTask ? 'Edit Task' : 'New Task'}
-                </h2>
-                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
-                  Step {step + 1} of {STEPS.length}: {STEPS[step].label}
-                </p>
-              </div>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className={`font-heading text-lg font-medium tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
+                {initialTask ? 'Edit Task' : 'New Task'}
+              </h2>
+              <p className={`text-[10px] font-medium uppercase tracking-[0.14em] mt-0.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
+                Step {step + 1} of {STEPS.length} · {STEPS[step].label}
+              </p>
             </div>
             <button
               onClick={() => { haptic.lightTap(); onClose(); }}
@@ -245,16 +228,16 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                   type="button"
                   onClick={() => { if (isClickable) { haptic.lightTap(); setStep(i); } }}
                   disabled={!isClickable}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all ${
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-[10px] font-semibold uppercase tracking-[0.1em] transition-all ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#c8ff00] to-[#b8f000] text-[#0a0a0a] shadow-[0_2px_12px_rgba(200,255,0,0.3)]'
+                      ? 'bg-[#c6a667] text-[#14120e]'
                       : isCompleted
                         ? isLight
-                          ? 'bg-[#c8ff00]/15 text-[#6b8a00] border border-[#c8ff00]/30'
-                          : 'bg-[#c8ff00]/10 text-[#c8ff00] border border-[#c8ff00]/20'
+                          ? 'bg-[#c6a667]/10 text-[#7a6233] border border-[#c6a667]/30'
+                          : 'bg-[#c6a667]/[0.07] text-[#c6a667] border border-[#c6a667]/20'
                         : isLight
-                          ? 'bg-gray-100 text-gray-400 border border-gray-200'
-                          : 'bg-white/[0.04] text-white/25 border border-white/[0.06]'
+                          ? 'bg-black/[0.03] text-gray-400 border border-black/[0.06]'
+                          : 'bg-white/[0.02] text-white/25 border border-white/[0.06]'
                   } ${isClickable ? 'cursor-pointer active:scale-95' : 'cursor-not-allowed opacity-50'}`}
                 >
                   {isCompleted ? (
@@ -284,8 +267,8 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                 className="p-5 sm:p-6 space-y-5"
               >
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
-                    Task Title <span className="text-red-400">*</span>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                    Task Title <span className="text-[#c24b3e]">*</span>
                   </label>
                   <input
                     id="input-task-title"
@@ -295,15 +278,15 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="What needs to be done?"
                     autoFocus
-                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 transition-all ${
+                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 transition-all ${
                       isLight
-                        ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c8ff00]/50'
+                        ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c6a667]/50'
                         : 'border-white/[0.08] bg-white/[0.03] text-white placeholder:text-white/25'
                     }`}
                   />
                 </div>
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                     Description
                   </label>
                   <textarea
@@ -311,9 +294,9 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Add context, notes, or details..."
-                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 transition-all resize-none ${
+                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 transition-all resize-none ${
                       isLight
-                        ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c8ff00]/50'
+                        ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c6a667]/50'
                         : 'border-white/[0.08] bg-white/[0.03] text-white placeholder:text-white/25'
                     }`}
                   />
@@ -331,7 +314,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                 className="p-5 sm:p-6 space-y-5"
               >
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-3 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-3 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                     Priority Level
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -340,19 +323,20 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                         key={opt.value}
                         type="button"
                         onClick={() => { haptic.lightTap(); setPriority(opt.value); }}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                           priority === opt.value
-                            ? `${opt.glow} border-2`
+                            ? isLight
+                              ? 'border-[#c6a667]/60 bg-[#c6a667]/[0.06]'
+                              : 'border-[#c6a667]/40 bg-[#c6a667]/[0.06]'
                             : isLight
-                              ? 'border-gray-200 bg-gray-50 hover:bg-gray-100'
-                              : 'border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06]'
+                              ? 'border-black/[0.06] bg-black/[0.015] hover:bg-black/[0.03]'
+                              : 'border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.05]'
                         }`}
-                        style={priority === opt.value ? { backgroundColor: opt.color + '15', borderColor: opt.color } : undefined}
                       >
                         <div className="flex items-center gap-2.5">
                           <div
-                            className="w-3.5 h-3.5 rounded-full shrink-0"
-                            style={{ backgroundColor: opt.color, boxShadow: priority === opt.value ? `0 0 10px ${opt.color}50` : 'none' }}
+                            className="w-3 h-3 rounded-full shrink-0"
+                            style={{ backgroundColor: opt.color, opacity: priority === opt.value ? 1 : 0.55 }}
                           />
                           <div>
                             <p className={`text-sm font-bold ${isLight ? 'text-gray-900' : 'text-white'}`}>{opt.label}</p>
@@ -365,7 +349,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                 </div>
 
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-3 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-3 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                     Category
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -402,7 +386,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                         placeholder="Category name..."
                         value={newCategoryName}
                         onChange={(e) => setNewCategoryName(e.target.value)}
-                        className={`w-full px-3 py-2 rounded-lg border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 mb-2 ${
+                        className={`w-full px-3 py-2 rounded-lg border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 mb-2 ${
                           isLight ? 'border-gray-200 bg-white text-gray-900' : 'border-white/[0.08] bg-white/[0.03] text-white'
                         }`}
                       />
@@ -432,7 +416,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                             setShowCategoryForm(false);
                             haptic.mediumClick();
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-[#c8ff00] text-[#0a0a0a] text-xs font-bold cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-[#c6a667] text-[#0b0a09] text-xs font-bold cursor-pointer"
                         >
                           Create
                         </button>
@@ -461,22 +445,22 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
               >
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                    <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                       Deadline
                     </label>
                     <input
                       type="datetime-local"
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
-                      className={`w-full px-3 py-2.5 rounded-xl border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 ${
+                      className={`w-full px-3 py-2.5 rounded-xl border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 ${
                         isLight
-                          ? 'border-gray-200 bg-gray-50 text-gray-900 focus:border-[#c8ff00]/50'
+                          ? 'border-gray-200 bg-gray-50 text-gray-900 focus:border-[#c6a667]/50'
                           : 'border-white/[0.08] bg-white/[0.03] text-white'
                       }`}
                     />
                   </div>
                   <div>
-                    <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                    <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                       Est. Focus
                     </label>
                     <div className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border ${isLight ? 'border-gray-200 bg-gray-50' : 'border-white/[0.08] bg-white/[0.03]'}`}>
@@ -495,7 +479,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                 </div>
 
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                     Recurring
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -511,10 +495,10 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => { haptic.lightTap(); setRecurringType(item.id as RecurringType); }}
-                        className={`py-2 px-2 rounded-xl text-[11px] font-semibold transition-all cursor-pointer ${
+                        className={`py-2 px-2 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                           recurringType === item.id
-                            ? 'bg-[#c8ff00] text-[#0a0a0a] shadow-[0_0_10px_rgba(200,255,0,0.25)]'
-                            : isLight ? 'bg-gray-50 border border-gray-200 text-gray-600 hover:bg-gray-100' : 'bg-white/[0.04] border border-white/[0.08] text-white/50 hover:text-white/70'
+                            ? 'bg-[#c6a667] text-[#14120e]'
+                            : isLight ? 'bg-black/[0.02] border border-black/[0.06] text-gray-600 hover:bg-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.07] text-white/50 hover:text-white/70'
                         }`}
                       >
                         {item.label}
@@ -530,7 +514,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                         max={365}
                         value={customDays}
                         onChange={(e) => setCustomDays(Number(e.target.value))}
-                        className={`w-14 px-2 py-1 rounded-lg border text-center text-xs font-bold text-[#c8ff00] ${
+                        className={`w-14 px-2 py-1 rounded-lg border text-center text-xs font-bold text-[#c6a667] ${
                           isLight ? 'bg-gray-50 border-gray-200' : 'bg-white/[0.06] border-white/[0.1]'
                         }`}
                       />
@@ -552,7 +536,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
               >
                 {/* Subtasks */}
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                     Subtasks ({subtasks.length})
                   </label>
                   <div className="flex items-center gap-2 mb-2">
@@ -562,9 +546,9 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                       onChange={(e) => setNewSubtaskTitle(e.target.value)}
                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddSubtask(); } }}
                       placeholder="Add subtask..."
-                      className={`flex-1 px-3 py-2 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 ${
+                      className={`flex-1 px-3 py-2 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 ${
                         isLight
-                          ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c8ff00]/50'
+                          ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c6a667]/50'
                           : 'border-white/[0.08] bg-white/[0.03] text-white placeholder:text-white/25'
                       }`}
                     />
@@ -590,7 +574,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                             className="flex items-center gap-2 flex-1 text-left cursor-pointer"
                           >
                             <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center border ${
-                              st.completed ? 'bg-[#22c55e] border-[#22c55e] text-white' : isLight ? 'border-gray-300' : 'border-white/20'
+                              st.completed ? 'bg-[#c6a667] border-[#c6a667] text-[#14120e]' : isLight ? 'border-black/15' : 'border-white/20'
                             }`}>
                               {st.completed && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                             </div>
@@ -600,7 +584,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                                 : isLight ? 'text-gray-700' : 'text-white/80'
                             }`}>{st.title}</span>
                           </button>
-                          <button type="button" onClick={() => handleRemoveSubtask(st.id)} className={`p-0.5 cursor-pointer ${isLight ? 'text-gray-300 hover:text-red-400' : 'text-white/20 hover:text-red-400'}`}>
+                          <button type="button" onClick={() => handleRemoveSubtask(st.id)} className={`p-0.5 cursor-pointer ${isLight ? 'text-gray-300 hover:text-[#a83a2e]' : 'text-white/20 hover:text-[#c24b3e]'}`}>
                             <Trash2 className="w-3 h-3" />
                           </button>
                         </div>
@@ -611,7 +595,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
 
                 {/* Tags */}
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                     Tags
                   </label>
                   <input
@@ -619,9 +603,9 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                     value={tagsInput}
                     onChange={(e) => setTagsInput(e.target.value)}
                     placeholder="Comma separated (e.g. work, urgent, api)"
-                    className={`w-full px-3 py-2 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 ${
+                    className={`w-full px-3 py-2 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 ${
                       isLight
-                        ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c8ff00]/50'
+                        ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c6a667]/50'
                         : 'border-white/[0.08] bg-white/[0.03] text-white placeholder:text-white/25'
                     }`}
                   />
@@ -629,7 +613,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
 
                 {/* Email Reminder */}
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
+                  <label className={`block text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 ${isLight ? 'text-gray-600' : 'text-white/60'}`}>
                     Email Reminder
                   </label>
                   <div className="flex gap-2">
@@ -638,9 +622,9 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                       value={reminderEmail}
                       onChange={(e) => setReminderEmail(e.target.value)}
                       placeholder="Email address"
-                      className={`flex-1 px-3 py-2 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 ${
+                      className={`flex-1 px-3 py-2 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 ${
                         isLight
-                          ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c8ff00]/50'
+                          ? 'border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-[#c6a667]/50'
                           : 'border-white/[0.08] bg-white/[0.03] text-white placeholder:text-white/25'
                       }`}
                     />
@@ -664,8 +648,8 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
           </AnimatePresence>
 
           {/* Footer Navigation */}
-          <div className={`px-5 sm:px-6 py-4 border-t flex items-center justify-between backdrop-blur-2xl ${
-            isLight ? 'bg-white/80 border-gray-100' : 'bg-[#0a0a0c]/80 border-white/[0.06]'
+          <div className={`px-5 sm:px-6 py-4 border-t flex items-center justify-between ${
+            isLight ? 'bg-white border-black/[0.06]' : 'bg-[#121110] border-white/[0.06]'
           }`}>
             <button
               type="button"
@@ -683,7 +667,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
                 type="button"
                 onClick={() => { if (canGoNext()) { haptic.lightTap(); setStep(step + 1); } }}
                 disabled={!canGoNext()}
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#c8ff00] text-[#0a0a0a] font-bold text-xs shadow-[0_2px_10px_rgba(200,255,0,0.25)] active:scale-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#c6a667] text-[#14120e] font-semibold text-xs active:scale-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
               >
                 Next
                 <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -692,7 +676,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
               <button
                 id="btn-save-task"
                 type="submit"
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#c8ff00] to-[#b8f000] text-[#0a0a0a] font-bold text-xs shadow-[0_2px_12px_rgba(200,255,0,0.3)] active:scale-95 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#c6a667] text-[#14120e] font-semibold text-xs active:scale-95 transition-all cursor-pointer"
               >
                 <Check className="w-4 h-4 stroke-[3]" />
                 {initialTask ? 'Save Changes' : 'Create Task'}

@@ -125,19 +125,19 @@ export const ExercisePickerScreen: React.FC<ExercisePickerScreenProps> = ({
 
   return (
     <div className={`exercise-picker-fullscreen ${
-      isLight ? 'bg-white' : 'bg-[#0a0a0a]'
+      isLight ? 'bg-white' : 'bg-[#14120e]'
     }`}>
       {/* Header */}
-      <div className={`sticky top-0 z-10 backdrop-blur-xl border-b ${
+      <div className={`sticky top-[var(--statusbar-total)] z-10 backdrop-blur-xl border-b ${
         isLight 
           ? 'bg-white/90 border-black/[0.04]' 
-          : 'bg-[#0a0a0a]/90 border-white/[0.06]'
+          : 'bg-[#14120e]/90 border-white/[0.06]'
       }`}>
         <div className="flex items-center gap-3 px-4 py-3">
           <button
             onClick={() => { haptic.lightTap(); onBack(); }}
             className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-              isLight ? 'bg-slate-100 text-slate-700' : 'bg-white/10 text-white/70'
+              isLight ? 'bg-stone-100 text-stone-700' : 'bg-white/10 text-white/70'
             }`}
           >
             <ArrowLeft className="w-5 h-5" />
@@ -155,22 +155,22 @@ export const ExercisePickerScreen: React.FC<ExercisePickerScreenProps> = ({
         {/* Search Bar */}
         <div className="px-4 pb-3">
           <div className={`relative flex items-center rounded-xl border ${
-            isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/10'
+            isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/5 border-white/10'
           }`}>
-            <Search className={`w-4 h-4 ml-3 ${isLight ? 'text-slate-400' : 'text-white/40'}`} />
+            <Search className={`w-4 h-4 ml-3 ${isLight ? 'text-stone-400' : 'text-white/40'}`} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search exercises..."
               className={`flex-1 px-3 py-2.5 bg-transparent text-sm outline-none ${
-                isLight ? 'text-slate-900 placeholder:text-slate-400' : 'text-white placeholder:text-white/30'
+                isLight ? 'text-stone-900 placeholder:text-stone-400' : 'text-white placeholder:text-white/30'
               }`}
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className={`mr-2 p-1 rounded-full ${isLight ? 'text-slate-400' : 'text-white/40'}`}
+                className={`mr-2 p-1 rounded-full ${isLight ? 'text-stone-400' : 'text-white/40'}`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -185,9 +185,9 @@ export const ExercisePickerScreen: React.FC<ExercisePickerScreenProps> = ({
               onClick={() => { haptic.lightTap(); setSelectedMuscle(null); }}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 !selectedMuscle
-                  ? 'bg-neon-400 text-[#0a0a0a]'
+                  ? 'bg-neon-400 text-[#14120e]'
                   : isLight
-                    ? 'bg-slate-100 text-slate-600'
+                    ? 'bg-stone-100 text-stone-600'
                     : 'bg-white/10 text-white/60'
               }`}
             >
@@ -201,7 +201,7 @@ export const ExercisePickerScreen: React.FC<ExercisePickerScreenProps> = ({
                   selectedMuscle === muscle
                     ? 'text-white'
                     : isLight
-                      ? 'bg-slate-100 text-slate-600'
+                      ? 'bg-stone-100 text-stone-600'
                       : 'bg-white/10 text-white/60'
                 }`}
                 style={selectedMuscle === muscle ? { backgroundColor: MUSCLE_GROUP_COLORS[muscle] } : {}}
@@ -223,10 +223,10 @@ export const ExercisePickerScreen: React.FC<ExercisePickerScreenProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   selectedEquipment === type.id
                     ? isLight
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-stone-900 text-white'
                       : 'bg-white text-black'
                     : isLight
-                      ? 'bg-slate-100 text-slate-600'
+                      ? 'bg-stone-100 text-stone-600'
                       : 'bg-white/10 text-white/60'
                 }`}
               >
@@ -242,11 +242,11 @@ export const ExercisePickerScreen: React.FC<ExercisePickerScreenProps> = ({
       <div className="px-4 py-4 pb-24">
         {filteredExercises.length === 0 ? (
           <div className="text-center py-12">
-            <Dumbbell className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-slate-300' : 'text-white/20'}`} />
-            <p className={`text-sm font-medium ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+            <Dumbbell className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-stone-300' : 'text-white/20'}`} />
+            <p className={`text-sm font-medium ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
               No exercises found
             </p>
-            <p className={`text-xs mt-1 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+            <p className={`text-xs mt-1 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
               Try adjusting your filters
             </p>
           </div>
@@ -308,7 +308,7 @@ export const ExercisePickerScreen: React.FC<ExercisePickerScreenProps> = ({
                       </div>
 
                       {/* Arrow */}
-                      <div className={`shrink-0 ${isLight ? 'text-slate-300' : 'text-white/20'}`}>
+                      <div className={`shrink-0 ${isLight ? 'text-stone-300' : 'text-white/20'}`}>
                         →
                       </div>
                     </button>

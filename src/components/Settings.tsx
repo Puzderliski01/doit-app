@@ -135,9 +135,9 @@ export const Settings: React.FC<SettingsProps> = ({
             isLight ? 'hover:bg-white/60' : 'hover:bg-white/[0.06]'
           }`}
         >
-          <span className={`${isLight ? 'text-slate-500' : 'text-white/50'}`}>{icon}</span>
-          <span className={`flex-1 text-left text-sm font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>{title}</span>
-          <ChevronRight className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''} ${isLight ? 'text-slate-400' : 'text-white/40'}`} />
+          <span className={`${isLight ? 'text-stone-500' : 'text-white/50'}`}>{icon}</span>
+          <span className={`flex-1 text-left text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>{title}</span>
+          <ChevronRight className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''} ${isLight ? 'text-stone-400' : 'text-white/40'}`} />
         </button>
         <AnimatePresence initial={false}>
           {isExpanded && (
@@ -161,13 +161,13 @@ export const Settings: React.FC<SettingsProps> = ({
   const ToggleRow = ({ label, description, enabled, onToggle }: { label: string; description?: string; enabled: boolean; onToggle: () => void }) => (
     <div className="flex items-center justify-between">
       <div>
-        <p className={`text-xs font-semibold ${isLight ? 'text-slate-800' : 'text-white/90'}`}>{label}</p>
-        {description && <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{description}</p>}
+        <p className={`text-xs font-semibold ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{label}</p>
+        {description && <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{description}</p>}
       </div>
       <button
         onClick={onToggle}
         className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${
-          enabled ? 'bg-orange-500' : isLight ? 'bg-slate-300' : 'bg-white/20'
+          enabled ? 'bg-orange-500' : isLight ? 'bg-stone-300' : 'bg-white/20'
         }`}
       >
         <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
@@ -181,10 +181,10 @@ export const Settings: React.FC<SettingsProps> = ({
     <div className="space-y-5 pb-24">
       {/* Header */}
       <div>
-        <h1 className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+        <h1 className={`text-2xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
           {t('settings.title')}
         </h1>
-        <p className={`text-sm mt-1 ${isLight ? 'text-slate-500' : 'text-white/60'}`}>
+        <p className={`text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/60'}`}>
           {t('settings.subtitle')}
         </p>
       </div>
@@ -197,15 +197,15 @@ export const Settings: React.FC<SettingsProps> = ({
               {currentUser.photoURL ? (
                 <img src={currentUser.photoURL} alt="" className="w-10 h-10 rounded-full object-cover" referrerPolicy="no-referrer" />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-black font-bold text-sm">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-[#14120e] font-semibold text-sm">
                   {(currentUser.displayName || currentUser.email || 'U')[0].toUpperCase()}
                 </div>
               )}
               <div>
-                <p className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   {currentUser.displayName || 'User'}
                 </p>
-                <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                   {currentUser.email || 'Guest Account'}
                 </p>
               </div>
@@ -254,7 +254,7 @@ export const Settings: React.FC<SettingsProps> = ({
           }}
         />
         <div>
-          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-slate-800' : 'text-white/90'}`}>{t('settings.weightUnit')}</p>
+          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{t('settings.weightUnit')}</p>
           <div className="flex gap-2">
             {(['kg', 'lbs'] as const).map(unit => (
               <button
@@ -263,7 +263,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 className={`flex-1 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                   userProfile.weightUnit === unit
                     ? 'border-orange-500 bg-orange-500/10 text-orange-500'
-                    : isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-white/60'
+                    : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
                 {unit.toUpperCase()}
@@ -272,7 +272,7 @@ export const Settings: React.FC<SettingsProps> = ({
           </div>
         </div>
         <div>
-          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-slate-800' : 'text-white/90'}`}>{t('settings.language')}</p>
+          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{t('settings.language')}</p>
           <div className="grid grid-cols-2 gap-1.5">
             {LANGUAGES.map(lang => (
               <button
@@ -285,11 +285,11 @@ export const Settings: React.FC<SettingsProps> = ({
                 className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer text-left ${
                   (userProfile.language || 'en') === lang.id
                     ? 'border-orange-500 bg-orange-500/10 text-orange-500'
-                    : isLight ? 'border-slate-200 text-slate-600 hover:border-slate-300' : 'border-white/10 text-white/60 hover:border-white/20'
+                    : isLight ? 'border-stone-200 text-stone-600 hover:border-stone-300' : 'border-white/10 text-white/60 hover:border-white/20'
                 }`}
               >
                 <span className="font-bold">{lang.nativeName}</span>
-                <span className={`ml-1 text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>({lang.name})</span>
+                <span className={`ml-1 text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>({lang.name})</span>
               </button>
             ))}
           </div>
@@ -321,14 +321,14 @@ export const Settings: React.FC<SettingsProps> = ({
           onToggle={togglePush}
         />
         <div>
-          <p className={`text-xs font-semibold mb-1 ${isLight ? 'text-slate-800' : 'text-white/90'}`}>{t('settings.reminderEmail')}</p>
+          <p className={`text-xs font-semibold mb-1 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{t('settings.reminderEmail')}</p>
           <input
             type="email"
             value={userEmail}
             onChange={(e) => onUserEmailChange(e.target.value)}
             placeholder="your@email.com"
             className={`w-full px-3 py-2 rounded-xl border text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
-              isLight ? 'border-slate-200 bg-white text-slate-900' : 'border-white/10 bg-white/5 text-white'
+              isLight ? 'border-stone-200 bg-white text-stone-900' : 'border-white/10 bg-white/5 text-white'
             }`}
           />
         </div>
@@ -337,7 +337,7 @@ export const Settings: React.FC<SettingsProps> = ({
         <div className={`p-3 rounded-xl border liquid-glass-subtle`}>
           <div className="flex items-center gap-2 mb-3">
             <Send className="w-4 h-4 text-orange-500" />
-            <p className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{t('settings.emailReminders')}</p>
+            <p className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{t('settings.emailReminders')}</p>
           </div>
           <ToggleRow
             label={t('settings.emailReminders')}
@@ -353,7 +353,7 @@ export const Settings: React.FC<SettingsProps> = ({
           {emailjsConfig.enabled && (
             <div className="space-y-2 mt-3">
               <div>
-                <p className={`text-[10px] font-semibold mb-1 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{t('settings.serviceId')}</p>
+                <p className={`text-[10px] font-semibold mb-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{t('settings.serviceId')}</p>
                 <input
                   type="text"
                   value={emailjsConfig.serviceId}
@@ -364,12 +364,12 @@ export const Settings: React.FC<SettingsProps> = ({
                   }}
                   placeholder="e.g. service_xyz123"
                   className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
-                    isLight ? 'border-slate-200 bg-slate-50 text-slate-900' : 'border-white/10 bg-white/5 text-white'
+                    isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
                   }`}
                 />
               </div>
               <div>
-                <p className={`text-[10px] font-semibold mb-1 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{t('settings.templateId')}</p>
+                <p className={`text-[10px] font-semibold mb-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{t('settings.templateId')}</p>
                 <input
                   type="text"
                   value={emailjsConfig.templateId}
@@ -380,12 +380,12 @@ export const Settings: React.FC<SettingsProps> = ({
                   }}
                   placeholder="e.g. template_abc456"
                   className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
-                    isLight ? 'border-slate-200 bg-slate-50 text-slate-900' : 'border-white/10 bg-white/5 text-white'
+                    isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
                   }`}
                 />
               </div>
               <div>
-                <p className={`text-[10px] font-semibold mb-1 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{t('settings.publicKey')}</p>
+                <p className={`text-[10px] font-semibold mb-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{t('settings.publicKey')}</p>
                 <input
                   type="text"
                   value={emailjsConfig.publicKey}
@@ -396,7 +396,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   }}
                   placeholder="e.g. user_XXXXXXX"
                   className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
-                    isLight ? 'border-slate-200 bg-slate-50 text-slate-900' : 'border-white/10 bg-white/5 text-white'
+                    isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
                   }`}
                 />
               </div>
@@ -437,7 +437,7 @@ export const Settings: React.FC<SettingsProps> = ({
       {/* Fitness Profile */}
       <Section id="fitness" title={t('settings.fitnessProfile')} icon={<Dumbbell className="w-4 h-4" />}>
         <div>
-          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-slate-800' : 'text-white/90'}`}>{t('settings.goals')}</p>
+          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{t('settings.goals')}</p>
           <div className="flex flex-wrap gap-1.5">
             {(['lose_weight', 'gain_muscle', 'maintain', 'strength', 'endurance'] as const).map(goal => (
               <button
@@ -451,7 +451,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 className={`px-3 py-1.5 rounded-full text-[10px] font-bold border transition-all cursor-pointer ${
                   userProfile.goals?.includes(goal)
                     ? 'border-orange-500 bg-orange-500/10 text-orange-500'
-                    : isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-white/60'
+                    : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
                 {goal.replace(/_/g, ' ')}
@@ -460,7 +460,7 @@ export const Settings: React.FC<SettingsProps> = ({
           </div>
         </div>
         <div>
-          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-slate-800' : 'text-white/90'}`}>{t('settings.experienceLevel')}</p>
+          <p className={`text-xs font-semibold mb-2 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{t('settings.experienceLevel')}</p>
           <div className="flex gap-2">
             {(['beginner', 'intermediate', 'advanced'] as const).map(level => (
               <button
@@ -469,7 +469,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 className={`flex-1 py-2 rounded-xl text-[10px] font-bold border transition-all cursor-pointer ${
                   userProfile.experienceLevel === level
                     ? 'border-orange-500 bg-orange-500/10 text-orange-500'
-                    : isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-white/60'
+                    : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
                 {level}
@@ -491,10 +491,10 @@ export const Settings: React.FC<SettingsProps> = ({
           {categories.map(cat => (
             <div key={cat.id} className={`flex items-center gap-2 px-3 py-2 rounded-lg liquid-glass-subtle`}>
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: cat.color }} />
-              <span className={`flex-1 text-xs font-semibold ${isLight ? 'text-slate-800' : 'text-white/90'}`}>{cat.name}</span>
+              <span className={`flex-1 text-xs font-semibold ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{cat.name}</span>
               <button
                 onClick={() => handleDeleteCategory(cat.id)}
-                className={`p-1 rounded cursor-pointer ${isLight ? 'text-slate-400 hover:text-red-500' : 'text-white/30 hover:text-red-400'}`}
+                className={`p-1 rounded cursor-pointer ${isLight ? 'text-stone-400 hover:text-red-500' : 'text-white/30 hover:text-red-400'}`}
               >
                 <Trash2 className="w-3 h-3" />
               </button>
@@ -508,7 +508,7 @@ export const Settings: React.FC<SettingsProps> = ({
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
             className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/50 mb-2 ${
-              isLight ? 'border-slate-200 bg-slate-50 text-slate-900' : 'border-white/10 bg-white/5 text-white'
+              isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
             }`}
           />
           <div className="flex gap-1.5 mb-2">
@@ -547,10 +547,10 @@ export const Settings: React.FC<SettingsProps> = ({
             <CloudOff className="w-5 h-5 text-amber-500" />
           )}
           <div>
-            <p className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+            <p className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
               {currentUser?.isGuest ? t('settings.guestMode') : isOnline ? t('settings.connected') : t('settings.offlineMode')}
             </p>
-            <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+            <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
               {currentUser?.isGuest
                 ? t('settings.signInToSync')
                 : lastSyncTime ? `${t('settings.lastSync')} ${new Date(lastSyncTime).toLocaleString()}` : t('settings.notSyncedYet')
@@ -559,11 +559,11 @@ export const Settings: React.FC<SettingsProps> = ({
           </div>
         </div>
         {!currentUser?.isGuest && (
-          <div className={`text-[10px] space-y-1 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+          <div className={`text-[10px] space-y-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
             <p className="font-semibold">{t('settings.syncedData')}</p>
             <div className="flex flex-wrap gap-1.5">
               {[t('settings.tasks'), t('settings.categories'), t('settings.fitnessEntries'), t('settings.profile'), t('settings.notifications2')].map(item => (
-                <span key={item} className={`px-2 py-0.5 rounded-full ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>{item}</span>
+                <span key={item} className={`px-2 py-0.5 rounded-full ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>{item}</span>
               ))}
             </div>
           </div>
@@ -575,7 +575,7 @@ export const Settings: React.FC<SettingsProps> = ({
         <button
           onClick={() => { haptic.mediumClick(); onExportData(); }}
           className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-bold cursor-pointer ${
-            isLight ? 'border-slate-200 text-slate-700 hover:bg-slate-50' : 'border-white/10 text-white/70 hover:bg-white/5'
+            isLight ? 'border-stone-200 text-stone-700 hover:bg-stone-50' : 'border-white/10 text-white/70 hover:bg-white/5'
           }`}
         >
           <Download className="w-4 h-4" />
@@ -654,7 +654,7 @@ export const Settings: React.FC<SettingsProps> = ({
               <button
                 onClick={() => setShowClearConfirm(false)}
                 className={`flex-1 py-2 rounded-lg border text-xs font-bold cursor-pointer ${
-                  isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-white/60'
+                  isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
                 {t('settings.cancel')}
@@ -676,7 +676,7 @@ export const Settings: React.FC<SettingsProps> = ({
           {calendarSyncing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Calendar className="w-4 h-4" />}
           {calendarSyncing ? t('settings.calendarSyncing') : t('settings.syncToCalendar')}
         </button>
-        <p className={`text-[10px] px-1 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+        <p className={`text-[10px] px-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
           {t('settings.calendarSyncDesc')}
         </p>
       </Section>
@@ -686,7 +686,7 @@ export const Settings: React.FC<SettingsProps> = ({
         <button
           onClick={() => { haptic.mediumClick(); onOpenDocs(); }}
           className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-bold cursor-pointer ${
-            isLight ? 'border-slate-200 text-slate-700 hover:bg-slate-50' : 'border-white/10 text-white/70 hover:bg-white/5'
+            isLight ? 'border-stone-200 text-stone-700 hover:bg-stone-50' : 'border-white/10 text-white/70 hover:bg-white/5'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -725,7 +725,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   <button
                     onClick={() => setShowDeleteConfirm(false)}
                     className={`flex-1 py-2 rounded-lg border text-xs font-bold cursor-pointer ${
-                      isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-white/60'
+                      isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                     }`}
                   >
                     Cancel
@@ -739,7 +739,7 @@ export const Settings: React.FC<SettingsProps> = ({
 
       {/* About */}
       <Section id="about" title={t('settings.about')} icon={<Info className="w-4 h-4" />}>
-        <div className={`text-center py-4 ${isLight ? 'text-slate-600' : 'text-white/50'}`}>
+        <div className={`text-center py-4 ${isLight ? 'text-stone-600' : 'text-white/50'}`}>
           <p className="text-2xl font-bold mb-1" style={{ background: 'linear-gradient(135deg, #f59e0b, #f97316)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             DoIT PRO
           </p>

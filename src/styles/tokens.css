@@ -1,0 +1,108 @@
+/* ============================================================
+   DoIT Design System — "Quiet Luxury" design tokens
+   Single source of truth za paletu, površine, tekst, akcent,
+   radius, spacing, tipografsku skalu, slojeve, safe-area i touch.
+   `index.css` uvozi ovaj fajl; Tailwind `@theme` mapira na iste
+   varijable — bez vizuelne promene u odnosu na prethodne vrednosti.
+   ============================================================ */
+
+:root {
+  /* ----- Champagne gold scale ----- */
+  --champagne-50: #faf6ee;
+  --champagne-100: #f3ead6;
+  --champagne-200: #e8d7ae;
+  --champagne-300: #dcc489;
+  --champagne-400: #c6a667;
+  --champagne-500: #b3924f;
+  --champagne-600: #96793f;
+  --champagne-700: #7a6233;
+  --champagne-800: #5c4a27;
+  --champagne-900: #3d3119;
+
+  /* ----- Surfaces · dark (warm ink) ----- */
+  --surface-0: #0b0a09;
+  --surface-1: #121110;
+  --surface-2: #191817;
+  --surface-3: #201f1d;
+  --surface-4: #2a2926;
+
+  /* ----- Surfaces · light (warm paper) ----- */
+  --surface-0-light: #faf9f6;
+  --surface-1-light: #ffffff;
+  --surface-2-light: #f4f2ed;
+  --surface-3-light: #eae7e0;
+  --surface-4-light: #ddd9d0;
+
+  /* ----- Text ----- */
+  --text-primary: #f5f2ec;
+  --text-secondary: #a39f96;
+  --text-tertiary: #6b675f;
+  --text-primary-light: #1a1917;
+  --text-secondary-light: #6b675f;
+  --text-tertiary-light: #9a958c;
+
+  /* ----- Accent ----- */
+  --accent: #c6a667;
+  --accent-dim: rgba(198, 166, 103, 0.12);
+  --accent-glow: rgba(198, 166, 103, 0.16);
+
+  /* ----- Radius ----- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 999px;
+
+  /* ----- Spacing scale (4px base) ----- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ----- Type scale ----- */
+  --type-xs: 11px;
+  --type-sm: 13px;
+  --type-base: 15px;
+  --type-lg: 18px;
+  --type-xl: 22px;
+  --type-2xl: 28px;
+  --type-3xl: 34px;
+  --leading-tight: 1.15;
+  --leading-normal: 1.5;
+  --tracking-caps: 0.1em;
+
+  /* ----- Layering (z-index) ----- */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 100;
+
+  /* ----- Safe area (notch / gesture bar) ----- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* ----- Touch & focus (a11y) ----- */
+  --touch-min: 48px;
+  --focus-ring-color: rgba(198, 166, 103, 0.75);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ----- App status bar (native Android fullscreen) ----- */
+  --statusbar-height: 36px;
+
+  /* ----- Motion ----- */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

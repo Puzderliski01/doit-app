@@ -111,7 +111,7 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
     }`}>
       {/* Header */}
       <div className={`flex items-center justify-between px-4 py-3 border-b ${
-        isLight ? 'border-slate-100' : 'border-white/5'
+        isLight ? 'border-stone-100' : 'border-white/5'
       }`}>
         <div className="flex items-center gap-2">
           {isOnline ? (
@@ -119,7 +119,7 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
           ) : (
             <WifiOff className="w-4 h-4 text-red-500" />
           )}
-          <span className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+          <span className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
             Cloud Sync
           </span>
         </div>
@@ -137,26 +137,26 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
       {/* Status Details */}
       <div className="px-4 py-3 space-y-2">
         <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>User ID</span>
-          <span className={`text-[11px] font-mono ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{uid}</span>
+          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>User ID</span>
+          <span className={`text-[11px] font-mono ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{uid}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>Local Tasks</span>
-          <span className={`text-[11px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{tasks.length}</span>
+          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Local Tasks</span>
+          <span className={`text-[11px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{tasks.length}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className={`text-[11px] flex items-center gap-1 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+          <span className={`text-[11px] flex items-center gap-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
             <Dumbbell className="w-3 h-3" /> Workouts
           </span>
-          <span className={`text-[11px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{fitnessEntries.length}</span>
+          <span className={`text-[11px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{fitnessEntries.length}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>Categories</span>
-          <span className={`text-[11px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{categories.length}</span>
+          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Categories</span>
+          <span className={`text-[11px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{categories.length}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>Last Sync</span>
-          <span className={`text-[11px] ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Last Sync</span>
+          <span className={`text-[11px] ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
             {lastSyncTime ? new Date(lastSyncTime).toLocaleTimeString() : 'Never'}
           </span>
         </div>

@@ -281,6 +281,64 @@ export const notificationEngine = {
     return log;
   },
 
+  /**
+   * Vraća samo log bez sporednog push-a u notification center.
+   * Koristi ga reminder polling u App-u kad želi da ažurira logove
+   * bez duplicate notifikacija.
+   */
+  async logEmailReminder(task: Task, recipientEmail: string): Promise<NotificationLog> {
+    haptic.priorityAlert();
+
+    const dueFormatted = formatDateTime(task.dueDate);
+    const title = `🚨 Due Date Alert: "${task.title}"`;
+    const snippet = `Your task "${task.title}" is due soon (${dueFormatted}). Priority: ${task.priority.toUpperCase()}. Estimated time: ${task.estimatedMinutes || 30} mins.`;
+
+    this.sendBrowserNotification(title, snippet);
+
+    const email = recipientEmail || task.reminderEmail || '';
+    let status: 'delivered' | 'failed' | 'pending' = 'pending';
+
+    // Try to send actual email via EmailJS
+    const config = getEmailJSConfig();
+    if (config.enabled && config.serviceId && config.templateId && config.publicKey && email) {
+      try {
+        await emailjs.send(config.serviceId, config.templateId, {
+          to_email: email,
+          task_title: task.title,
+          task_priority: task.priority.toUpperCase(),
+          due_date: dueFormatted,
+          estimated_minutes: task.estimatedMinutes || 30,
+          task_description: task.description || '',
+          app_name: 'DoIT PRO',
+        });
+        status = 'delivered';
+      } catch (err) {
+        console.warn('EmailJS send failed:', err);
+        status = 'failed';
+      }
+    } else {
+      // No EmailJS configured - just create log entry
+      status = email ? 'delivered' : 'failed';
+    }
+
+    const log: NotificationLog = {
+      id: 'notif-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
+      taskId: task.id,
+      taskTitle: task.title,
+      dueTimestamp: task.dueDate,
+      scheduledFor: new Date().toISOString(),
+      sentAt: new Date().toISOString(),
+      recipientEmail: email,
+      status,
+      previewSnippet: snippet
+    };
+
+    const current = this.getLogs();
+    this.saveLogs([log, ...current].slice(0, 50));
+
+    return log;
+  },
+
   generateHtmlEmailTemplate(task: Task, recipientEmail: string): string {
     const dueFormatted = formatDateTime(task.dueDate);
     const priorityColors: Record<string, { bg: string; text: string; border: string }> = {
@@ -299,8 +357,8 @@ export const notificationEngine = {
   <meta charset="utf-8">
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #09090b; color: #f4f4f5; margin: 0; padding: 24px; }
-    .email-container { max-width: 580px; margin: 0 auto; background: #18181b; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; }
-    .header { padding: 28px 32px; background: linear-gradient(180deg, #27272a 0%, #18181b 100%); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .email-container { max-width: 580px; margin: 0 auto; background: #191817; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; }
+    .header { padding: 28px 32px; background: linear-gradient(180deg, #27272a 0%, #191817 100%); border-bottom: 1px solid rgba(255,255,255,0.06); }
     .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     .content { padding: 32px; }

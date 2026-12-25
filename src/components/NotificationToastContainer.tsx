@@ -70,7 +70,7 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
         case 'recurring':
           return 'border-purple-300 shadow-[0_4px_20px_rgba(168,85,247,0.15)] bg-purple-50 text-purple-900';
         default:
-          return 'border-slate-200 shadow-lg bg-white text-slate-900';
+          return 'border-stone-200 shadow-lg bg-white text-stone-900';
       }
     }
     switch (type) {
@@ -107,7 +107,7 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
               
               {/* Icon Bubble */}
               <div className={`w-8 h-8 rounded-2xl border flex items-center justify-center shrink-0 mt-0.5 ${
-                isLight ? 'bg-white/60 border-slate-200' : 'bg-white/5 border-white/10'
+                isLight ? 'bg-white/60 border-stone-200' : 'bg-white/5 border-white/10'
               }`}>
                 {getIcon(toast.type)}
               </div>
@@ -116,7 +116,7 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-0.5">
                   <h4 className={`font-semibold text-xs tracking-tight line-clamp-1 ${
-                    isLight ? 'text-slate-900' : 'text-white'
+                    isLight ? 'text-stone-900' : 'text-white'
                   }`}>
                     {toast.title}
                   </h4>
@@ -126,7 +126,7 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
                       onDismiss(toast.id);
                     }}
                     className={`p-1 rounded-full transition-colors shrink-0 cursor-pointer ${
-                      isLight ? 'text-slate-400 hover:text-slate-700 hover:bg-slate-100' : 'text-white/30 hover:text-white hover:bg-white/10'
+                      isLight ? 'text-stone-400 hover:text-stone-700 hover:bg-stone-100' : 'text-white/30 hover:text-white hover:bg-white/10'
                     }`}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -134,7 +134,7 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
                 </div>
 
                 <p className={`text-[11px] leading-relaxed mb-2 line-clamp-2 ${
-                  isLight ? 'text-slate-600' : 'text-white/60'
+                  isLight ? 'text-stone-600' : 'text-white/60'
                 }`}>
                   {toast.message}
                 </p>

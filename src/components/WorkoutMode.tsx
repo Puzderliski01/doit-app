@@ -232,7 +232,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
           setIsTimerRunning(false);
           setCompletedExerciseCount(selectedExercises.length);
           try {
-            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: ['#c8ff00', '#f59e0b', '#10b981', '#6366f1'] });
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: ['#c6a667', '#dcc489', '#f5f2ec', '#96793f'] });
           } catch {}
           setTimeout(() => setPhase('summary'), 500);
         }
@@ -311,7 +311,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
   // ==================== SELECT PHASE ====================
   if (phase === 'select') {
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col bg-[#0a0a0a]">
+      <div className="fixed inset-0 z-[60] flex flex-col bg-[#14120e]">
         {/* Header */}
         <div className="flex items-center justify-between p-4 pt-12 border-b border-white/10">
           <button onClick={onClose} className="p-2 rounded-xl bg-white/5 text-white/60">
@@ -324,7 +324,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
           <button
             onClick={startWorkout}
             disabled={selectedExercises.length === 0}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#c8ff00] to-[#b8f000] text-[#0a0a0a] font-bold text-xs disabled:opacity-30"
+            className="px-4 py-2 rounded-xl bg-[#c6a667] text-[#14120e] font-bold text-xs disabled:opacity-30"
           >
             Start
           </button>
@@ -338,7 +338,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                 <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 shrink-0">
                   <span className="text-sm">{MUSCLE_GROUP_ICONS[ex.exercise.muscleGroup]}</span>
                   <span className="text-xs font-semibold text-white/70 whitespace-nowrap">{ex.exercise.name}</span>
-                  <button onClick={() => removeExercise(i)} className="text-white/30 hover:text-red-400">
+                  <button onClick={() => removeExercise(i)} className="text-white/30 hover:text-[#c24b3e]">
                     <X className="w-3 h-3" />
                   </button>
                 </div>
@@ -359,7 +359,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                       initial={{ height: 0 }}
                       animate={{ height: `${m.value}%` }}
                       className="absolute bottom-0 w-full rounded-lg"
-                      style={{ backgroundColor: MUSCLE_GROUP_COLORS[m.muscle] || '#c8ff00' }}
+                      style={{ backgroundColor: MUSCLE_GROUP_COLORS[m.muscle] || '#c6a667' }}
                     />
                   </div>
                   <span className="text-[8px] text-white/30">{MUSCLE_GROUP_ICONS[m.muscle]}</span>
@@ -377,7 +377,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search exercises..."
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#c8ff00]/50"
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#c6a667]/50"
             />
           </div>
 
@@ -388,7 +388,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                 onClick={() => setMuscleFilter(m)}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-bold whitespace-nowrap transition-all ${
                   muscleFilter === m
-                    ? 'bg-[#c8ff00] text-[#0a0a0a]'
+                    ? 'bg-[#c6a667] text-[#14120e]'
                     : 'bg-white/5 text-white/40 hover:bg-white/10'
                 }`}
               >
@@ -408,7 +408,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                   onClick={() => isSelected ? removeExercise(selectedExercises.findIndex(e => e.exercise.id === exercise.id)) : addExercise(exercise)}
                   className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all ${
                     isSelected
-                      ? 'bg-[#c8ff00]/10 border border-[#c8ff00]/30'
+                      ? 'bg-[#c6a667]/10 border border-[#c6a667]/30'
                       : 'bg-white/[0.03] border border-transparent hover:bg-white/[0.06]'
                   }`}
                 >
@@ -421,8 +421,8 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                     </p>
                   </div>
                   {isSelected ? (
-                    <div className="w-6 h-6 rounded-full bg-[#c8ff00] flex items-center justify-center">
-                      <Check className="w-3.5 h-3.5 text-[#0a0a0a]" />
+                    <div className="w-6 h-6 rounded-full bg-[#c6a667] flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-[#14120e]" />
                     </div>
                   ) : (
                     <Plus className="w-4 h-4 text-white/20" />
@@ -439,14 +439,14 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
   // ==================== READY PHASE ====================
   if (phase === 'ready') {
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#0a0a0a] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#c8ff00]/5 via-transparent to-[#c8ff00]/5" />
+      <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#14120e] overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/5 via-transparent to-[#c6a667]/5" />
 
         {/* Pulse rings */}
         {[1, 2, 3].map(i => (
           <motion.div
             key={i}
-            className="absolute rounded-full border border-[#c8ff00]/10"
+            className="absolute rounded-full border border-[#c6a667]/10"
             initial={{ width: 100, height: 100, opacity: 0.5 }}
             animate={{ width: [100, 500], height: [100, 500], opacity: [0.3, 0] }}
             transition={{ duration: 2, repeat: Infinity, delay: i * 0.6, ease: 'easeOut' }}
@@ -459,7 +459,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
           transition={{ type: 'spring', stiffness: 200, damping: 15 }}
           className="relative z-10 text-center"
         >
-          <Dumbbell className="w-16 h-16 text-[#c8ff00] mx-auto mb-6" />
+          <Dumbbell className="w-16 h-16 text-[#c6a667] mx-auto mb-6" />
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -503,11 +503,11 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
     const isBW = isBodyweightExercise(exercise.exercise.id);
 
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col bg-[#0a0a0a]">
+      <div className="fixed inset-0 z-[60] flex flex-col bg-[#14120e]">
         {/* Background gradient */}
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#c8ff00]/3 via-transparent to-[#c8ff00]/3" />
-          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#c8ff00]/5 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/3 via-transparent to-[#c6a667]/3" />
+          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#c6a667]/5 to-transparent" />
         </div>
 
         {/* Top Bar */}
@@ -517,12 +517,12 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
           </button>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5">
-              <Flame className="w-3.5 h-3.5 text-orange-400" />
-              <span className="text-[10px] font-bold text-orange-400">{totalXP} XP</span>
+              <Flame className="w-3.5 h-3.5 text-[#c6a667]" />
+              <span className="text-[10px] font-bold text-[#c6a667]">{totalXP} XP</span>
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5">
-              <Timer className="w-3.5 h-3.5 text-blue-400" />
-              <span className="text-[10px] font-bold text-blue-400 font-mono">{formatTime(elapsedSeconds)}</span>
+              <Timer className="w-3.5 h-3.5 text-[#6e8ca0]" />
+              <span className="text-[10px] font-bold text-[#6e8ca0] font-mono">{formatTime(elapsedSeconds)}</span>
             </div>
           </div>
         </div>
@@ -531,7 +531,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
         <div className="relative px-4 mb-2">
           <div className="h-1 rounded-full bg-white/5 overflow-hidden">
             <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-[#c8ff00] to-[#b8f000]"
+              className="h-full rounded-full bg-[#c6a667]"
               animate={{ width: `${exerciseProgress}%` }}
               transition={{ duration: 0.5 }}
             />
@@ -564,7 +564,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                   {exercise.exercise.name}
                 </h2>
                 {isBW && (
-                  <p className="text-[10px] text-[#c8ff00]/60 mt-1">Bodyweight Exercise</p>
+                  <p className="text-[10px] text-[#c6a667]/60 mt-1">Bodyweight Exercise</p>
                 )}
               </div>
 
@@ -575,9 +575,9 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                     key={i}
                     className={`h-2 rounded-full transition-all ${
                       set.completed
-                        ? 'w-8 bg-[#c8ff00]'
+                        ? 'w-8 bg-[#c6a667]'
                         : i === currentSetIndex
-                          ? 'w-8 bg-[#c8ff00]/40'
+                          ? 'w-8 bg-[#c6a667]/40'
                           : 'w-2 bg-white/10'
                     }`}
                     animate={i === currentSetIndex ? { scale: [1, 1.1, 1] } : {}}
@@ -620,7 +620,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                         type="number"
                         value={currentSet?.weight || ''}
                         onChange={(e) => updateSet(currentExerciseIndex, currentSetIndex, 'weight', e.target.value)}
-                        className="w-20 h-12 rounded-xl bg-white/5 border border-white/10 text-white text-xl font-bold text-center focus:outline-none focus:border-[#c8ff00]/50"
+                        className="w-20 h-12 rounded-xl bg-white/5 border border-white/10 text-white text-xl font-bold text-center focus:outline-none focus:border-[#c6a667]/50"
                       />
                       <button
                         onClick={() => {
@@ -656,7 +656,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                         type="number"
                         value={currentSet?.reps || ''}
                         onChange={(e) => updateSet(currentExerciseIndex, currentSetIndex, 'reps', e.target.value)}
-                        className="w-20 h-12 rounded-xl bg-white/5 border border-white/10 text-white text-xl font-bold text-center focus:outline-none focus:border-[#c8ff00]/50"
+                        className="w-20 h-12 rounded-xl bg-white/5 border border-white/10 text-white text-xl font-bold text-center focus:outline-none focus:border-[#c6a667]/50"
                       />
                       <button
                         onClick={() => {
@@ -680,7 +680,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                       onClick={() => updateSet(currentExerciseIndex, currentSetIndex, 'reps', String(reps))}
                       className={`px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all ${
                         currentSet?.reps === reps
-                          ? 'bg-[#c8ff00] text-[#0a0a0a]'
+                          ? 'bg-[#c6a667] text-[#14120e]'
                           : 'bg-white/5 text-white/30 hover:bg-white/10'
                       }`}
                     >
@@ -694,7 +694,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
               <div className="mb-3">
                 <div className="h-2 rounded-full bg-white/5 overflow-hidden">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-[#c8ff00] to-[#b8f000]"
+                    className="h-full rounded-full bg-[#c6a667]"
                     animate={{ width: `${setProgress}%` }}
                   />
                 </div>
@@ -709,25 +709,25 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 50 }}
-                className="absolute inset-x-4 bottom-20 p-5 rounded-2xl bg-blue-500/10 border border-blue-500/20 backdrop-blur-xl"
+                className="absolute inset-x-4 bottom-20 p-5 rounded-2xl bg-[#6e8ca0]/10 border border-[#6e8ca0]/20 backdrop-blur-xl"
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <Timer className="w-5 h-5 text-blue-400" />
-                    <span className="text-sm font-bold text-blue-400">Rest Time</span>
+                    <Timer className="w-5 h-5 text-[#6e8ca0]" />
+                    <span className="text-sm font-bold text-[#6e8ca0]">Rest Time</span>
                   </div>
-                  <button onClick={skipRest} className="text-xs font-bold text-blue-400/60 hover:text-blue-400">
+                  <button onClick={skipRest} className="text-xs font-bold text-[#6e8ca0]/60 hover:text-[#6e8ca0]">
                     Skip →
                   </button>
                 </div>
                 <div className="text-center">
-                  <span className="text-5xl font-mono font-black text-blue-400">
+                  <span className="text-5xl font-mono font-black text-[#6e8ca0]">
                     {formatRestTime(restRemaining)}
                   </span>
                 </div>
-                <div className="h-1.5 rounded-full bg-blue-500/20 mt-3 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[#6e8ca0]/20 mt-3 overflow-hidden">
                   <motion.div
-                    className="h-full rounded-full bg-blue-400"
+                    className="h-full rounded-full bg-[#6e8ca0]"
                     initial={{ width: '100%' }}
                     animate={{ width: '0%' }}
                     transition={{ duration: restRemaining, ease: 'linear' }}
@@ -735,7 +735,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                 </div>
                 {/* Next set preview */}
                 {currentSetIndex < sets.length - 1 && (
-                  <p className="text-center text-[10px] text-blue-300/50 mt-2">
+                  <p className="text-center text-[10px] text-[#6e8ca0]/70 mt-2">
                     Next: Set {currentSetIndex + 2} · {currentSet?.weight || 0}{defaultWeightUnit} × {currentSet?.reps || 0}
                   </p>
                 )}
@@ -759,7 +759,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
             <motion.button
               onClick={completeSet}
               disabled={isResting}
-              className="flex-1 h-14 rounded-2xl bg-gradient-to-r from-[#c8ff00] to-[#b8f000] text-[#0a0a0a] font-black text-sm flex items-center justify-center gap-2 disabled:opacity-30 active:scale-[0.98]"
+              className="flex-1 h-14 rounded-2xl bg-[#c6a667] text-[#14120e] font-black text-sm flex items-center justify-center gap-2 disabled:opacity-30 active:scale-[0.98]"
               whileTap={{ scale: 0.95 }}
             >
               <Check className="w-5 h-5" strokeWidth={3} />
@@ -792,9 +792,9 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                 key={i}
                 className={`h-1 rounded-full transition-all ${
                   i === currentExerciseIndex
-                    ? 'w-6 bg-[#c8ff00]'
+                    ? 'w-6 bg-[#c6a667]'
                     : i < currentExerciseIndex
-                      ? 'w-1.5 bg-[#c8ff00]/50'
+                      ? 'w-1.5 bg-[#c6a667]/50'
                       : 'w-1.5 bg-white/10'
                 }`}
               />
@@ -812,8 +812,8 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
     const avgWeight = totalSetsDone > 0 ? Math.round(totalVolume / totalSetsDone) : 0;
 
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col bg-[#0a0a0a]">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#c8ff00]/5 via-transparent to-transparent" />
+      <div className="fixed inset-0 z-[60] flex flex-col bg-[#14120e]">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/5 via-transparent to-transparent" />
 
         {/* Header */}
         <div className="relative flex items-center justify-between p-4 pt-12">
@@ -824,7 +824,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
             transition={{ type: 'spring', stiffness: 200 }}
             className="text-center"
           >
-            <Trophy className="w-12 h-12 text-[#c8ff00] mx-auto mb-2" />
+            <Trophy className="w-12 h-12 text-[#c6a667] mx-auto mb-2" />
             <h1 className="text-2xl font-black text-white">Workout Complete!</h1>
           </motion.div>
           <div className="w-10" />
@@ -851,17 +851,17 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
             className="grid grid-cols-3 gap-3 mb-6"
           >
             <div className="text-center p-3 rounded-2xl bg-white/5">
-              <Zap className="w-5 h-5 text-[#c8ff00] mx-auto mb-1" />
+              <Zap className="w-5 h-5 text-[#c6a667] mx-auto mb-1" />
               <p className="text-xl font-black text-white">{totalXP}</p>
               <p className="text-[9px] text-white/30">XP Earned</p>
             </div>
             <div className="text-center p-3 rounded-2xl bg-white/5">
-              <Dumbbell className="w-5 h-5 text-blue-400 mx-auto mb-1" />
+              <Dumbbell className="w-5 h-5 text-[#6e8ca0] mx-auto mb-1" />
               <p className="text-xl font-black text-white">{totalSetsDone}</p>
               <p className="text-[9px] text-white/30">Sets Done</p>
             </div>
             <div className="text-center p-3 rounded-2xl bg-white/5">
-              <Target className="w-5 h-5 text-orange-400 mx-auto mb-1" />
+              <Target className="w-5 h-5 text-[#c6a667] mx-auto mb-1" />
               <p className="text-xl font-black text-white">{totalVolume.toLocaleString()}</p>
               <p className="text-[9px] text-white/30">Total Volume</p>
             </div>
@@ -885,7 +885,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                     <p className="text-xs font-semibold text-white/70 truncate">{ex.exercise.name}</p>
                     <p className="text-[10px] text-white/30">{done}/{ex.sets.length} sets · {vol.toLocaleString()} vol</p>
                   </div>
-                  {done === ex.sets.length && <Check className="w-4 h-4 text-[#c8ff00]" />}
+                  {done === ex.sets.length && <Check className="w-4 h-4 text-[#c6a667]" />}
                 </div>
               );
             })}
@@ -912,7 +912,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
                   onClick={() => setWorkoutMood(workoutMood === m.value ? undefined : m.value)}
                   className={`flex-1 flex flex-col items-center gap-1 py-3 rounded-xl transition-all ${
                     workoutMood === m.value
-                      ? 'bg-[#c8ff00]/15 border border-[#c8ff00]/30'
+                      ? 'bg-[#c6a667]/15 border border-[#c6a667]/30'
                       : 'bg-white/5 border border-transparent'
                   }`}
                 >
@@ -928,7 +928,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
         <div className="relative p-4 pb-8">
           <button
             onClick={saveWorkout}
-            className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#c8ff00] to-[#b8f000] text-[#0a0a0a] font-black text-sm flex items-center justify-center gap-2 active:scale-[0.98]"
+            className="w-full py-4 rounded-2xl bg-[#c6a667] text-[#14120e] font-black text-sm flex items-center justify-center gap-2 active:scale-[0.98]"
           >
             <Sparkles className="w-5 h-5" />
             Save Workout · +{totalXP} XP

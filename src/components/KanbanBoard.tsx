@@ -13,17 +13,17 @@ interface KanbanBoardProps {
 }
 
 const PRIORITY_COLORS: Record<string, { bg: string; text: string; dot: string }> = {
-  urgent: { bg: 'bg-red-500/10', text: 'text-red-400', dot: 'bg-red-500' },
-  high: { bg: 'bg-orange-500/10', text: 'text-orange-400', dot: 'bg-orange-500' },
-  medium: { bg: 'bg-sky-500/10', text: 'text-sky-400', dot: 'bg-sky-500' },
-  low: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', dot: 'bg-emerald-500' },
+  urgent: { bg: 'bg-[#c24b3e]/10', text: 'text-[#c24b3e]', dot: 'bg-[#c24b3e]' },
+  high: { bg: 'bg-[#c67a2e]/10', text: 'text-[#c67a2e]', dot: 'bg-[#c67a2e]' },
+  medium: { bg: 'bg-[#6e8ca0]/10', text: 'text-[#6e8ca0]', dot: 'bg-[#6e8ca0]' },
+  low: { bg: 'bg-[#7f9c78]/10', text: 'text-[#7f9c78]', dot: 'bg-[#7f9c78]' },
 };
 
 const PRIORITY_COLORS_LIGHT: Record<string, { bg: string; text: string; dot: string }> = {
-  urgent: { bg: 'bg-red-50', text: 'text-red-600', dot: 'bg-red-500' },
-  high: { bg: 'bg-orange-50', text: 'text-orange-600', dot: 'bg-orange-500' },
-  medium: { bg: 'bg-sky-50', text: 'text-sky-600', dot: 'bg-sky-500' },
-  low: { bg: 'bg-emerald-50', text: 'text-emerald-600', dot: 'bg-emerald-500' },
+  urgent: { bg: 'bg-[#c24b3e]/[0.06]', text: 'text-[#a83a2e]', dot: 'bg-[#c24b3e]' },
+  high: { bg: 'bg-[#c67a2e]/[0.06]', text: 'text-[#a5621f]', dot: 'bg-[#c67a2e]' },
+  medium: { bg: 'bg-[#6e8ca0]/[0.06]', text: 'text-[#52707f]', dot: 'bg-[#6e8ca0]' },
+  low: { bg: 'bg-[#7f9c78]/[0.06]', text: 'text-[#5f7c58]', dot: 'bg-[#7f9c78]' },
 };
 
 export const KanbanBoard: React.FC<KanbanBoardProps> = ({
@@ -67,11 +67,11 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
     const diffMs = due.getTime() - now.getTime();
     const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
     
-    if (diffDays < 0) return { text: `${Math.abs(diffDays)}d overdue`, color: 'text-red-400' };
-    if (diffDays === 0) return { text: 'Today', color: 'text-amber-400' };
-    if (diffDays === 1) return { text: 'Tomorrow', color: 'text-sky-400' };
-    if (diffDays <= 7) return { text: `${diffDays}d`, color: isLight ? 'text-slate-500' : 'text-white/40' };
-    return { text: due.toLocaleDateString('en', { month: 'short', day: 'numeric' }), color: isLight ? 'text-slate-500' : 'text-white/40' };
+    if (diffDays < 0) return { text: `${Math.abs(diffDays)}d overdue`, color: 'text-[#c24b3e]' };
+    if (diffDays === 0) return { text: 'Today', color: 'text-[#c6a667]' };
+    if (diffDays === 1) return { text: 'Tomorrow', color: 'text-[#6e8ca0]' };
+    if (diffDays <= 7) return { text: `${diffDays}d`, color: isLight ? 'text-stone-500' : 'text-white/40' };
+    return { text: due.toLocaleDateString('en', { month: 'short', day: 'numeric' }), color: isLight ? 'text-stone-500' : 'text-white/40' };
   };
 
   return (
@@ -81,25 +81,23 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
         return (
           <div
             key={column.id}
-            className={`flex-shrink-0 w-72 snap-start rounded-2xl border flex flex-col max-h-[calc(100vh-220px)] ${
-              isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/[0.03] border-white/10'
+            className={`flex-shrink-0 w-72 snap-start rounded-xl border flex flex-col max-h-[calc(100vh-220px)] ${
+              isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/[0.03] border-white/10'
             }`}
             onDrop={(e) => handleDrop(e, column.id)}
             onDragOver={handleDragOver}
           >
             {/* Column Header */}
             <div className={`flex items-center justify-between px-3 py-2.5 border-b ${
-              isLight ? 'border-slate-200' : 'border-white/10'
+              isLight ? 'border-stone-200' : 'border-white/10'
             }`}>
               <div className="flex items-center gap-2">
-                <span className="text-sm">{colDef.icon}</span>
-                <span className={`text-xs font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: colDef.color }} />
+                <span className={`text-[11px] font-medium uppercase tracking-[0.1em] ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                   {colDef.label}
                 </span>
               </div>
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                isLight ? 'bg-slate-200 text-slate-600' : 'bg-white/10 text-white/50'
-              }`}>
+              <span className={`text-[10px] font-medium tabular-nums ${isLight ? 'text-stone-400' : 'text-white/35'}`}>
                 {column.tasks.length}
               </span>
             </div>
@@ -108,7 +106,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
             <div className="flex-1 overflow-y-auto p-2 space-y-2 min-h-[100px]">
               {column.tasks.length === 0 && (
                 <div className={`text-center py-8 rounded-xl border border-dashed ${
-                  isLight ? 'border-slate-300 text-slate-400' : 'border-white/10 text-white/20'
+                  isLight ? 'border-stone-300 text-stone-400' : 'border-white/10 text-white/20'
                 }`}>
                   <p className="text-[11px]">Drop tasks here</p>
                 </div>
@@ -130,8 +128,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                     onClick={() => onEditTask(task)}
                     className={`rounded-xl p-3 cursor-pointer transition-all active:scale-[0.98] ${
                       isLight
-                        ? 'bg-white border border-slate-200 hover:border-amber-300 shadow-sm'
-                        : 'bg-[#1a1a1f] border border-white/5 hover:border-amber-500/30'
+                        ? 'bg-white border border-stone-200 hover:border-[#c6a667]/70 shadow-sm'
+                        : 'bg-[#1a1a1f] border border-white/5 hover:border-[#c6a667]/30'
                     } ${task.completed ? 'opacity-50' : ''}`}
                   >
                     {/* Priority + Category */}
@@ -142,7 +140,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                       </span>
                       {category && (
                         <>
-                          <span className={`text-[9px] ${isLight ? 'text-slate-300' : 'text-white/20'}`}>·</span>
+                          <span className={`text-[9px] ${isLight ? 'text-stone-300' : 'text-white/20'}`}>Â·</span>
                           <span className="text-[9px]" style={{ color: category.color }}>
                             {category.name}
                           </span>
@@ -154,7 +152,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                     <p className={`text-xs font-medium leading-relaxed mb-2 ${
                       task.completed
                         ? 'line-through opacity-50'
-                        : isLight ? 'text-slate-800' : 'text-white/90'
+                        : isLight ? 'text-stone-800' : 'text-white/90'
                     }`}>
                       {task.title}
                     </p>
@@ -164,13 +162,13 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                       <div className="flex flex-wrap gap-1 mb-2">
                         {task.tags.slice(0, 2).map(tag => (
                           <span key={tag} className={`text-[8px] px-1.5 py-0.5 rounded-full ${
-                            isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/5 text-white/50'
+                            isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/5 text-white/50'
                           }`}>
                             {tag}
                           </span>
                         ))}
                         {task.tags.length > 2 && (
-                          <span className={`text-[8px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                          <span className={`text-[8px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                             +{task.tags.length - 2}
                           </span>
                         )}
@@ -180,13 +178,13 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                     {/* Subtasks */}
                     {subtaskCount > 0 && (
                       <div className="flex items-center gap-1.5 mb-2">
-                        <div className={`flex-1 h-1 rounded-full overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+                        <div className={`flex-1 h-1 rounded-full overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
                           <div
-                            className="h-full rounded-full bg-emerald-500 transition-all"
+                            className="h-full rounded-full bg-[#7f9c78] transition-all"
                             style={{ width: `${(subtaskDone / subtaskCount) * 100}%` }}
                           />
                         </div>
-                        <span className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                        <span className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                           {subtaskDone}/{subtaskCount}
                         </span>
                       </div>
@@ -204,7 +202,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                         
                         {/* Time Tracked */}
                         {trackedTime > 0 && (
-                          <span className={`flex items-center gap-0.5 text-[9px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                          <span className={`flex items-center gap-0.5 text-[9px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                             <Clock className="w-2.5 h-2.5" />
                             {formatDuration(trackedTime)}
                           </span>
@@ -216,8 +214,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                         onClick={(e) => { e.stopPropagation(); onToggleComplete(task.id); }}
                         className={`p-1 rounded-full transition-colors ${
                           task.completed
-                            ? 'text-emerald-400'
-                            : isLight ? 'text-slate-300 hover:text-emerald-500' : 'text-white/20 hover:text-emerald-400'
+                            ? 'text-[#7f9c78]'
+                            : isLight ? 'text-stone-300 hover:text-[#7f9c78]' : 'text-white/20 hover:text-[#7f9c78]'
                         }`}
                       >
                         {task.completed ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}

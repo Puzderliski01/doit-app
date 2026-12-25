@@ -59,8 +59,8 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
           onFocus={() => setExpanded(true)}
           onKeyDown={handleKeyDown}
           placeholder={t('tasks.newTask')}
-          className={`flex-1 bg-transparent text-sm font-medium outline-none placeholder:text-slate-400 ${
-            isLight ? 'text-slate-900' : 'text-white'
+          className={`flex-1 bg-transparent text-sm font-medium outline-none placeholder:text-stone-400 ${
+            isLight ? 'text-stone-900' : 'text-white'
           }`}
         />
         {title.trim() && (
@@ -75,7 +75,7 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
           <button
             onClick={() => setExpanded(!expanded)}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-              isLight ? 'text-slate-400 hover:text-slate-600' : 'text-white/40 hover:text-white/60'
+              isLight ? 'text-stone-400 hover:text-stone-600' : 'text-white/40 hover:text-white/60'
             }`}
           >
             <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
@@ -86,7 +86,7 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
       {/* Expanded options */}
       {expanded && (
         <div className={`px-3 pb-3 pt-0 border-t ${
-          isLight ? 'border-slate-100' : 'border-white/5'
+          isLight ? 'border-stone-100' : 'border-white/5'
         }`}>
           <div className="flex items-center gap-2 mt-2.5">
             {/* Category select */}
@@ -95,7 +95,7 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
               onChange={(e) => setCategoryId(e.target.value)}
               className={`flex-1 text-xs font-medium px-3 py-2 rounded-xl border outline-none transition-colors cursor-pointer ${
                 isLight
-                  ? 'bg-slate-50 border-slate-200 text-slate-700 hover:border-orange-300'
+                  ? 'bg-stone-50 border-stone-200 text-stone-700 hover:border-orange-300'
                   : 'bg-white/5 border-white/10 text-white/70 hover:border-orange-500/30'
               }`}
             >

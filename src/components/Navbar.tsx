@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, ListTodo, Dumbbell, Settings, Plus, Moon, Sun, Bell, FileText, ChevronDown, X, Flame, Sparkles, LogOut, User, House } from 'lucide-react';
+import { Home, ListTodo, Dumbbell, Plus, Bell, FileText, Moon, Sun, X, Flame, LogOut, User, GraduationCap } from 'lucide-react';
 
 interface NavbarProps {
   currentView: string;
@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const tabs = [
     { id: 'home', label: 'Home', icon: <Home className="w-4 h-4" /> },
     { id: 'tasks', label: 'Tasks', icon: <ListTodo className="w-4 h-4" /> },
-    { id: 'house', label: 'Kuća', icon: <House className="w-4 h-4" /> },
+    { id: 'study', label: 'Study', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'fitness', label: 'Fitness', icon: <Dumbbell className="w-4 h-4" /> },
   ];
 
@@ -47,8 +47,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`sticky top-0 z-40 hidden sm:block ${
-        isLight ? 'bg-white/80' : 'bg-[#0a0a0a]/80'
+      className={`sticky top-[var(--statusbar-total)] z-40 hidden sm:block ${
+        isLight ? 'bg-white/80' : 'bg-[#0b0a09]/80'
       } backdrop-blur-2xl`}
       style={{
         boxShadow: isLight
@@ -59,29 +59,29 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-14">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#c8ff00] to-[#b8f000] flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-[#0a0a0a]" />
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#c6a667] flex items-center justify-center">
+              <span className="text-[15px] font-heading font-semibold text-[#14120e] leading-none">D</span>
             </div>
-            <span className={`text-sm font-bold tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
+            <span className={`text-sm font-heading font-medium tracking-wide ${isLight ? 'text-gray-900' : 'text-white'}`}>
               DoIT
             </span>
           </div>
 
           {/* Center Nav */}
-          <nav className={`flex gap-1 p-1 rounded-xl ${isLight ? 'bg-gray-100' : 'bg-white/[0.04]'}`}>
+          <nav className={`flex gap-0.5 p-1 rounded-xl ${isLight ? 'bg-black/[0.04]' : 'bg-white/[0.03]'}`}>
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => onViewChange(tab.id)}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   currentView === tab.id
                     ? isLight
-                      ? 'bg-white text-gray-900 shadow-sm'
-                      : 'bg-white/10 text-white'
+                      ? 'bg-white text-gray-900 shadow-[0_1px_2px_rgba(0,0,0,0.05)]'
+                      : 'bg-white/[0.08] text-white'
                     : isLight
-                      ? 'text-gray-500 hover:text-gray-700'
-                      : 'text-white/40 hover:text-white/60'
+                      ? 'text-gray-400 hover:text-gray-600'
+                      : 'text-white/35 hover:text-white/55'
                 }`}
               >
                 {tab.icon}
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Bell className="w-4 h-4" />
               {unreadNotifsCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#c8ff00] text-[#0a0a0a] text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#c6a667] text-[#0b0a09] text-[9px] font-bold flex items-center justify-center">
                   {unreadNotifsCount > 9 ? '9+' : unreadNotifsCount}
                 </span>
               )}
@@ -125,10 +125,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="relative">
               <button
                 onClick={() => setShowActions(!showActions)}
-                className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#c8ff00] to-[#b8f000] flex items-center justify-center shadow-md hover:shadow-lg transition-all active:scale-95"
-                style={{ boxShadow: '0 2px 12px rgba(200, 255, 0, 0.25)' }}
+                className="w-8 h-8 rounded-lg bg-[#c6a667] hover:bg-[#d0b078] flex items-center justify-center transition-all active:scale-95"
               >
-                <Plus className={`w-4 h-4 text-[#0a0a0a] transition-transform ${showActions ? 'rotate-45' : ''}`} />
+                <Plus className={`w-4 h-4 text-[#14120e] transition-transform ${showActions ? 'rotate-45' : ''}`} />
               </button>
 
               {/* Dropdown */}
@@ -136,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowActions(false)} />
                   <div className={`absolute right-0 top-12 z-50 w-48 py-2 rounded-xl border ${
-                    isLight ? 'bg-white shadow-lg shadow-black/8 border-gray-100' : 'bg-[#18181b] border-white/5'
+                    isLight ? 'bg-white shadow-lg shadow-black/8 border-gray-100' : 'bg-[#191817] border-white/5'
                   }`}>
                     <button
                       onClick={() => { onOpenNewTask(); setShowActions(false); }}
@@ -144,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         isLight ? 'text-gray-700 hover:bg-gray-50' : 'text-white/80 hover:bg-white/5'
                       }`}
                     >
-                      <ListTodo className="w-4 h-4 text-[#c8ff00]" />
+                      <ListTodo className="w-4 h-4 text-[#c6a667]" />
                       New Task
                     </button>
                     <button
@@ -153,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         isLight ? 'text-gray-700 hover:bg-gray-50' : 'text-white/80 hover:bg-white/5'
                       }`}
                     >
-                      <Flame className="w-4 h-4 text-orange-400" />
+                      <Flame className="w-4 h-4 text-[#c67a2e]" />
                       Workout Mode
                     </button>
                   </div>
@@ -166,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={onToggleTheme}
               className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
                 isLight
-                  ? 'bg-amber-50 text-amber-600 hover:bg-amber-100'
+                  ? 'bg-[#c6a667]/12 text-[#7a6233] hover:bg-[#c6a667]/20'
                   : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/70'
               }`}
             >
@@ -189,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setShowUserMenu(false)} />
                     <div className={`absolute right-0 top-12 z-50 w-56 py-2 rounded-xl border ${
-                      isLight ? 'bg-white shadow-lg shadow-black/8 border-gray-100' : 'bg-[#18181b] border-white/5'
+                      isLight ? 'bg-white shadow-lg shadow-black/8 border-gray-100' : 'bg-[#191817] border-white/5'
                     }`}>
                       <div className={`px-4 py-2 border-b ${isLight ? 'border-gray-100' : 'border-white/5'}`}>
                         <p className={`text-xs font-semibold ${isLight ? 'text-gray-900' : 'text-white'}`}>{currentUser.displayName || 'User'}</p>
@@ -202,12 +201,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                             isLight ? 'text-gray-700 hover:bg-gray-50' : 'text-white/80 hover:bg-white/5'
                           }`}
                         >
-                          <User className="w-4 h-4 text-[#c8ff00]" />
+                          <User className="w-4 h-4 text-[#c6a667]" />
                           Sign In / Sign Up
                         </button>
                       )}
                       <div className={`px-4 py-1.5 flex items-center gap-2 ${isLight ? 'text-gray-400' : 'text-white/20'}`}>
-                        <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-green-400' : 'bg-red-400'}`}></span>
+                        <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-[#7f9c78]' : 'bg-[#c24b3e]'}`}></span>
                         <span className="text-[10px]">{isOnline ? 'Online' : 'Offline'}</span>
                         {lastSyncTime && <span className="text-[10px] ml-auto">Synced {lastSyncTime}</span>}
                       </div>
@@ -218,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             ) : (
               <button
                 onClick={onOpenAuth}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#c8ff00]/15 to-[#b8f000]/15 text-[#c8ff00] text-xs font-semibold hover:from-[#c8ff00]/25 hover:to-[#b8f000]/25 transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#c6a667]/30 text-[#c6a667] text-xs font-medium hover:bg-[#c6a667]/10 transition-all"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign In

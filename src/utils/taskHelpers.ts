@@ -72,11 +72,11 @@ export const DEFAULT_TASK_TEMPLATES: TaskTemplate[] = [
 
 // Kanban column definitions
 export const KANBAN_COLUMNS: { id: KanbanColumn; label: string; color: string; icon: string }[] = [
-  { id: 'backlog', label: 'Backlog', color: '#6b7280', icon: '📥' },
-  { id: 'todo', label: 'To Do', color: '#3b82f6', icon: '📋' },
-  { id: 'in_progress', label: 'In Progress', color: '#f59e0b', icon: '⚡' },
-  { id: 'review', label: 'Review', color: '#8b5cf6', icon: '🔍' },
-  { id: 'done', label: 'Done', color: '#22c55e', icon: '✅' },
+  { id: 'backlog', label: 'Backlog', color: '#7a746a', icon: '' },
+  { id: 'todo', label: 'To Do', color: '#6e8ca0', icon: '' },
+  { id: 'in_progress', label: 'In Progress', color: '#c67a2e', icon: '' },
+  { id: 'review', label: 'Review', color: '#7d7296', icon: '' },
+  { id: 'done', label: 'Done', color: '#7f9c78', icon: '' },
 ];
 
 // Get kanban column for a task (default to 'todo' if not set)

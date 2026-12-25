@@ -171,15 +171,13 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
       {/* Hero Rank Card */}
       <div className={`rounded-2xl p-5 border relative overflow-hidden liquid-glass-card ${
         isLight
-          ? 'bg-gradient-to-br from-amber-50/80 to-orange-50/80 border-amber-200/50'
-          : 'bg-gradient-to-br from-amber-500/10 to-orange-500/10 border-amber-500/20'
+          ? 'bg-[#c6a667]/[0.07] border-[#c6a667]/25'
+          : 'bg-[#c6a667]/[0.05] border-[#c6a667]/20'
       }`}>
-        <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full blur-3xl opacity-30"
-          style={{ background: rankInfo.color }} />
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-lg relative"
-            style={{ background: `${rankInfo.color}20`, border: `2px solid ${rankInfo.color}40`, boxShadow: `0 0 20px ${rankInfo.color}30` }}>
-            <span className="drop-shadow-lg">{rankInfo.icon}</span>
+          <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl relative"
+            style={{ background: `${rankInfo.color}18`, border: `1px solid ${rankInfo.color}40` }}>
+            <span>{rankInfo.icon}</span>
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
@@ -189,7 +187,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
               </span>
               <Medal className="w-3.5 h-3.5 shrink-0" style={{ color: rankInfo.color }} />
             </div>
-            <p className={`text-sm mt-0.5 ${isLight ? 'text-slate-600' : 'text-white/70'}`}>
+            <p className={`text-sm mt-0.5 ${isLight ? 'text-stone-600' : 'text-white/70'}`}>
               {stats.xp} XP Total
             </p>
             {progress.nextRank && (
@@ -198,7 +196,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                   <div className="h-full rounded-full transition-all duration-500"
                     style={{ width: `${progress.percent}%`, background: rankInfo.color }} />
                 </div>
-                <p className={`text-[11px] mt-1 ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+                <p className={`text-[11px] mt-1 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
                   {progress.current}/{progress.needed} XP to {progress.nextRank.rank}
                 </p>
               </div>
@@ -208,7 +206,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
         {/* Quick Log CTA */}
         <button
           onClick={onOpenLogModal}
-          className="mt-4 w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+          className="mt-4 w-full py-3 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] font-semibold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2"
         >
           <Plus className="w-4 h-4" />
           Log Workout
@@ -216,7 +214,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
       </div>
 
       {/* Tab Navigation */}
-      <div className={`flex gap-1 p-1 rounded-xl ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+      <div className={`flex gap-1 p-1 rounded-xl ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
         {TABS.map((tab) => (
           <button
             key={tab.id}
@@ -224,10 +222,10 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             className={`relative flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
               activeTab === tab.id
                 ? isLight
-                  ? 'text-amber-600'
-                  : 'text-amber-400'
+                  ? 'text-[#7a6233]'
+                  : 'text-[#c6a667]'
                 : isLight
-                  ? 'text-slate-500 hover:text-slate-700'
+                  ? 'text-stone-500 hover:text-stone-700'
                   : 'text-white/50 hover:text-white/70'
             }`}
           >
@@ -254,30 +252,30 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             {/* Weekly Goal */}
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Target className="w-4 h-4 text-emerald-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Target className="w-4 h-4 text-[#7f9c78]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Weekly Goal
                 </h3>
               </div>
               <div className="flex items-center justify-center">
                 <div className="relative w-24 h-24">
                   <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                    <circle cx="50" cy="50" r="42" fill="none" strokeWidth="6" className={isLight ? 'stroke-slate-100' : 'stroke-white/5'} />
+                    <circle cx="50" cy="50" r="42" fill="none" strokeWidth="6" className={isLight ? 'stroke-stone-100' : 'stroke-white/5'} />
                     <circle
                       cx="50" cy="50" r="42" fill="none" strokeWidth="6" strokeLinecap="round"
-                      stroke={weeklyGoal.percent >= 100 ? '#22c55e' : weeklyGoal.percent >= 50 ? '#f59e0b' : '#3b82f6'}
+                      stroke={weeklyGoal.percent >= 100 ? '#7f9c78' : weeklyGoal.percent >= 50 ? '#c6a667' : '#6e8ca0'}
                       strokeDasharray={`${2 * Math.PI * 42}`}
                       strokeDashoffset={`${2 * Math.PI * 42 * (1 - weeklyGoal.percent / 100)}`}
                       className="transition-all duration-1000"
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className={`text-xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{weeklyGoal.completed}</span>
-                    <span className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>/ {weeklyGoal.goal} days</span>
+                    <span className={`text-xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{weeklyGoal.completed}</span>
+                    <span className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>/ {weeklyGoal.goal} days</span>
                   </div>
                 </div>
               </div>
-              <p className={`text-[10px] text-center mt-2 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+              <p className={`text-[10px] text-center mt-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                 {weeklyGoal.percent >= 100 ? 'Goal reached!' : `${weeklyGoal.goal - weeklyGoal.completed} more to go`}
               </p>
             </div>
@@ -285,25 +283,25 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             {/* Today's Focus */}
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Sun className="w-4 h-4 text-orange-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Sun className="w-4 h-4 text-[#c6a667]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Today's Focus
                 </h3>
               </div>
               {todaysFocus ? (
                 <div className="text-center">
                   <span className="text-3xl">{todaysFocus.icon}</span>
-                  <p className={`text-sm font-bold mt-2 ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <p className={`text-sm font-bold mt-2 ${isLight ? 'text-stone-900' : 'text-white'}`}>
                     {todaysFocus.label}
                   </p>
-                  <p className={`text-[10px] mt-1 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                  <p className={`text-[10px] mt-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                     {todaysFocus.reason}
                   </p>
                 </div>
               ) : (
                 <div className="text-center">
-                  <Dumbbell className={`w-8 h-8 mx-auto ${isLight ? 'text-slate-300' : 'text-white/20'}`} />
-                  <p className={`text-[10px] mt-2 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                  <Dumbbell className={`w-8 h-8 mx-auto ${isLight ? 'text-stone-300' : 'text-white/20'}`} />
+                  <p className={`text-[10px] mt-2 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                     Log workouts to get suggestions
                   </p>
                 </div>
@@ -317,28 +315,28 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
               icon={<Dumbbell className="w-3.5 h-3.5" />}
               value={stats.totalWorkouts.toString()}
               label="Workouts"
-              color="#f59e0b"
+              color="#c6a667"
               isLight={isLight}
             />
             <QuickStat
               icon={<Flame className="w-3.5 h-3.5" />}
               value={`${stats.currentStreak}d`}
               label="Streak"
-              color="#ef4444"
+              color="#c24b3e"
               isLight={isLight}
             />
             <QuickStat
               icon={<TrendingUp className="w-3.5 h-3.5" />}
               value={getFormattedVolume(convertWeight(stats.totalVolume, stats.totalVolumeUnit), userProfile.weightUnit)}
               label="Volume"
-              color="#3b82f6"
+              color="#6e8ca0"
               isLight={isLight}
             />
             <QuickStat
               icon={<Timer className="w-3.5 h-3.5" />}
               value={avgDuration > 0 ? `${avgDuration}m` : '-'}
               label="Avg Time"
-              color="#22c55e"
+              color="#7f9c78"
               isLight={isLight}
             />
           </div>
@@ -347,8 +345,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-blue-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <BarChart3 className="w-4 h-4 text-[#6e8ca0]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   This Week vs Last
                 </h3>
               </div>
@@ -379,12 +377,12 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-emerald-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Calendar className="w-4 h-4 text-[#7f9c78]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Last 30 Days
                 </h3>
               </div>
-              <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+              <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                 {activeDays.filter(d => d.count > 0).length} active days
               </span>
             </div>
@@ -392,8 +390,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
               {activeDays.map((day) => {
                 const intensity = day.count === 0 ? 0 : day.count === 1 ? 1 : 2;
                 const colors = isLight
-                  ? ['bg-slate-100', 'bg-emerald-200', 'bg-emerald-500']
-                  : ['bg-white/5', 'bg-emerald-500/30', 'bg-emerald-500'];
+                  ? ['bg-stone-100', 'bg-[#7f9c78]/25', 'bg-[#7f9c78]']
+                  : ['bg-white/5', 'bg-[#7f9c78]/30', 'bg-[#7f9c78]'];
                 return (
                   <div
                     key={day.date}
@@ -409,25 +407,25 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-cyan-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Activity className="w-4 h-4 text-[#6e8ca0]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Training Consistency
                 </h3>
               </div>
-              <span className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <span className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 {consistency}%
               </span>
             </div>
-            <div className={`h-2 rounded-full overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+            <div className={`h-2 rounded-full overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
               <div
                 className="h-full rounded-full transition-all duration-1000"
                 style={{
                   width: `${consistency}%`,
-                  background: consistency >= 80 ? '#22c55e' : consistency >= 50 ? '#f59e0b' : '#ef4444',
+                  background: consistency >= 80 ? '#7f9c78' : consistency >= 50 ? '#c6a667' : '#c24b3e',
                 }}
               />
             </div>
-            <p className={`text-[10px] mt-2 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+            <p className={`text-[10px] mt-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
               {consistency >= 80 ? 'Excellent consistency!' : consistency >= 50 ? 'Good, keep it up' : 'Try to train more regularly'}
             </p>
           </div>
@@ -437,14 +435,14 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-amber-400" />
-                  <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <Zap className="w-4 h-4 text-[#c6a667]" />
+                  <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                     Quick Log
                   </h3>
                 </div>
                 <button
                   onClick={onOpenLogModal}
-                  className={`text-[10px] font-semibold ${isLight ? 'text-amber-600 hover:text-amber-700' : 'text-amber-400 hover:text-amber-300'}`}
+                  className={`text-[10px] font-semibold ${isLight ? 'text-[#7a6233] hover:text-[#7a6233]' : 'text-[#c6a667] hover:text-[#c6a667]/70'}`}
                 >
                   View All →
                 </button>
@@ -456,22 +454,22 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                     onClick={() => exercise && onSelectExercise(exercise.id)}
                     className={`flex flex-col p-3 rounded-xl text-left transition-all active:scale-[0.97] ${
                       isLight
-                        ? 'bg-gradient-to-br from-slate-50 to-white border border-slate-100 hover:shadow-md'
+                        ? 'bg-gradient-to-br from-stone-50 to-white border border-stone-100 hover:shadow-md'
                         : 'bg-gradient-to-br from-white/[0.04] to-white/[0.02] border border-white/[0.06] hover:border-white/[0.12]'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-lg">{MUSCLE_GROUP_ICONS[exercise?.muscleGroup || 'chest']}</span>
                       <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
-                        isLight ? 'bg-amber-100 text-amber-600' : 'bg-amber-500/15 text-amber-400'
+                        isLight ? 'bg-[#c6a667]/15 text-[#7a6233]' : 'bg-[#c6a667]/15 text-[#c6a667]'
                       }`}>
                         #{i + 1}
                       </span>
                     </div>
-                    <span className={`text-xs font-semibold truncate ${isLight ? 'text-slate-800' : 'text-white/80'}`}>
+                    <span className={`text-xs font-semibold truncate ${isLight ? 'text-stone-800' : 'text-white/80'}`}>
                       {exercise?.name}
                     </span>
-                    <span className={`text-[9px] mt-0.5 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                    <span className={`text-[9px] mt-0.5 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                       {count}x logged
                     </span>
                   </button>
@@ -484,8 +482,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {recentEntries.length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Clock className="w-4 h-4 text-green-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Clock className="w-4 h-4 text-[#7f9c78]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Recent Activity
                 </h3>
               </div>
@@ -496,7 +494,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                   return (
                     <div key={entry.id}
                       className={`flex items-center justify-between p-3 rounded-xl transition-all ${
-                        isLight ? 'bg-slate-50 hover:bg-slate-100' : 'bg-white/5 hover:bg-white/[0.07]'
+                        isLight ? 'bg-stone-50 hover:bg-stone-100' : 'bg-white/5 hover:bg-white/[0.07]'
                       }`}>
                       <div className="flex items-center gap-3 min-w-0">
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
@@ -505,23 +503,23 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                           <span className="text-sm">{MUSCLE_GROUP_ICONS[entry.muscleGroup]}</span>
                         </div>
                         <div className="min-w-0">
-                          <span className={`text-xs font-semibold block truncate ${isLight ? 'text-slate-800' : 'text-white/80'}`}>
+                          <span className={`text-xs font-semibold block truncate ${isLight ? 'text-stone-800' : 'text-white/80'}`}>
                             {entry.exerciseName}
                           </span>
-                          <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                          <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                             {completedSets} sets · {entryVolume > 0 ? `${entryVolume.toLocaleString()} ${entry.weightUnit || 'kg'}` : 'BW'}
                           </span>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {entry.mood && <span className="text-xs">{MOOD_EMOJI[entry.mood]}</span>}
-                        <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                        <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                           {new Date(entry.date).toLocaleDateString('en', { month: 'short', day: 'numeric' })}
                         </span>
                         {onDeleteEntry && (
                           <button
                             onClick={() => onDeleteEntry(entry.id)}
-                            className={`p-1 rounded-lg cursor-pointer ${isLight ? 'text-slate-400 hover:text-red-500 hover:bg-red-50' : 'text-white/20 hover:text-red-400 hover:bg-red-500/10'}`}
+                            className={`p-1 rounded-lg cursor-pointer ${isLight ? 'text-stone-400 hover:text-[#c24b3e] hover:bg-[#c24b3e]/[0.06]' : 'text-white/20 hover:text-[#c24b3e] hover:bg-[#c24b3e]/10'}`}
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -538,12 +536,12 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Target className="w-4 h-4 text-purple-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Target className="w-4 h-4 text-[#7d7296]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Muscle Balance
                 </h3>
               </div>
-              <span className={`text-[10px] font-bold ${muscleBalance >= 80 ? 'text-green-400' : muscleBalance >= 50 ? 'text-amber-400' : 'text-red-400'}`}>
+              <span className={`text-[10px] font-bold ${muscleBalance >= 80 ? 'text-[#7f9c78]' : muscleBalance >= 50 ? 'text-[#c6a667]' : 'text-[#c24b3e]'}`}>
                 {muscleBalance}%
               </span>
             </div>
@@ -568,14 +566,14 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                     const r = (m.rankIdx / maxRankIdx) * 80;
                     return `${100 + r * Math.cos(angle)},${100 + r * Math.sin(angle)}`;
                   }).join(' ')}
-                  fill="rgba(200,255,0,0.15)" stroke="#c8ff00" strokeWidth="2"
+                  fill="rgba(198,166,103,0.15)" stroke="#c6a667" strokeWidth="2"
                 />
                 {muscleRadarData.map((m, i) => {
                   const angle = (i * 2 * Math.PI / muscleRadarData.length) - Math.PI / 2;
                   const r = (m.rankIdx / maxRankIdx) * 80;
                   return (
                     <circle key={i} cx={100 + r * Math.cos(angle)} cy={100 + r * Math.sin(angle)}
-                      r="4" fill="#c8ff00" stroke={isLight ? '#fff' : '#121215'} strokeWidth="2" />
+                      r="4" fill="#c6a667" stroke={isLight ? '#fff' : '#131211'} strokeWidth="2" />
                   );
                 })}
                 {muscleRadarData.map((m, i) => {
@@ -583,7 +581,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                   return (
                     <text key={i} x={100 + 95 * Math.cos(angle)} y={100 + 95 * Math.sin(angle)}
                       textAnchor="middle" dominantBaseline="middle"
-                      className={`text-[8px] font-semibold ${isLight ? 'fill-slate-500' : 'fill-white/40'}`}>
+                      className={`text-[8px] font-semibold ${isLight ? 'fill-stone-500' : 'fill-white/40'}`}>
                       {m.icon}
                     </text>
                   );
@@ -593,7 +591,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             <div className="flex flex-wrap gap-1.5 mt-2">
               {muscleRadarData.slice(0, 6).map((m) => (
                 <span key={m.muscle} className={`text-[9px] px-1.5 py-0.5 rounded-full font-medium ${
-                  isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/10 text-white/60'
+                  isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'
                 }`}>
                   {m.icon} {m.label} Lv.{m.rankIdx}
                 </span>
@@ -606,12 +604,12 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-yellow-400" />
-                  <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <Trophy className="w-4 h-4 text-[#c6a667]" />
+                  <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                     Personal Records
                   </h3>
                 </div>
-                <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                   {Object.keys(stats.personalRecords).length} PRs
                 </span>
               </div>
@@ -623,18 +621,18 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                     <div key={exerciseId}
                       className={`relative p-2.5 rounded-xl overflow-hidden ${
                         isRecentPR
-                          ? isLight ? 'bg-gradient-to-br from-yellow-50 to-amber-50 border border-yellow-200' : 'bg-gradient-to-br from-yellow-500/10 to-amber-500/10 border border-yellow-500/20'
-                          : isLight ? 'bg-slate-50' : 'bg-white/5'
+                          ? isLight ? 'bg-[#c6a667]/[0.06] border border-[#c6a667]/25' : 'bg-gradient-to-br from-[#c6a667]/10 to-[#c6a667]/10 border border-[#c6a667]/20'
+                          : isLight ? 'bg-stone-50' : 'bg-white/5'
                       }`}
                     >
                       {isRecentPR && <span className="absolute top-1 right-1 text-[8px]">🏆</span>}
-                      <p className={`text-[10px] font-semibold truncate ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+                      <p className={`text-[10px] font-semibold truncate ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                         {exercise?.name || exerciseId}
                       </p>
-                      <p className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                      <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                         {pr.weight} {userProfile.weightUnit} × {pr.reps}
                       </p>
-                      <p className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                      <p className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                         {new Date(pr.date).toLocaleDateString('en', { month: 'short', day: 'numeric' })}
                       </p>
                     </div>
@@ -648,17 +646,17 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Flame className="w-4 h-4 text-orange-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Flame className="w-4 h-4 text-[#c6a667]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Streak Calendar
                 </h3>
               </div>
               <div className="flex items-center gap-2">
                 {stats.currentStreak > 0 && (
-                  <span className="text-[10px] font-bold text-orange-400">🔥 {stats.currentStreak}d</span>
+                  <span className="text-[10px] font-bold text-[#c6a667]">🔥 {stats.currentStreak}d</span>
                 )}
                 {stats.bestStreak > 0 && (
-                  <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                  <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                     Best: {stats.bestStreak}d
                   </span>
                 )}
@@ -672,8 +670,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                 const count = entries.filter(e => e.date === dateStr).length;
                 const intensity = count === 0 ? 0 : count === 1 ? 1 : 2;
                 const colors = isLight
-                  ? ['bg-slate-100', 'bg-orange-200', 'bg-orange-500']
-                  : ['bg-white/5', 'bg-orange-500/30', 'bg-orange-500'];
+                  ? ['bg-stone-100', 'bg-[#c6a667]/30', 'bg-[#c6a667]']
+                  : ['bg-white/5', 'bg-[#c6a667]/30', 'bg-[#c6a667]'];
                 return (
                   <div key={i} className={`w-2.5 h-2.5 rounded-[3px] ${colors[intensity]}`}
                     title={`${dateStr}: ${count} workout${count !== 1 ? 's' : ''}`} />
@@ -681,11 +679,11 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
               })}
             </div>
             <div className="flex items-center gap-2 mt-2">
-              <span className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>Less</span>
-              {(isLight ? ['bg-slate-100', 'bg-orange-200', 'bg-orange-500'] : ['bg-white/5', 'bg-orange-500/30', 'bg-orange-500']).map((c, i) => (
+              <span className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>Less</span>
+              {(isLight ? ['bg-stone-100', 'bg-[#c6a667]/30', 'bg-[#c6a667]'] : ['bg-white/5', 'bg-[#c6a667]/30', 'bg-[#c6a667]']).map((c, i) => (
                 <div key={i} className={`w-2.5 h-2.5 rounded-[3px] ${c}`} />
               ))}
-              <span className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>More</span>
+              <span className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>More</span>
             </div>
           </div>
 
@@ -694,8 +692,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-cyan-400" />
-                  <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <TrendingUp className="w-4 h-4 text-[#6e8ca0]" />
+                  <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                     Progressive Overload
                   </h3>
                 </div>
@@ -711,20 +709,20 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                   const change = prevVol > 0 ? ((latestVol - prevVol) / prevVol * 100) : 0;
                   const isUp = change > 0;
                   return (
-                    <div key={exercise.id} className={`flex items-center gap-3 p-2.5 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
+                    <div key={exercise.id} className={`flex items-center gap-3 p-2.5 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
                       <span className="text-lg">{MUSCLE_GROUP_ICONS[exercise.muscleGroup]}</span>
                       <div className="flex-1 min-w-0">
-                        <p className={`text-xs font-semibold truncate ${isLight ? 'text-slate-800' : 'text-white/80'}`}>
+                        <p className={`text-xs font-semibold truncate ${isLight ? 'text-stone-800' : 'text-white/80'}`}>
                           {exercise.name}
                         </p>
-                        <p className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                        <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                           {latestVol.toLocaleString()} vol
                         </p>
                       </div>
                       <div className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold ${
                         change === 0
                           ? isLight ? 'bg-gray-100 text-gray-500' : 'bg-white/5 text-white/30'
-                          : isUp ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'
+                          : isUp ? 'bg-[#7f9c78]/10 text-[#7f9c78]' : 'bg-[#c24b3e]/10 text-[#c24b3e]'
                       }`}>
                         {change === 0 ? '—' : isUp ? '↑' : '↓'} {Math.abs(change).toFixed(0)}%
                       </div>
@@ -743,8 +741,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {weeklyData.length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <BarChart3 className="w-4 h-4 text-blue-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <BarChart3 className="w-4 h-4 text-[#6e8ca0]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Volume Trend
                 </h3>
               </div>
@@ -754,17 +752,17 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                   const height = maxVol > 0 ? (week.volume / maxVol) * 100 : 0;
                   return (
                     <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                      <span className={`text-[8px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                      <span className={`text-[8px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                         {getFormattedVolume(week.volume, userProfile.weightUnit)}
                       </span>
                       <div className="w-full rounded-t-md transition-all"
                         style={{
                           height: `${Math.max(height, 4)}%`,
                           background: isLight
-                            ? 'linear-gradient(to top, #3b82f6, #60a5fa)'
-                            : 'linear-gradient(to top, #3b82f680, #60a5fa80)',
+                            ? 'linear-gradient(to top, #6e8ca0, #6e8ca0)'
+                            : 'linear-gradient(to top, #6e8ca080, #6e8ca080)',
                         }} />
-                      <span className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                      <span className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                         {week.week.slice(5)}
                       </span>
                     </div>
@@ -778,8 +776,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {muscleStats.length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Target className="w-4 h-4 text-purple-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Target className="w-4 h-4 text-[#7d7296]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Muscle Distribution
                 </h3>
               </div>
@@ -787,14 +785,14 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                 {muscleStats.slice(0, 8).map(({ group, count, percent }) => (
                   <div key={group} className="flex items-center gap-3">
                     <span className="text-sm w-5">{MUSCLE_GROUP_ICONS[group]}</span>
-                    <span className={`text-[11px] w-16 ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+                    <span className={`text-[11px] w-16 ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                       {MUSCLE_GROUP_LABELS[group]}
                     </span>
                     <div className={`flex-1 h-1.5 rounded-full overflow-hidden liquid-glass-subtle`}>
                       <div className="h-full rounded-full transition-all"
                         style={{ width: `${percent}%`, background: MUSCLE_GROUP_COLORS[group] }} />
                     </div>
-                    <span className={`text-[10px] w-8 text-right ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                    <span className={`text-[10px] w-8 text-right ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                       {percent}%
                     </span>
                   </div>
@@ -806,8 +804,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {/* Muscle Ranks */}
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center gap-2 mb-3">
-              <Medal className="w-4 h-4 text-amber-400" />
-              <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <Medal className="w-4 h-4 text-[#c6a667]" />
+              <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 Muscle Ranks
               </h3>
             </div>
@@ -823,7 +821,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                       className={`p-2.5 rounded-xl liquid-glass-subtle`}>
                       <div className="flex items-center gap-1.5 mb-1">
                         <span className="text-sm">{MUSCLE_GROUP_ICONS[group]}</span>
-                        <span className={`text-[10px] font-semibold truncate ${isLight ? 'text-slate-700' : 'text-white/80'}`}>
+                        <span className={`text-[10px] font-semibold truncate ${isLight ? 'text-stone-700' : 'text-white/80'}`}>
                           {MUSCLE_GROUP_LABELS[group]}
                         </span>
                       </div>
@@ -837,7 +835,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                         <div className="h-full rounded-full transition-all"
                           style={{ width: `${muscleProgress.percent}%`, background: muscleRankInfo.color }} />
                       </div>
-                      <p className={`text-[9px] mt-0.5 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                      <p className={`text-[9px] mt-0.5 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                         {data.xp} XP
                       </p>
                     </div>
@@ -850,13 +848,13 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {Object.keys(stats.personalRecords).length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Trophy className="w-4 h-4 text-amber-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Trophy className="w-4 h-4 text-[#c6a667]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Personal Records
                 </h3>
               </div>
               <div className="relative pl-4 space-y-3">
-                <div className={`absolute left-1.5 top-1 bottom-1 w-0.5 rounded-full ${isLight ? 'bg-slate-200' : 'bg-white/10'}`} />
+                <div className={`absolute left-1.5 top-1 bottom-1 w-0.5 rounded-full ${isLight ? 'bg-stone-200' : 'bg-white/10'}`} />
                 {(Object.entries(stats.personalRecords) as [string, { weight: number; reps: number; date: string }][])
                   .sort(([, a], [, b]) => new Date(b.date).getTime() - new Date(a.date).getTime())
                   .slice(0, 5)
@@ -865,18 +863,18 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                     return (
                       <div key={exerciseId} className="relative flex items-start gap-3">
                         <div className={`absolute -left-3 w-3 h-3 rounded-full border-2 ${
-                          i === 0 ? 'bg-emerald-500 border-emerald-400' : isLight ? 'bg-white border-slate-300' : 'bg-[#121215] border-white/20'
+                          i === 0 ? 'bg-[#7f9c78] border-[#7f9c78]' : isLight ? 'bg-white border-stone-300' : 'bg-[#131211] border-white/20'
                         }`} />
                         <div className="flex-1">
                           <div className="flex items-center gap-2">
-                            <span className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>{exercise?.name || exerciseId}</span>
-                            {i === 0 && <Star className="w-3 h-3 text-amber-400 fill-amber-400" />}
+                            <span className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>{exercise?.name || exerciseId}</span>
+                            {i === 0 && <Star className="w-3 h-3 text-[#c6a667] fill-[#c6a667]" />}
                           </div>
                           <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[11px] font-bold text-emerald-400">
+                            <span className="text-[11px] font-bold text-[#7f9c78]">
                               {convertWeight(pr.weight, userProfile.weightUnit)} {userProfile.weightUnit} × {pr.reps}
                             </span>
-                            <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                            <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                               {new Date(pr.date).toLocaleDateString('en', { month: 'short', day: 'numeric' })}
                             </span>
                           </div>
@@ -892,25 +890,25 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {monthlySummary.length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <BarChart3 className="w-4 h-4 text-blue-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <BarChart3 className="w-4 h-4 text-[#6e8ca0]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Monthly Summary
                 </h3>
               </div>
               <div className="space-y-2">
                 {monthlySummary.slice(0, 4).map((month, i) => (
-                  <div key={month.month} className={`flex items-center gap-3 p-2.5 rounded-xl ${i === 0 ? (isLight ? 'bg-blue-50' : 'bg-blue-500/10') : (isLight ? 'bg-slate-50' : 'bg-white/[0.03]')}`}>
-                    <div className={`w-10 h-10 rounded-lg flex flex-col items-center justify-center shrink-0 ${i === 0 ? 'bg-blue-500' : isLight ? 'bg-slate-200' : 'bg-white/10'}`}>
-                      <span className={`text-[10px] font-bold ${i === 0 ? 'text-white' : isLight ? 'text-slate-600' : 'text-white/70'}`}>
+                  <div key={month.month} className={`flex items-center gap-3 p-2.5 rounded-xl ${i === 0 ? (isLight ? 'bg-[#6e8ca0]/[0.06]' : 'bg-[#6e8ca0]/10') : (isLight ? 'bg-stone-50' : 'bg-white/[0.03]')}`}>
+                    <div className={`w-10 h-10 rounded-lg flex flex-col items-center justify-center shrink-0 ${i === 0 ? 'bg-[#6e8ca0]' : isLight ? 'bg-stone-200' : 'bg-white/10'}`}>
+                      <span className={`text-[10px] font-bold ${i === 0 ? 'text-white' : isLight ? 'text-stone-600' : 'text-white/70'}`}>
                         {new Date(month.month + '-01').toLocaleDateString('en', { month: 'short' })}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{month.workouts} workouts</span>
-                        <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>{getFormattedVolume(month.volume, userProfile.weightUnit)}</span>
+                        <span className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{month.workouts} workouts</span>
+                        <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>{getFormattedVolume(month.volume, userProfile.weightUnit)}</span>
                       </div>
-                      <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>Top: {month.topExercise}</span>
+                      <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>Top: {month.topExercise}</span>
                     </div>
                   </div>
                 ))}
@@ -921,8 +919,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {/* Volume Milestones */}
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center gap-2 mb-3">
-              <Trophy className="w-4 h-4 text-purple-400" />
-              <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <Trophy className="w-4 h-4 text-[#7d7296]" />
+              <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 Volume Milestones
               </h3>
             </div>
@@ -932,14 +930,14 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                   key={milestone.threshold}
                   className={`p-2 rounded-xl text-center ${
                     milestone.achieved
-                      ? isLight ? 'bg-purple-50 border border-purple-200' : 'bg-purple-500/10 border border-purple-500/20'
-                      : isLight ? 'bg-slate-50 border border-slate-200 opacity-50' : 'bg-white/5 border border-white/10 opacity-50'
+                      ? isLight ? 'bg-[#7d7296]/[0.06] border border-[#7d7296]/25' : 'bg-[#7d7296]/10 border border-[#7d7296]/20'
+                      : isLight ? 'bg-stone-50 border border-stone-200 opacity-50' : 'bg-white/5 border border-white/10 opacity-50'
                   }`}
                 >
                   <span className={`text-lg ${milestone.achieved ? '' : 'grayscale opacity-50'}`}>
                     {milestone.achieved ? '🏆' : '🔒'}
                   </span>
-                  <p className={`text-[9px] font-semibold mt-1 ${milestone.achieved ? (isLight ? 'text-purple-700' : 'text-purple-300') : (isLight ? 'text-slate-400' : 'text-white/30')}`}>
+                  <p className={`text-[9px] font-semibold mt-1 ${milestone.achieved ? (isLight ? 'text-[#5f5678]' : 'text-[#a9a2bb]') : (isLight ? 'text-stone-400' : 'text-white/30')}`}>
                     {milestone.label}
                   </p>
                 </div>
@@ -951,49 +949,49 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Heart className="w-4 h-4 text-pink-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Heart className="w-4 h-4 text-[#a56a8c]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Body Stats
                 </h3>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className={`p-3 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+              <div className={`p-3 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   Body Weight
                 </p>
-                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                  {userProfile.bodyWeight || '—'} <span className={`text-xs font-normal ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{userProfile.weightUnit}</span>
+                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                  {userProfile.bodyWeight || '—'} <span className={`text-xs font-normal ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{userProfile.weightUnit}</span>
                 </p>
               </div>
-              <div className={`p-3 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+              <div className={`p-3 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   Height
                 </p>
-                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                  {userProfile.heightCm || '—'} <span className={`text-xs font-normal ${isLight ? 'text-slate-400' : 'text-white/30'}`}>cm</span>
+                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                  {userProfile.heightCm || '—'} <span className={`text-xs font-normal ${isLight ? 'text-stone-400' : 'text-white/30'}`}>cm</span>
                 </p>
               </div>
-              <div className={`p-3 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+              <div className={`p-3 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   Total Volume
                 </p>
-                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   {getFormattedVolume(convertWeight(stats.totalVolume, stats.totalVolumeUnit), userProfile.weightUnit)}
                 </p>
               </div>
-              <div className={`p-3 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+              <div className={`p-3 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+                <p className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   Est. 1RM Best
                 </p>
-                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <p className={`text-lg font-bold mt-1 ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   {Object.values(stats.personalRecords).length > 0
                     ? Math.max(...Object.values(stats.personalRecords).map(pr => {
                         const w = convertWeight(pr.weight, stats.totalVolumeUnit);
                         return Math.round(w * (1 + pr.reps / 30));
                       }))
                     : '—'
-                  } <span className={`text-xs font-normal ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{userProfile.weightUnit}</span>
+                  } <span className={`text-xs font-normal ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{userProfile.weightUnit}</span>
                 </p>
               </div>
             </div>
@@ -1002,8 +1000,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {/* Workout Frequency by Day */}
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center gap-2 mb-3">
-              <Calendar className="w-4 h-4 text-emerald-400" />
-              <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <Calendar className="w-4 h-4 text-[#7f9c78]" />
+              <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 Workout Days
               </h3>
             </div>
@@ -1019,12 +1017,12 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                 const height = (dayEntries.length / maxDay) * 100;
                 return (
                   <div key={day} className="flex-1 flex flex-col items-center gap-1">
-                    <span className={`text-[8px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                    <span className={`text-[8px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                       {dayEntries.length}
                     </span>
-                    <div className={`w-full rounded-t-md ${isLight ? 'bg-emerald-400' : 'bg-emerald-500/60'}`}
+                    <div className={`w-full rounded-t-md ${isLight ? 'bg-[#7f9c78]' : 'bg-[#7f9c78]/60'}`}
                       style={{ height: `${Math.max(height, 8)}%` }} />
-                    <span className={`text-[8px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{day}</span>
+                    <span className={`text-[8px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{day}</span>
                   </div>
                 );
               })}
@@ -1035,20 +1033,20 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Hash className="w-4 h-4 text-cyan-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Hash className="w-4 h-4 text-[#6e8ca0]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Exercise Variety
                 </h3>
               </div>
-              <span className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <span className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 {Object.keys(stats.exerciseHistory).length}
               </span>
             </div>
-            <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+            <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
               Different exercises logged out of {59} available
             </p>
-            <div className={`h-1.5 rounded-full mt-2 overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
-              <div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-400"
+            <div className={`h-1.5 rounded-full mt-2 overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
+              <div className="h-full rounded-full bg-[#6e8ca0]"
                 style={{ width: `${(Object.keys(stats.exerciseHistory).length / 59) * 100}%` }} />
             </div>
           </div>
@@ -1061,20 +1059,20 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-amber-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Award className="w-4 h-4 text-[#c6a667]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Achievements
                 </h3>
               </div>
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                isLight ? 'bg-amber-50 text-amber-600' : 'bg-amber-500/10 text-amber-400'
+                isLight ? 'bg-[#c6a667]/[0.06] text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'
               }`}>
                 {unlockedAchievements.length}/{ACHIEVEMENTS.length}
               </span>
             </div>
-            <div className={`h-2 rounded-full overflow-hidden mb-4 ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+            <div className={`h-2 rounded-full overflow-hidden mb-4 ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
               <div
-                className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-1000"
+                className="h-full rounded-full bg-[#c6a667] transition-all duration-1000"
                 style={{ width: `${(unlockedAchievements.length / ACHIEVEMENTS.length) * 100}%` }}
               />
             </div>
@@ -1082,14 +1080,14 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             {/* Unlocked */}
             {unlockedAchievements.length > 0 && (
               <div className="mb-4">
-                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>UNLOCKED</p>
+                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>UNLOCKED</p>
                 <div className="grid grid-cols-3 gap-2">
                   {unlockedAchievements.map(a => (
                     <div key={a.id} className={`p-3 rounded-xl text-center ${
-                      isLight ? 'bg-amber-50 border border-amber-200/50' : 'bg-amber-500/10 border border-amber-500/20'
+                      isLight ? 'bg-[#c6a667]/[0.06] border border-[#c6a667]/30' : 'bg-[#c6a667]/10 border border-[#c6a667]/20'
                     }`}>
                       <span className="text-2xl">{a.icon}</span>
-                      <p className={`text-[10px] font-semibold mt-1 leading-tight ${isLight ? 'text-amber-700' : 'text-amber-300'}`}>
+                      <p className={`text-[10px] font-semibold mt-1 leading-tight ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]/70'}`}>
                         {a.name}
                       </p>
                     </div>
@@ -1101,14 +1099,14 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             {/* Locked */}
             {lockedAchievements.length > 0 && (
               <div>
-                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>LOCKED</p>
+                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>LOCKED</p>
                 <div className="space-y-2">
                   {lockedAchievements.slice(0, 8).map(a => (
-                    <div key={a.id} className={`flex items-center gap-3 p-2.5 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/[0.03]'}`}>
+                    <div key={a.id} className={`flex items-center gap-3 p-2.5 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/[0.03]'}`}>
                       <span className="text-lg grayscale opacity-40">{a.icon}</span>
                       <div className="flex-1 min-w-0">
-                        <p className={`text-[11px] font-semibold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{a.name}</p>
-                        <p className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{a.description}</p>
+                        <p className={`text-[11px] font-semibold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{a.name}</p>
+                        <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{a.description}</p>
                       </div>
                     </div>
                   ))}
@@ -1120,8 +1118,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {/* Rank Badges */}
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center gap-2 mb-3">
-              <Medal className="w-4 h-4 text-amber-400" />
-              <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <Medal className="w-4 h-4 text-[#c6a667]" />
+              <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 Rank Progress
               </h3>
             </div>
@@ -1134,17 +1132,17 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                     key={rank.rank}
                     className={`flex items-center gap-3 p-2 rounded-xl ${
                       isCurrent
-                        ? isLight ? 'bg-amber-50 border border-amber-200' : 'bg-amber-500/10 border border-amber-500/20'
-                        : isLight ? 'bg-slate-50' : 'bg-white/[0.03]'
+                        ? isLight ? 'bg-[#c6a667]/[0.06] border border-[#c6a667]/30' : 'bg-[#c6a667]/10 border border-[#c6a667]/20'
+                        : isLight ? 'bg-stone-50' : 'bg-white/[0.03]'
                     }`}
                   >
                     <span className="text-lg">{rank.icon}</span>
                     <div className="flex-1 min-w-0">
-                      <p className={`text-[11px] font-semibold ${isCurrent ? 'text-amber-500' : isAchieved ? (isLight ? 'text-slate-700' : 'text-white/70') : (isLight ? 'text-slate-400' : 'text-white/30')}`}>
+                      <p className={`text-[11px] font-semibold ${isCurrent ? 'text-[#c6a667]' : isAchieved ? (isLight ? 'text-stone-700' : 'text-white/70') : (isLight ? 'text-stone-400' : 'text-white/30')}`}>
                         {rank.rank}
                       </p>
                     </div>
-                    <span className={`text-[10px] ${isAchieved ? 'text-emerald-400' : (isLight ? 'text-slate-400' : 'text-white/30')}`}>
+                    <span className={`text-[10px] ${isAchieved ? 'text-[#7f9c78]' : (isLight ? 'text-stone-400' : 'text-white/30')}`}>
                       {isAchieved ? '✓' : `${rank.minXP} XP`}
                     </span>
                   </div>
@@ -1162,26 +1160,26 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             {/* Recovery Score */}
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Brain className="w-4 h-4 text-violet-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Brain className="w-4 h-4 text-[#7d7296]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Recovery
                 </h3>
               </div>
               <div className="flex items-center justify-center">
                 <div className="relative w-20 h-20">
                   <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                    <circle cx="50" cy="50" r="42" fill="none" strokeWidth="6" className={isLight ? 'stroke-slate-100' : 'stroke-white/5'} />
+                    <circle cx="50" cy="50" r="42" fill="none" strokeWidth="6" className={isLight ? 'stroke-stone-100' : 'stroke-white/5'} />
                     <circle
                       cx="50" cy="50" r="42" fill="none" strokeWidth="6" strokeLinecap="round"
-                      stroke={fatigueScore <= 30 ? '#22c55e' : fatigueScore <= 60 ? '#f59e0b' : '#ef4444'}
+                      stroke={fatigueScore <= 30 ? '#7f9c78' : fatigueScore <= 60 ? '#c6a667' : '#c24b3e'}
                       strokeDasharray={`${2 * Math.PI * 42}`}
                       strokeDashoffset={`${2 * Math.PI * 42 * (1 - (100 - fatigueScore) / 100)}`}
                       className="transition-all duration-1000"
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{100 - fatigueScore}%</span>
-                    <span className={`text-[8px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>recovered</span>
+                    <span className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{100 - fatigueScore}%</span>
+                    <span className={`text-[8px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>recovered</span>
                   </div>
                 </div>
               </div>
@@ -1190,26 +1188,26 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             {/* Muscle Balance */}
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Activity className="w-4 h-4 text-cyan-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Activity className="w-4 h-4 text-[#6e8ca0]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Balance
                 </h3>
               </div>
               <div className="flex items-center justify-center">
                 <div className="relative w-20 h-20">
                   <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                    <circle cx="50" cy="50" r="42" fill="none" strokeWidth="6" className={isLight ? 'stroke-slate-100' : 'stroke-white/5'} />
+                    <circle cx="50" cy="50" r="42" fill="none" strokeWidth="6" className={isLight ? 'stroke-stone-100' : 'stroke-white/5'} />
                     <circle
                       cx="50" cy="50" r="42" fill="none" strokeWidth="6" strokeLinecap="round"
-                      stroke={muscleBalance >= 80 ? '#22c55e' : muscleBalance >= 60 ? '#f59e0b' : '#ef4444'}
+                      stroke={muscleBalance >= 80 ? '#7f9c78' : muscleBalance >= 60 ? '#c6a667' : '#c24b3e'}
                       strokeDasharray={`${2 * Math.PI * 42}`}
                       strokeDashoffset={`${2 * Math.PI * 42 * (1 - muscleBalance / 100)}`}
                       className="transition-all duration-1000"
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{muscleBalance}%</span>
-                    <span className={`text-[8px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>balance</span>
+                    <span className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{muscleBalance}%</span>
+                    <span className={`text-[8px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>balance</span>
                   </div>
                 </div>
               </div>
@@ -1220,19 +1218,19 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {imbalances.length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <AlertTriangle className="w-4 h-4 text-amber-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <AlertTriangle className="w-4 h-4 text-[#c6a667]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Muscle Imbalances
                 </h3>
               </div>
               <div className="space-y-2">
                 {imbalances.map((imb) => (
-                  <div key={imb.muscle} className={`flex items-center gap-3 p-2 rounded-xl ${isLight ? 'bg-amber-50' : 'bg-amber-500/10'}`}>
+                  <div key={imb.muscle} className={`flex items-center gap-3 p-2 rounded-xl ${isLight ? 'bg-[#c6a667]/[0.06]' : 'bg-[#c6a667]/10'}`}>
                     <span className="text-sm">{imb.icon}</span>
-                    <span className={`text-xs font-medium flex-1 ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+                    <span className={`text-xs font-medium flex-1 ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                       {imb.label}
                     </span>
-                    <span className={`text-[10px] font-bold ${isLight ? 'text-amber-600' : 'text-amber-400'}`}>
+                    <span className={`text-[10px] font-bold ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>
                       -{imb.gap} ranks behind
                     </span>
                   </div>
@@ -1245,8 +1243,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {bestTimes.length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Sun className="w-4 h-4 text-orange-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Sun className="w-4 h-4 text-[#c6a667]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Best Time to Train
                 </h3>
               </div>
@@ -1257,16 +1255,16 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                   const isTop = i === 0;
                   return (
                     <div key={slot.slot} className="flex-1 flex flex-col items-center gap-1">
-                      <div className={`w-full rounded-t-md transition-all ${isTop ? 'bg-gradient-to-t from-orange-500 to-amber-400' : isLight ? 'bg-slate-200' : 'bg-white/10'}`}
+                      <div className={`w-full rounded-t-md transition-all ${isTop ? 'bg-[#c6a667]' : isLight ? 'bg-stone-200' : 'bg-white/10'}`}
                         style={{ height: `${Math.max(height, 8)}%` }} />
-                      <span className={`text-[8px] text-center leading-tight ${isTop ? (isLight ? 'text-orange-600 font-bold' : 'text-orange-400 font-bold') : (isLight ? 'text-slate-400' : 'text-white/30')}`}>
+                      <span className={`text-[8px] text-center leading-tight ${isTop ? (isLight ? 'text-[#7a6233] font-bold' : 'text-[#c6a667] font-bold') : (isLight ? 'text-stone-400' : 'text-white/30')}`}>
                         {slot.label}
                       </span>
                     </div>
                   );
                 })}
               </div>
-              <p className={`text-[10px] text-center mt-2 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+              <p className={`text-[10px] text-center mt-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                 Peak performance at {bestTimes[0]?.label}
               </p>
             </div>
@@ -1276,8 +1274,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {moodTrend.length > 0 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Heart className="w-4 h-4 text-pink-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Heart className="w-4 h-4 text-[#a56a8c]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Mood Trend
                 </h3>
               </div>
@@ -1285,13 +1283,13 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                 {moodTrend.map((m) => (
                   <div key={m.mood} className="flex items-center gap-3">
                     <span className="text-sm w-6">{MOOD_EMOJI[m.mood]}</span>
-                    <div className={`flex-1 h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+                    <div className={`flex-1 h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-pink-500 to-rose-400 transition-all"
+                        className="h-full rounded-full bg-[#a56a8c] transition-all"
                         style={{ width: `${m.percent}%` }}
                       />
                     </div>
-                    <span className={`text-[10px] w-8 text-right ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                    <span className={`text-[10px] w-8 text-right ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                       {m.percent}%
                     </span>
                   </div>
@@ -1304,8 +1302,8 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {entries.length > 5 && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Timer className="w-4 h-4 text-rose-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Timer className="w-4 h-4 text-[#a56a8c]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Training Load
                 </h3>
               </div>
@@ -1321,22 +1319,22 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                 return (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>This week volume</span>
-                      <span className={`text-[11px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+                      <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>This week volume</span>
+                      <span className={`text-[11px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                         {getFormattedVolume(thisWeekVol, userProfile.weightUnit)}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>vs last week</span>
-                      <span className={`text-[11px] font-bold ${volChange >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                      <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>vs last week</span>
+                      <span className={`text-[11px] font-bold ${volChange >= 0 ? 'text-[#7f9c78]' : 'text-[#c24b3e]'}`}>
                         {volChange >= 0 ? '+' : ''}{volChange}%
                       </span>
                     </div>
                     <div className={`mt-1 p-2 rounded-lg text-[10px] text-center ${
-                      volChange > 20 ? (isLight ? 'bg-red-50 text-red-600' : 'bg-red-500/10 text-red-400') :
-                      volChange > 10 ? (isLight ? 'bg-amber-50 text-amber-600' : 'bg-amber-500/10 text-amber-400') :
-                      volChange >= -10 ? (isLight ? 'bg-emerald-50 text-emerald-600' : 'bg-emerald-500/10 text-emerald-400') :
-                      (isLight ? 'bg-slate-50 text-slate-500' : 'bg-white/5 text-white/40')
+                      volChange > 20 ? (isLight ? 'bg-[#c24b3e]/[0.06] text-[#a83a2e]' : 'bg-[#c24b3e]/10 text-[#c24b3e]') :
+                      volChange > 10 ? (isLight ? 'bg-[#c6a667]/[0.06] text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]') :
+                      volChange >= -10 ? (isLight ? 'bg-[#7f9c78]/[0.06] text-[#5f7c58]' : 'bg-[#7f9c78]/10 text-[#7f9c78]') :
+                      (isLight ? 'bg-stone-50 text-stone-500' : 'bg-white/5 text-white/40')
                     }`}>
                       {volChange > 20 ? 'High volume spike — watch for overtraining' :
                        volChange > 10 ? 'Progressive overload — good progress' :
@@ -1353,21 +1351,21 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {topExercises.length > 0 && topExercises[0].exercise && (
             <div className={`rounded-2xl p-4 border liquid-glass-card`}>
               <div className="flex items-center gap-2 mb-3">
-                <Lightbulb className="w-4 h-4 text-yellow-400" />
-                <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <Lightbulb className="w-4 h-4 text-[#c6a667]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Try These Instead
                 </h3>
               </div>
-              <p className={`text-[10px] mb-2 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+              <p className={`text-[10px] mb-2 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                 Alternatives for {topExercises[0].exercise.name}:
               </p>
               <div className="space-y-1.5">
                 {getExerciseSubstitutions(topExercises[0].exercise.id).map((sub, i) => (
-                  <div key={i} className={`flex items-center gap-2 p-2 rounded-lg ${isLight ? 'bg-slate-50' : 'bg-white/[0.03]'}`}>
-                    <ArrowRight className="w-3 h-3 text-yellow-400 shrink-0" />
+                  <div key={i} className={`flex items-center gap-2 p-2 rounded-lg ${isLight ? 'bg-stone-50' : 'bg-white/[0.03]'}`}>
+                    <ArrowRight className="w-3 h-3 text-[#c6a667] shrink-0" />
                     <div className="flex-1">
-                      <span className={`text-xs font-medium ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{sub.name}</span>
-                      <span className={`text-[10px] ml-1.5 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{sub.reason}</span>
+                      <span className={`text-xs font-medium ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{sub.name}</span>
+                      <span className={`text-[10px] ml-1.5 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{sub.reason}</span>
                     </div>
                   </div>
                 ))}
@@ -1378,69 +1376,69 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {/* Workout Split Suggestion */}
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center gap-2 mb-3">
-              <Brain className="w-4 h-4 text-indigo-400" />
-              <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <Brain className="w-4 h-4 text-[#7d7296]" />
+              <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 Suggested Split
               </h3>
             </div>
             <div className="space-y-2">
               {[
-                { day: 'Push', muscles: 'Chest, Shoulders, Triceps', icon: '💪', color: 'text-red-400' },
-                { day: 'Pull', muscles: 'Back, Biceps', icon: '🦾', color: 'text-blue-400' },
-                { day: 'Legs', muscles: 'Quads, Hamstrings, Glutes', icon: '🦵', color: 'text-green-400' },
+                { day: 'Push', muscles: 'Chest, Shoulders, Triceps', icon: '💪', color: 'text-[#c24b3e]' },
+                { day: 'Pull', muscles: 'Back, Biceps', icon: '🦾', color: 'text-[#6e8ca0]' },
+                { day: 'Legs', muscles: 'Quads, Hamstrings, Glutes', icon: '🦵', color: 'text-[#7f9c78]' },
               ].map((split) => (
-                <div key={split.day} className={`flex items-center gap-3 p-2.5 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
+                <div key={split.day} className={`flex items-center gap-3 p-2.5 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
                   <span className="text-lg">{split.icon}</span>
                   <div className="flex-1">
                     <p className={`text-xs font-bold ${split.color}`}>{split.day}</p>
-                    <p className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{split.muscles}</p>
+                    <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{split.muscles}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <p className={`text-[10px] mt-2 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+            <p className={`text-[10px] mt-2 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
               Based on your training frequency and muscle balance
             </p>
           </div>
 
           {/* Weekly Summary Card */}
-          <div className={`rounded-2xl p-4 border liquid-glass-card bg-gradient-to-br ${isLight ? 'from-blue-50/50 to-indigo-50/50 border-blue-200/50' : 'from-blue-500/5 to-indigo-500/5 border-blue-500/10'}`}>
+          <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'bg-[#6e8ca0]/[0.06] border-[#6e8ca0]/25' : 'from-[#6e8ca0]/5 to-[#7d7296]/5 border-[#6e8ca0]/10'}`}>
             <div className="flex items-center gap-2 mb-3">
-              <BarChart3 className="w-4 h-4 text-blue-400" />
-              <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <BarChart3 className="w-4 h-4 text-[#6e8ca0]" />
+              <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 This Week's Summary
               </h3>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div className="text-center">
-                <p className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <p className={`text-2xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   {weeklyComparison.thisWeek.workouts}
                 </p>
-                <p className={`text-[9px] font-semibold ${isLight ? 'text-slate-400' : 'text-white/30'}`}>Workouts</p>
+                <p className={`text-[9px] font-semibold ${isLight ? 'text-stone-400' : 'text-white/30'}`}>Workouts</p>
                 {weeklyComparison.changes.workouts !== 0 && (
-                  <span className={`text-[9px] font-bold ${weeklyComparison.changes.workouts > 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  <span className={`text-[9px] font-bold ${weeklyComparison.changes.workouts > 0 ? 'text-[#7f9c78]' : 'text-[#c24b3e]'}`}>
                     {weeklyComparison.changes.workouts > 0 ? '+' : ''}{weeklyComparison.changes.workouts}%
                   </span>
                 )}
               </div>
               <div className="text-center">
-                <p className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <p className={`text-2xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   {weeklyComparison.thisWeek.sets}
                 </p>
-                <p className={`text-[9px] font-semibold ${isLight ? 'text-slate-400' : 'text-white/30'}`}>Sets</p>
+                <p className={`text-[9px] font-semibold ${isLight ? 'text-stone-400' : 'text-white/30'}`}>Sets</p>
                 {weeklyComparison.changes.sets !== 0 && (
-                  <span className={`text-[9px] font-bold ${weeklyComparison.changes.sets > 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  <span className={`text-[9px] font-bold ${weeklyComparison.changes.sets > 0 ? 'text-[#7f9c78]' : 'text-[#c24b3e]'}`}>
                     {weeklyComparison.changes.sets > 0 ? '+' : ''}{weeklyComparison.changes.sets}%
                   </span>
                 )}
               </div>
               <div className="text-center">
-                <p className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <p className={`text-2xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   {getFormattedVolume(weeklyComparison.thisWeek.volume, userProfile.weightUnit)}
                 </p>
-                <p className={`text-[9px] font-semibold ${isLight ? 'text-slate-400' : 'text-white/30'}`}>Volume</p>
+                <p className={`text-[9px] font-semibold ${isLight ? 'text-stone-400' : 'text-white/30'}`}>Volume</p>
                 {weeklyComparison.changes.volume !== 0 && (
-                  <span className={`text-[9px] font-bold ${weeklyComparison.changes.volume > 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  <span className={`text-[9px] font-bold ${weeklyComparison.changes.volume > 0 ? 'text-[#7f9c78]' : 'text-[#c24b3e]'}`}>
                     {weeklyComparison.changes.volume > 0 ? '+' : ''}{weeklyComparison.changes.volume}%
                   </span>
                 )}
@@ -1451,31 +1449,31 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
           {/* Recovery Tips */}
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center gap-2 mb-3">
-              <Sun className="w-4 h-4 text-amber-400" />
-              <h3 className={`text-xs font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <Sun className="w-4 h-4 text-[#c6a667]" />
+              <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 Recovery Tips
               </h3>
             </div>
             <div className="space-y-2">
               {fatigueScore > 70 && (
-                <div className={`flex items-start gap-2 p-2.5 rounded-xl ${isLight ? 'bg-red-50' : 'bg-red-500/5'}`}>
-                  <AlertTriangle className="w-3.5 h-3.5 text-red-400 mt-0.5 shrink-0" />
-                  <p className={`text-[11px] ${isLight ? 'text-red-600' : 'text-red-300'}`}>
+                <div className={`flex items-start gap-2 p-2.5 rounded-xl ${isLight ? 'bg-[#c24b3e]/[0.06]' : 'bg-[#c24b3e]/5'}`}>
+                  <AlertTriangle className="w-3.5 h-3.5 text-[#c24b3e] mt-0.5 shrink-0" />
+                  <p className={`text-[11px] ${isLight ? 'text-[#a83a2e]' : 'text-[#d6877c]'}`}>
                     High fatigue detected. Consider a deload day or lighter session.
                   </p>
                 </div>
               )}
               {fatigueScore < 30 && (
-                <div className={`flex items-start gap-2 p-2.5 rounded-xl ${isLight ? 'bg-green-50' : 'bg-green-500/5'}`}>
-                  <Zap className="w-3.5 h-3.5 text-green-400 mt-0.5 shrink-0" />
-                  <p className={`text-[11px] ${isLight ? 'text-green-600' : 'text-green-300'}`}>
+                <div className={`flex items-start gap-2 p-2.5 rounded-xl ${isLight ? 'bg-[#7f9c78]/[0.06]' : 'bg-[#7f9c78]/5'}`}>
+                  <Zap className="w-3.5 h-3.5 text-[#7f9c78] mt-0.5 shrink-0" />
+                  <p className={`text-[11px] ${isLight ? 'text-[#5f7c58]' : 'text-[#9ab593]'}`}>
                     You're well recovered! Great time for an intense session.
                   </p>
                 </div>
               )}
-              <div className={`flex items-start gap-2 p-2.5 rounded-xl ${isLight ? 'bg-blue-50' : 'bg-blue-500/5'}`}>
-                <Timer className="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" />
-                <p className={`text-[11px] ${isLight ? 'text-blue-600' : 'text-blue-300'}`}>
+              <div className={`flex items-start gap-2 p-2.5 rounded-xl ${isLight ? 'bg-[#6e8ca0]/[0.06]' : 'bg-[#6e8ca0]/5'}`}>
+                <Timer className="w-3.5 h-3.5 text-[#6e8ca0] mt-0.5 shrink-0" />
+                <p className={`text-[11px] ${isLight ? 'text-[#52707f]' : 'text-[#6e8ca0]/70'}`}>
                   Aim for 7-9 hours of sleep for optimal muscle recovery.
                 </p>
               </div>
@@ -1487,11 +1485,11 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
       {/* Empty State */}
       {stats.totalWorkouts === 0 && (
         <div className={`text-center py-12 rounded-2xl border liquid-glass-card`}>
-          <Dumbbell className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-slate-300' : 'text-white/20'}`} />
-          <p className={`text-sm font-medium ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+          <Dumbbell className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-stone-300' : 'text-white/20'}`} />
+          <p className={`text-sm font-medium ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
             No workouts logged yet
           </p>
-          <p className={`text-xs mt-1 ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+          <p className={`text-xs mt-1 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
             Tap "Log Workout" to start tracking your training
           </p>
         </div>
@@ -1519,10 +1517,10 @@ function QuickStat({
       <div className="flex items-center justify-center mb-1" style={{ color }}>
         {icon}
       </div>
-      <p className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+      <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
         {value}
       </p>
-      <p className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+      <p className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
         {label}
       </p>
     </div>
@@ -1542,18 +1540,18 @@ function CompareItem({
   isLight: boolean;
 }) {
   return (
-    <div className={`p-2.5 rounded-xl ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-      <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{label}</p>
-      <p className={`text-sm font-bold mt-0.5 ${isLight ? 'text-slate-900' : 'text-white'}`}>{thisWeek}</p>
+    <div className={`p-2.5 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+      <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{label}</p>
+      <p className={`text-sm font-bold mt-0.5 ${isLight ? 'text-stone-900' : 'text-white'}`}>{thisWeek}</p>
       <div className="flex items-center gap-0.5 mt-0.5">
         {change > 0 ? (
-          <TrendingUp className="w-3 h-3 text-emerald-400" />
+          <TrendingUp className="w-3 h-3 text-[#7f9c78]" />
         ) : change < 0 ? (
-          <TrendingDown className="w-3 h-3 text-red-400" />
+          <TrendingDown className="w-3 h-3 text-[#c24b3e]" />
         ) : (
-          <Minus className="w-3 h-3 text-slate-400" />
+          <Minus className="w-3 h-3 text-stone-400" />
         )}
-        <span className={`text-[10px] font-bold ${change > 0 ? 'text-emerald-400' : change < 0 ? 'text-red-400' : 'text-slate-400'}`}>
+        <span className={`text-[10px] font-bold ${change > 0 ? 'text-[#7f9c78]' : change < 0 ? 'text-[#c24b3e]' : 'text-stone-400'}`}>
           {change > 0 ? '+' : ''}{change}%
         </span>
       </div>

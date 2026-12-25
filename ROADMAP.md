@@ -5,6 +5,8 @@
 ## Gde smo danas (v3.0)
 
 - **Zadaci** — kategorije, prioritetni matriks, kanban, kalendar, ponavljajući zadaci, grupe sa join kodom
+- **Study (novo)** — predmeti, sesije učenja sa tajmerom (timestamp-based, preživljava reload),
+  dnevni/nedeljni ciljevi, istorija po danu + **Fokus/Pomodoro** (faze, ciklusi, pauze)
 - **Fitnes** — rutine, log vežbi, XP/rangovi, dostignuća, leaderboard
 - **Ishrana** — meal plan, makroi
 - **AI** — Gemini integracija (breakdown, uvidi)

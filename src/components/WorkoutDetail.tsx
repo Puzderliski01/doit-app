@@ -305,7 +305,7 @@ export const WorkoutDetail: React.FC<WorkoutDetailProps> = ({
       <div className="py-6">
         <button
           onClick={() => { haptic.mediumClick(); onStartWorkout(); }}
-          className="w-full py-4 rounded-[16px] bg-neon-400 text-[#0a0a0a] font-bold text-sm flex items-center justify-center gap-2 neon-glow cursor-pointer"
+          className="w-full py-4 rounded-[16px] bg-neon-400 text-[#0b0a09] font-bold text-sm flex items-center justify-center gap-2 neon-glow cursor-pointer"
         >
           <Play className="w-5 h-5" fill="currentColor" />
           Start Workout

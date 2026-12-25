@@ -88,10 +88,10 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+          <h1 className={`text-2xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
             {t('groups.title')}
           </h1>
-          <p className={`text-sm mt-1 ${isLight ? 'text-slate-500' : 'text-white/60'}`}>
+          <p className={`text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/60'}`}>
             {t('groups.subtitle')}
           </p>
         </div>
@@ -100,8 +100,8 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             onClick={() => { haptic.lightTap(); setShowJoin(!showJoin); setShowCreate(false); }}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
               showJoin
-                ? 'bg-blue-500 text-white border-blue-500'
-                : isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-white/5 border-white/10 text-white/70'
+                ? 'bg-[#c6a667] text-[#14120e] border-[#c6a667]'
+                : isLight ? 'bg-white border-stone-200 text-stone-700' : 'bg-white/5 border-white/10 text-white/70'
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" />
@@ -111,8 +111,8 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             onClick={() => { haptic.lightTap(); setShowCreate(!showCreate); setShowJoin(false); }}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
               showCreate
-                ? 'bg-orange-500 text-white border-orange-500'
-                : isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-white/5 border-white/10 text-white/70'
+                ? 'bg-[#c67a2e] text-white border-[#c67a2e]'
+                : isLight ? 'bg-white border-stone-200 text-stone-700' : 'bg-white/5 border-white/10 text-white/70'
             }`}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -123,8 +123,8 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
 
       {/* Join Form */}
       {showJoin && (
-        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-          <p className={`text-xs font-semibold mb-3 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+          <p className={`text-xs font-semibold mb-3 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
             {t('groups.joinCode')}
           </p>
           <div className="flex gap-2">
@@ -135,25 +135,25 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
               placeholder={t('groups.joinCodePlaceholder')}
               maxLength={6}
               className={`flex-1 px-4 py-3 rounded-xl border text-center text-lg font-mono font-bold tracking-[0.3em] ${
-                isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+                isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
               }`}
             />
             <button
               onClick={handleJoin}
               disabled={loading || joinCode.length < 6}
-              className="px-5 py-3 rounded-xl bg-blue-500 text-white font-bold text-sm disabled:opacity-40 cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-[#c6a667] text-[#14120e] font-semibold text-sm disabled:opacity-40 cursor-pointer"
             >
               {loading ? '...' : t('groups.join')}
             </button>
           </div>
-          {error && <p className="text-xs text-red-500 mt-2">{error}</p>}
+          {error && <p className="text-xs text-[#c24b3e] mt-2">{error}</p>}
         </div>
       )}
 
       {/* Create Form */}
       {showCreate && (
-        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-          <p className={`text-xs font-semibold mb-3 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+          <p className={`text-xs font-semibold mb-3 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
             {t('groups.createGroup')}
           </p>
           <input
@@ -162,7 +162,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             onChange={(e) => setNewGroupName(e.target.value)}
             placeholder={t('groups.groupName')}
             className={`w-full px-4 py-3 rounded-xl border text-sm mb-2 ${
-              isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
             }`}
           />
           <input
@@ -171,14 +171,14 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             onChange={(e) => setNewGroupDesc(e.target.value)}
             placeholder={t('groups.description')}
             className={`w-full px-4 py-3 rounded-xl border text-sm mb-3 ${
-              isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
             }`}
           />
           <div className="flex gap-2">
             <button
               onClick={() => setShowCreate(false)}
               className={`flex-1 px-4 py-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${
-                isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-white/60'
+                isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
               }`}
             >
               {t('groups.cancel')}
@@ -186,23 +186,23 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             <button
               onClick={handleCreate}
               disabled={loading || !newGroupName.trim()}
-              className="flex-1 px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-[#c67a2e] text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
             >
               {loading ? '...' : t('groups.createGroup')}
             </button>
           </div>
-          {error && <p className="text-xs text-red-500 mt-2">{error}</p>}
+          {error && <p className="text-xs text-[#c24b3e] mt-2">{error}</p>}
         </div>
       )}
 
       {/* Groups List */}
       {groups.length === 0 ? (
-        <div className={`text-center py-16 rounded-2xl border ${isLight ? 'bg-white border-slate-200' : 'bg-white/5 border-white/10'}`}>
-          <Users className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-slate-300' : 'text-white/20'}`} />
-          <p className={`text-sm font-semibold mb-1 ${isLight ? 'text-slate-700' : 'text-white/80'}`}>
+        <div className={`text-center py-16 rounded-2xl border ${isLight ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'}`}>
+          <Users className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-stone-300' : 'text-white/20'}`} />
+          <p className={`text-sm font-semibold mb-1 ${isLight ? 'text-stone-700' : 'text-white/80'}`}>
             {t('groups.noGroupsYet')}
           </p>
-          <p className={`text-xs ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+          <p className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
             {t('groups.noGroupsDesc')}
           </p>
         </div>
@@ -214,13 +214,13 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
               <div
                 key={group.id}
                 className={`rounded-2xl border overflow-hidden liquid-glass-card ${
-                  isLight ? 'border-slate-200' : 'border-white/10'
+                  isLight ? 'border-stone-200' : 'border-white/10'
                 }`}
               >
                 {/* Group Header */}
                 <div
                   className={`px-4 py-3 flex items-center gap-3 cursor-pointer transition-colors ${
-                    isLight ? 'hover:bg-slate-50' : 'hover:bg-white/5'
+                    isLight ? 'hover:bg-stone-50' : 'hover:bg-white/5'
                   }`}
                   onClick={() => { haptic.lightTap(); onSelectGroup(group); }}
                 >
@@ -231,26 +231,26 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                     {group.name[0]?.toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className={`text-sm font-bold truncate ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                    <p className={`text-sm font-bold truncate ${isLight ? 'text-stone-900' : 'text-white'}`}>
                       {group.name}
                     </p>
-                    <p className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                    <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                       {group.members.length} member{group.members.length !== 1 ? 's' : ''} · {group.description || 'No description'}
                     </p>
                   </div>
-                  <ChevronRight className={`w-4 h-4 shrink-0 ${isLight ? 'text-slate-300' : 'text-white/30'}`} />
+                  <ChevronRight className={`w-4 h-4 shrink-0 ${isLight ? 'text-stone-300' : 'text-white/30'}`} />
                 </div>
 
                 {/* Join Code + Members */}
-                <div className={`px-4 py-3 border-t ${isLight ? 'border-slate-100' : 'border-white/5'}`}>
+                <div className={`px-4 py-3 border-t ${isLight ? 'border-stone-100' : 'border-white/5'}`}>
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                    <span className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                       {t('groups.joinCodeLabel')}
                     </span>
                     {isAdmin && (
                       <button
                         onClick={() => handleRefreshCode(group.id)}
-                        className={`text-[10px] flex items-center gap-1 cursor-pointer ${isLight ? 'text-slate-400 hover:text-slate-600' : 'text-white/40 hover:text-white/60'}`}
+                        className={`text-[10px] flex items-center gap-1 cursor-pointer ${isLight ? 'text-stone-400 hover:text-stone-600' : 'text-white/40 hover:text-white/60'}`}
                       >
                         <RefreshCw className="w-3 h-3" /> {t('groups.refresh')}
                       </button>
@@ -258,13 +258,13 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                   </div>
                   <div className="flex items-center gap-2 mb-3">
                     <code className={`flex-1 text-center py-2 rounded-lg text-lg font-mono font-bold tracking-[0.2em] ${
-                      isLight ? 'bg-slate-100 text-slate-800' : 'bg-white/5 text-white'
+                      isLight ? 'bg-stone-100 text-stone-800' : 'bg-white/5 text-white'
                     }`}>
                       {group.joinCode}
                     </code>
                     <button
                       onClick={() => handleCopyCode(group.joinCode)}
-                      className="p-2 rounded-lg bg-blue-500/10 text-blue-500 cursor-pointer"
+                      className="p-2 rounded-lg bg-[#c6a667]/10 text-[#c6a667] cursor-pointer"
                     >
                       {copied === group.joinCode ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     </button>
@@ -276,19 +276,19 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                       <div
                         key={m.uid}
                         className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-medium ${
-                          isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/5 text-white/60'
+                          isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/5 text-white/60'
                         }`}
                         title={m.email}
                       >
                         {m.photoURL ? (
                           <img src={m.photoURL} alt="" className="w-4 h-4 rounded-full object-cover" referrerPolicy="no-referrer" />
                         ) : (
-                          <span className="w-4 h-4 rounded-full bg-slate-300 dark:bg-white/20 flex items-center justify-center text-[8px]">
+                          <span className="w-4 h-4 rounded-full bg-stone-300 dark:bg-white/20 flex items-center justify-center text-[8px]">
                             {m.displayName[0]?.toUpperCase()}
                           </span>
                         )}
                         {m.displayName}
-                        {m.role === 'admin' && <Crown className="w-3 h-3 text-amber-400" />}
+                        {m.role === 'admin' && <Crown className="w-3 h-3 text-[#c6a667]" />}
                       </div>
                     ))}
                   </div>
@@ -297,14 +297,14 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                   <div className="flex gap-2 mt-3">
                     <button
                       onClick={() => onSelectGroup(group)}
-                      className="flex-1 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold cursor-pointer"
+                      className="flex-1 py-2 rounded-xl bg-[#c67a2e] text-white text-xs font-bold cursor-pointer"
                     >
                       {t('groups.openTasks')}
                     </button>
                     {isAdmin ? (
                       <button
                         onClick={() => handleDelete(group.id)}
-                        className="p-2 rounded-xl bg-red-500/10 text-red-500 cursor-pointer"
+                        className="p-2 rounded-xl bg-[#c24b3e]/10 text-[#c24b3e] cursor-pointer"
                         title={t('groups.deleteGroup')}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -312,7 +312,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                     ) : (
                       <button
                         onClick={() => handleLeave(group.id)}
-                        className="p-2 rounded-xl bg-red-500/10 text-red-500 cursor-pointer"
+                        className="p-2 rounded-xl bg-[#c24b3e]/10 text-[#c24b3e] cursor-pointer"
                         title={t('groups.leaveGroup')}
                       >
                         <LogOut className="w-4 h-4" />

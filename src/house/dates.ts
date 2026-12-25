@@ -4,14 +4,20 @@
  */
 import type { HouseRepeat, HouseTask } from './types';
 
+/**
+ * Imena dana, RESTO PO INDEKSU DANA U NEDELJI KOJI KORISTI `weekday`
+ * (0 = ponedeljak … 6 = nedelja) — u skladu sa `occursOn`/`periodIndex`
+ * i sa `DAN_KRATKO`. (Pre: bio je obrnut, pa je "nedelja" u formi značila
+ * ponedeljak.)
+ */
 export const DAN = [
-  'nedelja',
   'ponedeljak',
   'utorak',
   'sreda',
   'četvrtak',
   'petak',
   'subota',
+  'nedelja',
 ];
 
 export const DAN_KRATKO = ['pon', 'uto', 'sre', 'čet', 'pet', 'sub', 'ned'];

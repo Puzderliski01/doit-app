@@ -122,7 +122,7 @@ export const BrowseScreen: React.FC<BrowseScreenProps> = ({
               activeTab === tab
                 ? isLight
                   ? 'bg-[#1a1a1a] text-white'
-                  : 'bg-neon-400 text-[#0a0a0a]'
+                  : 'bg-neon-400 text-[#0b0a09]'
                 : isLight
                   ? 'bg-[#f0f0f0] text-[#666] hover:bg-[#e5e5e5]'
                   : 'bg-[#1a1a1a] text-white/60 hover:bg-[#252525]'
@@ -186,7 +186,7 @@ export const BrowseScreen: React.FC<BrowseScreenProps> = ({
 
                 {/* Difficulty badge */}
                 <div className="absolute bottom-2 left-2 flex items-center gap-1">
-                  <span className="px-2 py-0.5 rounded-full bg-neon-400 text-[#0a0a0a] text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-neon-400 text-[#0b0a09] text-[10px] font-bold">
                     {workout.difficulty}
                   </span>
                 </div>

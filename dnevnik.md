@@ -1,0 +1,273 @@
+# DoIT — dnevnik
+
+## 25.12.2026 — HUD testovi zeleni + IndexedDB za fitnes/ishranu ✅
+- **`hud.test.ts` padovi rešeni:** `summarizeTaskPulse` je zvao `isDueToday`/`isOverdue` bez `now`, a helperi su interno koristili pravi `new Date()`. `dateHelpers`: `isOverdue`/`isDueToday`/`isDueThisWeek` dobili opcioni `now` param; `summarizeTaskPulse` sada deterministički računa (overdue je kalendarski — rok danas nije overdue; `doneToday` gleda `completedAt` kad postoji, `dueDate` je fallback).
+- **`src/core/idb.ts`** — promise KV wrapper nad IndexedDB (`doit-db` / `kv`), fail-safe API (`kvGet/kvSet/kvDelete/kvKeys/kvClear`), in-memory fallback kad nema `indexedDB` + `setKvBackend` test hook.
+- **`src/core/localData.ts`** — fitnes/ishrana u IDB pod istim `doit*` ključevima kao ranije; automatska migracija legacy localStorage vrednosti (upis u IDB → tek onda brisanje stare kopije); per-user fitness ključevi; `clearLocalData`.
+- **Integracija:** `useFirestoreSync` hidrira fitnes iz IDB-a (gost/local + auth cache), čuva kroz IDB uz `fitnessHydratedRef` (prazan početni state ne prepisuje podatke), subskripcije i migracija ka Firestore rade preko IDB-a. `useNutrition` hidrira iz IDB-a i osluškuje `backup:restored` / `data:cleared`. `useSettings`: export/import preko async backup-a, Clear Data briše i IDB. `utils/storage.ts` fitness metode ostaju nepromenjene (deprecated, backward compat).
+- **`src/core/backup.ts`** — `exportBackupPayloadAsync` / `restoreBackupPayloadAsync` uključuju IDB ključeve (format `doit.backup` nepromenjen, bez dupliranja, legacy fallback); replace briše i IDB, merge čuva; emituje `backup:restored`; dodat event `data:cleared`.
+- **Testovi:** `tests/localData.test.ts` (+9) → **126/126**. `tsc --noEmit` ✅ · `npm run build` ✅ (5.79s).
+- Sledeće: opciono fitness back stack; baseline commit kad Stefan pregleda diff.
+
+## 23.12.2026 — In-app status bar + native fullscreen (A71) ✅
+- **`MainActivity.java`**: immersive fullscreen — `setDecorFitsSystemWindows(false)`, sakriven `statusBars()`
+  (`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE`), `layoutInDisplayCutoutMode = ALWAYS/SHORT_EDGES` (+ legacy
+  `SYSTEM_UI_FLAG_*` za < R); ponavlja se u `onWindowFocusChanged`.
+- **`src/components/AppStatusBar.tsx`**: native-only traka (web ne renderuje) — vreme levo (15s tick +
+  visibilitychange), baterija desno (Battery Status API: level/charging ikonica + %). `aria-hidden`.
+- **Tokeni:** `--statusbar-height: 36px`; `index.css`: `--statusbar-total: 0px` (web), `html.native-status-bar`
+  → `max(--statusbar-height, env(safe-area-inset-top))`; `.app-status-bar` sticky stilovi (dark/light);
+  `html.native-status-bar .min-h-screen` i `.fixed.inset-0` → `top: var(--statusbar-total)`;
+  `Navbar`, `ExercisePickerScreen` sticky header i `OfflineIndicator` pomereni za `--statusbar-total`.
+- **`main.tsx`**: pre render-a dodaje `native-status-bar` klasu kad je native Android; renderuje `<AppStatusBar />`.
+- **Testovi:** +1 (`design-tokens.test.ts` — statusbar tokeni/stilovi) → **110/110**. `tsc` ✅ · build ✅ (5.83s) ·
+  `android:apk` ✅ · APK instaliran na A71, screenshot `%TEMP%\opencode\doit_statusbar.png`: sistemski status
+  bar sakriven, in-app traka (21:17 · 29% punjenje) na vrhu, sadržaj uredno ispod.
+- Napomena: sistemska gesture traka (donji pill) je i dalje vidljiva — po dogovoru može i da se sakrije.
+
+## 23.12.2026 — APK na A71 (Faza 4 + Faza 2)
+- Novi APK rebuild-ovan (`npm run build` 6.51s + `gradlew.bat assembleDebug`, 8.33 MB) i instaliran na
+  A71 (`R58N34WBKMF`) — `lastUpdateTime=2026-12-23 20:57:56`. Pokrenut i proveren screenshot-om
+  (`%TEMP%\opencode\doit_faza2.png`): Home se renderuje, guest banner, MobileNav/FAB, tema — sve OK.
+- Usput: `npm run android:apk` je pucao na Windows-u (`./gradlew` u cmd-u) → prebačeno na `gradlew.bat`;
+  skript sada prolazi (EXIT=0, incremental 2s).
+
+## 23.12.2026 — Faza 2 (nast): dizajn tokeni + a11y (109 testova)
+- **`src/styles/tokens.css`** — jedan izvor istine: champagne 50–900, surfaces dark/light 0–4, text, accent,
+  radius, spacing (4px), type scale, z-index, safe-area (`env()`), `--touch-min: 48px`, focus-ring, motion tokeni.
+- **`index.css`**: `@import "./styles/tokens.css"`; Tailwind `@theme` mapira `--color-champagne-*`/`--color-neon-*`
+  na tokene (iste vrednosti — bez vizuelne promene); uklonjen dupli `:root` blok; `.safe-area-*` i
+  `.mobile-nav-spacer` koriste tokene; touch target 44 → **48px** (`var(--touch-min)`); globalni
+  `:focus-visible` ring; `@media (prefers-reduced-motion: reduce)` gasi animacije/tranzicije.
+- **`main.tsx`**: `<MotionConfig reducedMotion="user">` — Motion poštuje sistemsku reduced-motion postavku.
+- **`tests/design-tokens.test.ts`** (5 novih testova) → ukupno **109/109**.
+- **Provera:** `tsc` ✅ · test ✅ 109/109 · build ✅ (6.08s); u `dist` CSS-u potvrđeni tokeni i reduced-motion.
+- Sledeće: opciono migrirati hardkodovane hex/px na tokene; Faza 3 nast (IndexedDB), back stack za fitness pod-screene.
+
+## 23.12.2026 — Faza 4 ✅ (finale): korak 14 — fitness nav hook + App < 400 (395 linija)
+- **`src/features/fitness/useFitnessScreenNav.ts`** — fitnes sub-screen navigacija (workout detail, trainer
+  profile, workout mode, get-ready/exercise/congratulation overlay tokovi + `preSelectedExercise`) u jednom
+  hooku/vraća `FitnessScreenNav` objekat. App ga prosleđuje kao `fitnessNav` prop, AppShell ga širi
+  (`{...fitnessNav}`) u AppWorkspace i čita `fitnessNav.setShowWorkoutMode`/`preSelectedExercise` za modale.
+- **App.tsx** (`421 → 395`): −20 state linija zamenjeno hookom + 20+ propova jednim `fitnessNav` propom;
+  `Exercise` import prebačen u hook. **Faza 4 (izdvajanje App.tsx u features) kompletna: 2834 → 395 linija.**
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (5.55s).
+- Sledeće: Faza 2 — dizajn tokeni (`src/styles/tokens.css`, `:focus-visible`, `prefers-reduced-motion`, 48px touch).
+
+## 23.12.2026 — Faza 4 (nast): korak 13 — AppShell (421 linija)
+- **`src/features/workspace/AppShell.tsx`** — signed-in shell izdvojen iz App.tsx: root tema wrapper,
+  `OfflineIndicator`, `Navbar`, guest banner, recurring banner (`AnimatePresence`), `<main>` sa
+  `<AppWorkspace/>`, `<AppModals/>`, `<NotificationToastContainer/>`, `<MobileNav/>`.
+  Props: svi state/hook objekti; koristi `settings.theme/isLight/toggleTheme`, `taskFilters.recurringBanner`,
+  `notifications.appNotifications/activeToasts/isOnline/handleDismissToast/handleToastAction`.
+- **App.tsx** (`568 → 421`, −147): ceo signed-in JSX zamenjen `<AppShell/>`; App sada čuva samo state,
+  efekte i hook wiring. Uklonjeni importi: AppModals, Navbar, MobileNav, NotificationToastContainer,
+  OfflineIndicator, Sparkles/LogIn/Lock, AnimatePresence/motion, `t`, `viewToRoute`; uklonjeni mrtvi
+  `showExercisePicker` state, `setShowGetReady` (samo readonly `showGetReady`), `theme/isLight/toggleTheme`
+  destructure; `setShowExercisePicker` nigde korišćen (ExercisePickerScreen nije renderovan).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (5.65s).
+- Sledeće: korak 14 — izdvojiti modal/fitness nav state u hookove → cilj < 400 linija; zatim Faza 2 (dizajn tokeni).
+
+## 23.12.2026 — Faza 4 (nast): korak 12 — auth ekrani + trim (568 linija)
+- **`src/features/auth/AuthScreens.tsx`** — `AuthLoadingScreen` (obsidian loader) i `LoginGate`
+  (LoginPage + device session upis: Google/email login i guest sesija).
+- **App.tsx** (`606 → 568`, −38): rani return-ovi sada `<AuthLoadingScreen />` / `<LoginGate ... />`;
+  uklonjeni `LoginPage` import i `saveLocalAuthSession`; notifications destructure sveden na 7 polja
+  koje App stvarno koristi (ostalo ide preko `notifications` objekta u AppModals/AppWorkspace).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.85s).
+- Sledeće: shell (Navbar + banneri + main/AppWorkspace + AppModals + toast + MobileNav) u `AppShell`.
+
+## 23.12.2026 — Faza 4 (nast): korak 11 — workspace view sloj (606 linija)
+- **`src/features/workspace/AppWorkspace.tsx`** — svi view blokovi unutar `<main>` izdvojeni iz App-a:
+  Home, House, Study, Browse, WorkoutDetail, TrainerProfile, Tasks (sa filterima/akcijama iz
+  `taskFilters`/`taskActions`), Fitness, Meal (NutritionView), Rewards, Settings (SyncStatus + Settings)
+  + fitness overlay ekrani (GetReady, ExerciseInProgress, Congratulation, WorkoutMode).
+  Hook rezultati se prosleđuju kao grupisani objekti (taskFilters, taskActions, notifications, fitness,
+  nutrition, settings) umesto pojedinačnih polja.
+- **App.tsx** (`909 → 606`, −303): main blok zamenjen `<AppWorkspace .../>`; `useTasks` sada `taskActions`
+  objekat; App čuva samo ono što koriste shortcuts/sync/settings/modali; obrisani premešteni importi
+  (9 komponenti + 16 lazy const-ova — većina su bili mrtvi importi) i `lazy`/`Suspense` iz React importa.
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.37s).
+- Sledeće: auth/loading ekrani + header/banner shell → cilj < ~400.
+
+## 23.12.2026 — Faza 4 (nast): korak 10 — modali (909 linija)
+- **`src/features/modals/AppModals.tsx`** — svi modal slojevi iz App-a: TaskFormModal,
+  NotificationCenterModal, DeploymentDocsModal, AuthModal (guest task upload pri login-u),
+  ExerciseLogModal, FitnessOnboarding, TaskBreakdownModal (AI breakdown apply logika).
+  Props grupisani (notifications hook result, setteri, handleri).
+- **App.tsx** (`997 → 909`, −88): modal blok (118 linija) zamenjen `<AppModals .../>`; obrisani
+  lazy importi 7 modala + `saveUserTaskToFirestore` import.
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.89s).
+- Sledeće: workspace view blokovi (home/browse/workout/trainer/rewards/settings) u feature view-ove.
+
+## 23.12.2026 — Faza 4 (nast): korak 9 — task filteri/memo-i (997 linija)
+- **`src/features/tasks/useTaskFilters.ts`** — filteri/pretraga/sortiranje i bulk/shortcut stanje
+  (`searchQuery`, `statusFilter`, `priorityFilter`, `categoryFilter`, `sortBy`, `sortOrder`,
+  `recurringBanner`, `bulkMode`, `selectedTasks`, `groupBy`, `showShortcuts`) + izvedeni memo-i
+  (`mergedTasks`, `homeTasks`, `filteredTasks`, `groupedTasks`, `categoriesMap`, brojači
+  `pendingCount`/`overdueCount`/`todayCount`) + `groupTaskToTask` helper (uklonjena dupla mapa).
+- **App.tsx** (`1107 → 997`, −110): filter state blok i memo blok zamenjeni jednim `useTaskFilters`
+  pozivom (pre `useTaskShortcuts`); uklonjeni unused importi (`useMemo`, `Priority`, `FilterStatus`,
+  dateHelpers, `groupTasksBySection`) i mrtav `focusTaskId` state.
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.32s).
+- Sledeće: auth/login ekrani i modal/overlay render blokovi — cilj < ~400.
+
+## 23.12.2026 — Faza 4 (nast): korak 8 — auth sloj (1107 linija)
+- **`src/features/auth/useAuthSession.ts`** — auth sesija iz App-a: `currentUser`/`authLoading`/`authReady`
+  state, `onAuthStateChanged` listener sa retencijom lokalne sesije (gost/lokalni), Google redirect resolve,
+  `syncUserProfile` na login, `saveLocalAuthSession`. Uređaj (`getLocalAuthSession`) ostaje početno stanje.
+- **App.tsx** (`1146 → 1107`): auth state + listener izvučeni; poller i House identitet efekti premešteni
+  posle auth hooka (koriste currentUser/authReady); uklonjeni importi (auth, syncUserProfile,
+  resolveGoogleRedirectResult, onAuthStateChanged, User tip).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.23s).
+- Sledeće: task filteri/memos (`useTaskFilters`) i render modali — cilj < ~400.
+
+## 23.12.2026 — Faza 4 (nast): korak 7 — sync sloj (1146 linija)
+- **`src/features/sync/useFirestoreSync.ts`** — ceo Firestore sync sloj iz App-a: real-time subscriptions
+  (tasks/fitness/groups sa pending writes/delete overlay), one-shot non-critical fetch (categories,
+  notifications, profile) + 5-min refresh, group tasks subscriptions, one-time migracije (tasks, fitness),
+  polling fallback za tasks (5s pa 5 min), localStorage offline cache efekti (tasks/categories/email/profil/fitness).
+- **App.tsx** (`1381 → 1146`, −235): sync blok (9 efekata) zamenjen jednim `useFirestoreSync({...})`
+  pozivom iza `useAppNotifications`; obrisani unused firebase importi (10 funkcija).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.37s).
+- Sledeće: auth sloj (`useAuthSession`: onAuthStateChanged listener, Google redirect, local session) i
+  ostali render blokovi.
+
+## 23.12.2026 — Faza 4 (nast): korak 6 — shortcuts + reminder engine (1381 linija)
+- **`src/features/tasks/useTaskShortcuts.ts`** — globalni keyboard listener (N novi task, / search,
+  B bulk, D sort, 1–5 sub-view, Esc) izdvojen iz App efekta; deps sada osvežavaju listener kad se
+  promeni `currentView`/`bulkMode`/`showShortcuts` (ranije `[]` — shortcut-i za tasks su radili samo
+  ako je app startovao na tasks view).
+- **`src/features/notifications/useReminderEngine.ts`** — deadline/reminder checker (25s interval,
+  `reminderMinutesBefore` prozor, `logReminderEmail` + `reminderSent` markica).
+- **App.tsx** (`1436 → 1381`): 2 efekta zamenjena hook pozivima, `haptic` import uklonjen.
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.67s).
+- Sledeće: sync sloj (Firestore subscriptions/migracije/polling efekti) u `features/sync`.
+
+## 23.12.2026 — Faza 4 (nast): izdvajanje App.tsx, korak 5 — nutrition (1436 linija)
+- **`src/features/nutrition/useNutrition.ts`** — `mealEntries` + `nutritionTarget` (init iz localStorage,
+  persist efekti), `addMealEntry` (id + createdAt), `deleteMealEntry`, `DEFAULT_NUTRITION_TARGET`.
+- **`src/features/nutrition/NutritionView.tsx`** — legacy `#/meal` ruta (Meal Plan + MealPlanView lazy);
+  pravi nutrition tab i dalje u FitnessView, deli isti hook.
+- **App.tsx** (`1461 → 1436`): state/efekti/premestani u `useNutrition`, MEAL view → `<NutritionView/>`
+  (sada sa pravim add/delete handlerima umesto praznih lambdi), FitnessView props direktno iz hooka;
+  obrisani importi (MealEntry, DailyNutritionTarget, MealPlanView lazy).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.35s).
+- Sledeće: dalje izdvajanje App.tsx (efekti/subscriptions sync sloj, home render) ka cilju < ~400.
+
+## 23.12.2026 — Faza 4 (nast): izdvajanje App.tsx, korak 4 — fitness (1461 linija)
+- **`src/features/fitness/useFitness.ts`** — fitness sloj: `handleSaveFitnessEntry` (entry + updateFitnessStats
+  + notification + Firestore sync sa pending writes tracking), `handleDeleteFitnessEntry` (local + pending
+  delete), `handleFitnessOnboardingComplete` (profil + close + prelazak na fitness view), `handleSelectExercise`
+  (ALL_EXERCISES lookup + preselect za ExerciseLogModal).
+- **`src/features/fitness/FitnessView.tsx`** — pod-tabovi Dashboard · Trainer · Nutrition (FitnessDashboard /
+  onboarding CTA, TrainerDashboard sa onLogExercise → preselect ili custom exercise, MealPlanView); lazy
+  pod-komponente unutar view-a.
+- **App.tsx** (`1578 → 1461`): fitness handleri izvučeni u `useFitness`, fitness render blok zamenjen sa
+  `<Suspense><FitnessView .../></Suspense>`; obrisani importi (FitnessDashboard/TrainerDashboard lazy,
+  `updateFitnessStats`, `ALL_EXERCISES`, `deleteUserFitnessEntryFromFirestore`, ikone Dumbbell/Apple).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.51s).
+- Sledeći korak: `nutrition` (mealEntries/nutritionTarget + MEAL/REWARDS view). Cilj: App.tsx < ~400.
+
+## 23.12.2026 — Faza 4 (nast): izdvajanje App.tsx, korak 3 — tasks (1578 linija)
+- **`src/features/tasks/useTasks.ts`** — hook za task sloj: svih 23 `handle*` funkcije (toggle complete
+  + recurring next due, save/delete + Firestore sync + pending queues, clear completed, bulk mode/select/
+  complete/delete/priority, toggle important, duplicate, change priority, toggle subtask, move quadrant,
+  quick add, move task (Kanban), start/stop timer + time entries, use template).
+- **`src/features/tasks/TasksView.tsx`** — view komponenta (sub-tabovi Lista/Kanban/Kalendar/Matrica/Grupe,
+  filteri, sortiranje, group-by date/priority/category/none, bulk toolbar, keyboard shortcuts panel,
+  stats/templates panel, empty state); lazy pod-komponente unutar view-a (KanbanBoard, FullCalendar,
+  TaskStats, TaskTemplates, EisenhowerMatrix, GroupsManager, GroupTasksView).
+- **App.tsx** (`2536 → 1578`, −958): task handleri izvučeni u `useTasks` hook, tasks render blok zamenjen
+  sa `<Suspense><TasksView .../></Suspense>`; obrisani unused importi (`TaskCard`, `QuickAddBar`,
+  `calculateNextDueDate`, `getRecurringLabel`, `deleteUserTaskFromFirestore`, `RecurringType`,
+  ~25 lucide ikona, 7 lazy importa koji su prešli u TasksView); mrtav `focusTaskId` uklonjen.
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.25s).
+- Sledeći koraci: `fitness` → `nutrition`. Cilj: App.tsx < ~400.
+
+## 23.12.2026 — Faza 4 (nast): izdvajanje App.tsx, korak 2 — settings (2536 linija)
+- **`src/features/settings/useSettings.ts`** — hook za settings sloj: **tema** (dark/light init iz
+  storage/system + sistemski listener + document-class efekat + `toggleTheme`), **logout** (fbSignOut +
+  clearLocalAuthSession + reset stanja), **backup export/import** (novi `doit.backup` format sa
+  validacijom + stari format za Firestore), **PDF izvoz** (zadaci/fitnes), **calendar sync**
+  (`syncAllTasks` + `calendarSyncing`), **clear data** (localStorage ključevi + reset), **delete account**.
+- **App.tsx** (`2718 → 2536`, −182): theme state + 2 efekta + 8 `handle*` funkcije + `calendarSyncing`
+  izvučeni; `Settings`/`AuthModal`/`Navbar` props preko `settings.*`; čišćeni importi (pdfExport,
+  calendarSync, core/backup, deleteUserAccount, saveUserCategoryToFirestore, clearLocalAuthSession,
+  fbSignOut).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (9.13s).
+- Sledeći koraci: `tasks` (CRUD + Firestore sync + TasksView render) → `fitness` → `nutrition`. Cilj: App.tsx < ~400.
+
+## 23.12.2026 — Faza 4 (nast): izdvajanje App.tsx, korak 1 — notifications (2718 linija)
+- **`src/features/notifications/useAppNotifications.ts`** — hook za ceo notification sloj: toasts
+  (`activeToasts`, auto-dismiss 4.5s), notification center (`appNotifications`), email logovi,
+  Firestore sync (`saveUserNotificationToFirestore`/`markAllNotificationsRead`/`clearAll`/`deleteSingle`),
+  sistemski push (`initPushNotifications`, `showLocalNotification`, `requestPushToFirestore` za urgent),
+  online/offline detekcija sa toast-ovima, `handleToastAction` (open_matrix/open_calendar/view_task).
+- **Notification engine:** dodat `logEmailReminder(task, email)` — verzija `dispatchEmailReminder` koja
+  ažurira logove **bez** sporednog push-a u notification center (App reminder polling više ne duplira
+  notifikacije). App poziva `logReminderEmail(task)` iz polling-a.
+- **App.tsx:** ~116 linija skraćenih (`2834 → 2718`): 4 state-a (logs, notifs, toasts, isOnline), 2
+  efekta (permission/push init, online/offline), 6 `handle*` funkcije, `handleLogout`/`handleClearData`
+  koriste `notifications.clearNotifications()`, `loadNonCritical` koristi `hydrateAppNotifications`.
+  Importi očišćeni (pushNotifications/backgroundNotifier/firebase notifs transporteri).
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ **104/104** · `npm run build` ✅ (7.78s).
+- **APK na A71:** instaliran preko kabla (`R58N34WBKMF`, SM-S901E) — `adb install -r` ✅; S22 Ultra i dalje čeka wireless ADB.
+- **Provera na A71:** `doit.app` pokrenut (Home/Kuća — „Dobro veče, Stefan", 100% dnevni cilj, FAB skratiojevi, tabovi ▲Home/▼Zadaci/Fitness/Settings na dnu); `dumpsys top` → app renderovan (1080×2400); logcat bez crash-ova ni JS grešaka; screenshot potvrđuje UI.
+- **Android Studio:** ne treba — ADB (platform-tools) pokriva install/logcat/screenshot/shell; A71 je fizički debug device.
+- Sledeći koraci: `settings` (logout/export/clear/PDF/calendar sync), `tasks` (CRUD + Firestore sync), `fitness`, `nutrition`. Cilj: App.tsx < ~400.
+
+## 23.12.2026 — Faza 4 (hash router) + Faza 5 (CSP)
+- **Router + back interceptor (Faza 4, prvi deo):** `src/core/router.ts` — `VIEW_ROUTES` (12 view-ova),
+  `viewToRoute`/`routeToView` (ignoriše query string), `hashPath`, `isKnownHash`, `navigate`/`navigateView`
+  (replaceState za tabove), `listenPopstate`, `ensureHistoryEntry`.
+  `App.tsx`: `currentView` init iz hash-a (prioritet nad `doit_current_view`); hash se upisuje na svaku
+  promenu view-a; `popstate` (Android back) vraća view iz hash-a umesto da zatvori app.
+  Testovi: `tests/router.test.ts` (7) → **104/104**.
+- **CSP (Faza 5):** `vite.config.ts` plugin `doit-csp` (`apply: 'build'`, `transformIndexHtml`) ubacuje
+  CSP `<meta>` u `dist/index.html` (`head-prepend`). `script-src 'self'` → inline SW registracija
+  premeštena iz `index.html` u `src/main.tsx`. `connect-src`: Firebase Auth/Firestore, Calendar
+  (www.googleapis.com), Gemini, EmailJS; `img-src`: Unsplash + `*.googleusercontent.com`;
+  `style-src`/`font-src`: Google Fonts; `frame-src`: `doit-80b61.firebaseapp.com` + accounts.google.com.
+  U dev-u se CSP ne ubacuje (React Refresh preamble je inline).
+- **Audit:** `AndroidManifest.xml` — samo `INTERNET` ✅. Eksterni hostovi: generativelanguage.googleapis.com,
+  www.googleapis.com, images.unsplash.com, fonts.googleapis.com/gstatic.com, api.emailjs.com.
+- **Provera:** `tsc --noEmit` ✅ · `npm test` ✅ 104/104 · `npm run build` ✅ (CSP meta u dist-u, charset
+  na 829 B < 1024, 0 inline skripti) · `cap sync` + `assembleDebug` ✅ → APK 8.84 MB
+  (telefon nije bio konektovan na ADB, instalacija čeka).
+- Sledeće: Faza 4 (nast) — izdvajanje `App.tsx` sekcija u `src/features/*`; Faza 2 (nast) — tokens.css,
+  `:focus-visible`, `prefers-reduced-motion`, 48px; opciono self-host fontova.
+
+## 22.12.2026 — Implementirano po ugledu na LifeOS (Faze 1–3 + Study modul)
+- **Testovi + CI (Faza 1):** `tests/` pokrenuto preko `node --test` + `tsx` (`npm test`),
+  8 test fajlova + `tests/helpers/memory-storage.ts`; **97 testova, 0 padova**.
+  Workflow-ovi: `.github/workflows/ci.yml` (lint → test → build → artifact) i
+  `.github/workflows/android-debug.yml` (JDK 21, `assembleDebug`, artifact `doit-debug-apk`).
+- **Bug popravljen:** `DAN` u `src/house/dates.ts` bio je obrnut u odnosu na `weekday` (0 = ponedeljak)
+  → izbor "Nedelja" u formi za kućni zadatak zapravo je značio ponedeljak. Testovi su to uhvatili.
+- **`src/core/`** (uzor LifeOS): `eventBus.ts` (tipiziran), `storage.ts` (registry ključeva,
+  per-user namespace, verzionisana šema + migracije), `backup.ts` (export/validacija/restore + download).
+- **NOVI Study modul** `src/features/study/`: `types.ts`, `service.ts` (čista logika + store + akcije),
+  `useStudy.ts`, `StudyView.tsx` — Danas · Fokus (Pomodoro) · Predmeti · Istorija · Ciljevi.
+  Tajmer je timestamp-based (preživlava reload i pozadinu).
+- **Integracija:** `ViewMode += 'study'`; lazy render u `App.tsx`; Navbar tab (desktop),
+  MobileNav FAB akcija, HomeScreen prečica.
+- **Backup u app:** `handleExportData` sad izvozi sve `doit*` ključeve (Kuće, Study, fitnes, ishrana);
+  `handleImportData` validira pa obnavlja lokalno (radi i za gosta), stari format i dalje podržan;
+  `alert()` zamenjen aplikacionim notifikacijama.
+- **Provera:** `npm run lint` ✅ · `npm run build` ✅ (StudyView 26 kB lazy chunk) · `npm test` ✅ 97/97.
+- Plan i status: `docs/LIFEOS-PLAN.md`. Sledeće: tokens/focus-visible/reduced-motion (Faza 2),
+  izdvajanje `App.tsx` u `features/` + Android back interceptor (Faza 4), CSP (Faza 5).
+
+## 22.12.2026 — LifeOS (sahillmeer) kao uzor: analiza repoa
+- Stefan poslao `github.com/sahillmeer/LifeOS` kao repo po kome želi da se ugledamo. Kloniran u `%TEMP%\opencode\LifeOS-ref` radi pregleda.
+- **Šta je LifeOS:** offline-first Android productivity app, MIT licenca, 4 commita, ~6 zvezdica. Stack: **vanilla HTML/CSS/ES moduli (bez build koraka, bez frameworka)**, IndexedDB, Capacitor 9, service worker/PWA.
+- **Topologija:**
+  - `www/src/core/` — `db.js` (promise wrapper nad IndexedDB), `migrations.js` (verzionisane migracije, `STORE_NAMES`), `event-bus.js`, `registry.js` (modul deskriptori), `router.js` (hash router + back interceptor stack za Android dugme), `platform.js` (Capacitor plugin bridge + fallback na browser), `backup.js` (validacija/eksport/uvoz JSON bekapa svih storeova).
+  - `www/src/shared/` — UI primitivi (`bottom-sheet`, `dialog`, `toast`, `empty-state`, `icon`) i utils (`dom`, `date`, `format`, `id`).
+  - `www/src/modules/<feature>/` — `index.js` (route lifecycle + `*ModuleMeta`), `service.js` (čista logika + IndexedDB, bez DOM-a), `view.js` (samo DOM, koristi shared/ui). Moduli: dashboard, tasks, habits, study, goals, notes, analytics, settings.
+  - `www/src/shell/` — `app-shell.js` (top bar, FAB, 4 primarna taba + "More" sheet, theme sync sa system bars), `backup-sheet.js`, `placeholder-view.js`.
+  - `www/styles/` — `tokens.css` (dark-first token sistem + light tema preko `[data-theme='light']`), `base.css`, `layout.css`, `components.css`.
+  - `tests/` — `node --test`, `fake-idb` helper, po jedan test fajl za svaki modul i core.
+- **Privremene odlike:** Android manifest **bez ijedne dozvole** (nema INTERNET); CSP u `index.html` strogo `self`; bez CDN-ova, sve lokalno; touch target min 48px; focus trap u sheetovima; `prefers-reduced-motion`; JSDoc svuda; CI `.github/workflows/android-debug.yml` (npm ci → test → node --check → cap sync → JDK 21 → assembleDebug → artifact APK).
+- **Pitanje za dalje:** šta od ovoga želi da primenimo na DoIT (arhitektura / dizajn-tokeni / offline + lokalni backup / testovi + CI / sve) — čeka se Stefanov odgovor.

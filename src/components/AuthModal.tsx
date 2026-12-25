@@ -207,7 +207,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
         className={`w-full sm:max-w-[420px] max-h-[92vh] overflow-y-auto sm:rounded-[32px] rounded-t-[32px] shadow-2xl relative mb-20 sm:mb-0 ${
           isLight
-            ? 'bg-white text-slate-900'
+            ? 'bg-white text-stone-900'
             : 'bg-[#0a0a0c] text-white'
         }`}
       >
@@ -215,7 +215,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <button
           onClick={() => { haptic.lightTap(); onClose(); }}
           className={`absolute top-4 right-4 z-10 p-2 rounded-full transition-colors ${
-            isLight ? 'bg-slate-100 hover:bg-slate-200 text-slate-400' : 'bg-white/5 hover:bg-white/10 text-white/40'
+            isLight ? 'bg-stone-100 hover:bg-stone-200 text-stone-400' : 'bg-white/5 hover:bg-white/10 text-white/40'
           }`}
         >
           <X className="w-5 h-5" />
@@ -255,7 +255,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className={`text-3xl font-black tracking-tight mb-2 ${
-                isLight ? 'text-slate-900' : 'text-white'
+                isLight ? 'text-stone-900' : 'text-white'
               }`}
             >
               DoIT
@@ -265,7 +265,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 }}
               className={`text-sm font-medium ${
-                isLight ? 'text-slate-500' : 'text-white/50'
+                isLight ? 'text-stone-500' : 'text-white/50'
               }`}
             >
               Tasks. Fitness. Nutrition. All in one.
@@ -277,7 +277,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {currentUser && !(currentUser as AuthUser).isGuest ? (
           <div className="px-8 pb-10 space-y-5">
             <div className={`p-4 rounded-2xl border flex items-center gap-4 ${
-              isLight ? 'bg-slate-50 border-slate-100' : 'bg-white/5 border-white/10'
+              isLight ? 'bg-stone-50 border-stone-100' : 'bg-white/5 border-white/10'
             }`}>
               {currentUser.photoURL ? (
                 <img
@@ -294,10 +294,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <p className={`font-bold text-sm truncate ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <p className={`font-bold text-sm truncate ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   {currentUser.displayName || 'Authenticated User'}
                 </p>
-                <p className={`text-xs truncate font-mono ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                <p className={`text-xs truncate font-mono ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                   {currentUser.email}
                 </p>
                 <div className="flex items-center gap-1.5 mt-1.5">
@@ -312,7 +312,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               disabled={loading}
               className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border text-sm font-semibold transition-all cursor-pointer disabled:opacity-50 ${
                 isLight
-                  ? 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
+                  ? 'bg-stone-50 hover:bg-stone-100 text-stone-600 border-stone-200'
                   : 'bg-white/5 hover:bg-white/10 text-white/70 border-white/10'
               }`}
             >
@@ -363,7 +363,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               disabled={loading}
               className={`w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-2xl font-semibold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 isLight
-                  ? 'bg-white hover:bg-white/95 text-black border border-slate-200 shadow-slate-200/50'
+                  ? 'bg-white hover:bg-white/95 text-black border border-stone-200 shadow-stone-200/50'
                   : 'bg-white hover:bg-white/90 text-black'
               }`}
             >
@@ -378,13 +378,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             {/* Divider */}
             <div className="flex items-center gap-3">
-              <div className={`flex-1 h-px ${isLight ? 'bg-slate-100' : 'bg-white/10'}`} />
+              <div className={`flex-1 h-px ${isLight ? 'bg-stone-100' : 'bg-white/10'}`} />
               <span className={`text-[11px] uppercase tracking-widest font-semibold ${
-                isLight ? 'text-slate-300' : 'text-white/30'
+                isLight ? 'text-stone-300' : 'text-white/30'
               }`}>
                 or
               </span>
-              <div className={`flex-1 h-px ${isLight ? 'bg-slate-100' : 'bg-white/10'}`} />
+              <div className={`flex-1 h-px ${isLight ? 'bg-stone-100' : 'bg-white/10'}`} />
             </div>
 
             {/* Email form toggle or form */}
@@ -394,7 +394,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 onClick={() => setShowEmailForm(true)}
                 className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border text-sm font-semibold transition-all cursor-pointer ${
                   isLight
-                    ? 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
+                    ? 'bg-stone-50 hover:bg-stone-100 text-stone-600 border-stone-200'
                     : 'bg-white/5 hover:bg-white/10 text-white/70 border-white/10'
                 }`}
               >
@@ -411,7 +411,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 {mode === 'signup' && (
                   <div className="relative">
                     <UserIcon className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
-                      isLight ? 'text-slate-300' : 'text-white/30'
+                      isLight ? 'text-stone-300' : 'text-white/30'
                     }`} />
                     <input
                       type="text"
@@ -420,7 +420,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       placeholder="Your name"
                       className={`w-full rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none transition-colors ${
                         isLight
-                          ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-300 focus:border-amber-400'
+                          ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-400'
                           : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
                       }`}
                     />
@@ -429,7 +429,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                 <div className="relative">
                   <Mail className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
-                    isLight ? 'text-slate-300' : 'text-white/30'
+                    isLight ? 'text-stone-300' : 'text-white/30'
                   }`} />
                   <input
                     type="email"
@@ -439,7 +439,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     placeholder="Email address"
                     className={`w-full rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none transition-colors ${
                       isLight
-                        ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-300 focus:border-amber-400'
+                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-400'
                         : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
                     }`}
                   />
@@ -447,7 +447,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                 <div className="relative">
                   <Lock className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
-                    isLight ? 'text-slate-300' : 'text-white/30'
+                    isLight ? 'text-stone-300' : 'text-white/30'
                   }`} />
                   <input
                     type="password"
@@ -458,7 +458,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     placeholder="Password"
                     className={`w-full rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none transition-colors ${
                       isLight
-                        ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-300 focus:border-amber-400'
+                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-400'
                         : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
                     }`}
                   />
@@ -486,7 +486,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="button"
                   onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(null); }}
                   className={`w-full text-center text-xs font-medium transition-colors cursor-pointer ${
-                    isLight ? 'text-slate-400 hover:text-slate-600' : 'text-white/40 hover:text-white/70'
+                    isLight ? 'text-stone-400 hover:text-stone-600' : 'text-white/40 hover:text-white/70'
                   }`}
                 >
                   {mode === 'signin' ? (
@@ -508,7 +508,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + i * 0.08 }}
                     className={`p-3 rounded-xl border ${
-                      isLight ? 'bg-white border-slate-100' : 'bg-white/[0.02] border-white/[0.06]'
+                      isLight ? 'bg-white border-stone-100' : 'bg-white/[0.02] border-white/[0.06]'
                     }`}
                   >
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center mb-2 ${
@@ -516,10 +516,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     }`}>
                       <feat.icon className={`w-4 h-4 ${feat.textColor}`} />
                     </div>
-                    <p className={`text-xs font-bold mb-0.5 ${isLight ? 'text-slate-800' : 'text-white/90'}`}>
+                    <p className={`text-xs font-bold mb-0.5 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>
                       {feat.title}
                     </p>
-                    <p className={`text-[10px] leading-tight ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                    <p className={`text-[10px] leading-tight ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                       {feat.desc}
                     </p>
                   </motion.div>

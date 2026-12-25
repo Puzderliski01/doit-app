@@ -107,9 +107,9 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
   const setProgress = (completedSets / totalSets) * 100;
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-[#0a0a0a]">
+    <div className="fixed inset-0 z-[60] flex flex-col bg-[#14120e]">
       {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#c8ff00]/5 via-transparent to-[#c8ff00]/5" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/5 via-transparent to-[#c6a667]/5" />
 
       {/* Header */}
       <div className="relative flex items-center justify-between p-4 pt-12">
@@ -131,7 +131,7 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
       <div className="relative px-4">
         <div className="h-1 rounded-full bg-white/10 overflow-hidden">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-[#c8ff00] to-[#b8f000]"
+            className="h-full rounded-full bg-[#c6a667]"
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.5 }}
           />
@@ -147,7 +147,7 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
           whileTap={{ scale: 0.95 }}
         >
           <div className={`text-6xl font-mono font-bold tracking-tighter ${
-            isRunning ? 'text-[#c8ff00]' : 'text-white/30'
+            isRunning ? 'text-[#c6a667]' : 'text-white/30'
           }`}>
             {formatTime(elapsedSeconds)}
           </div>
@@ -176,7 +176,7 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="text-xs text-[#c8ff00]/60 font-medium mb-8"
+            className="text-xs text-[#c6a667]/60 font-medium mb-8"
           >
             {motivations[motivationIndex]}
           </motion.p>
@@ -186,7 +186,7 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
         <div className="w-full max-w-xs mb-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-white/50">Sets</span>
-            <span className="text-xs font-bold text-[#c8ff00]">{completedSets}/{totalSets}</span>
+            <span className="text-xs font-bold text-[#c6a667]">{completedSets}/{totalSets}</span>
           </div>
           <div className="flex gap-2">
             {Array.from({ length: totalSets }).map((_, i) => (
@@ -202,9 +202,9 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
                 }}
                 className={`flex-1 h-10 rounded-xl font-bold text-sm transition-all ${
                   i < completedSets
-                    ? 'bg-[#c8ff00] text-[#0a0a0a]'
+                    ? 'bg-[#c6a667] text-[#14120e]'
                     : i === completedSets
-                      ? 'bg-[#c8ff00]/20 text-[#c8ff00] border border-[#c8ff00]/30'
+                      ? 'bg-[#c6a667]/20 text-[#c6a667] border border-[#c6a667]/30'
                       : 'bg-white/5 text-white/20'
                 }`}
                 whileTap={{ scale: 0.9 }}
@@ -222,28 +222,28 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="w-full max-w-xs p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20"
+              className="w-full max-w-xs p-4 rounded-2xl bg-[#6e8ca0]/10 border border-[#6e8ca0]/20"
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Timer className="w-4 h-4 text-blue-400" />
-                  <span className="text-xs font-bold text-blue-400">Rest Timer</span>
+                  <Timer className="w-4 h-4 text-[#6e8ca0]" />
+                  <span className="text-xs font-bold text-[#6e8ca0]">Rest Timer</span>
                 </div>
                 <button
                   onClick={() => { if (restRef.current) clearInterval(restRef.current); setRestTimer(null); setRestRemaining(0); }}
-                  className="text-[10px] text-blue-400/60"
+                  className="text-[10px] text-[#6e8ca0]/60"
                 >
                   Skip
                 </button>
               </div>
               <div className="text-center">
-                <span className="text-4xl font-mono font-bold text-blue-400">
+                <span className="text-4xl font-mono font-bold text-[#6e8ca0]">
                   {formatRestTime(restRemaining)}
                 </span>
               </div>
-              <div className="h-1 rounded-full bg-blue-500/20 mt-3 overflow-hidden">
+              <div className="h-1 rounded-full bg-[#6e8ca0]/20 mt-3 overflow-hidden">
                 <motion.div
-                  className="h-full rounded-full bg-blue-400"
+                  className="h-full rounded-full bg-[#6e8ca0]"
                   initial={{ width: '100%' }}
                   animate={{ width: '0%' }}
                   transition={{ duration: restTimer, ease: 'linear' }}
@@ -286,7 +286,7 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
 
           <button
             onClick={() => { haptic.mediumClick(); onNext(); }}
-            className="w-20 h-20 rounded-full bg-gradient-to-br from-[#c8ff00] to-[#b8f000] flex items-center justify-center text-[#0a0a0a] shadow-[0_0_30px_rgba(200,255,0,0.3)] active:scale-95 transition-all"
+            className="w-20 h-20 rounded-full bg-[#c6a667] flex items-center justify-center text-[#14120e] active:scale-95 transition-all"
           >
             {exerciseNumber === totalExercises ? (
               <Check className="w-8 h-8" strokeWidth={3} />
@@ -315,9 +315,9 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
               key={i}
               className={`h-1.5 rounded-full transition-all ${
                 i + 1 === exerciseNumber
-                  ? 'w-6 bg-[#c8ff00]'
+                  ? 'w-6 bg-[#c6a667]'
                   : i + 1 < exerciseNumber
-                    ? 'w-1.5 bg-[#c8ff00]/50'
+                    ? 'w-1.5 bg-[#c6a667]/50'
                     : 'w-1.5 bg-white/15'
               }`}
             />

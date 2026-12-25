@@ -25,49 +25,49 @@ export const TaskStats: React.FC<TaskStatsProps> = ({ tasks, theme }) => {
       {/* Stats Grid */}
       <div className="grid grid-cols-4 gap-2">
         {statCards.map((card) => (
-          <div key={card.label} className={`rounded-xl p-2.5 text-center ${isLight ? 'bg-slate-50 border border-slate-200' : 'bg-white/5 border border-white/10'}`}>
+          <div key={card.label} className={`rounded-xl p-2.5 text-center ${isLight ? 'bg-stone-50 border border-stone-200' : 'bg-white/5 border border-white/10'}`}>
             <div className="flex items-center justify-center mb-1" style={{ color: card.color }}>
               {card.icon}
             </div>
-            <p className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{card.value}</p>
-            <p className={`text-[9px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{card.label}</p>
+            <p className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{card.value}</p>
+            <p className={`text-[9px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{card.label}</p>
           </div>
         ))}
       </div>
 
       {/* Completion Rate */}
-      <div className={`rounded-xl p-3 ${isLight ? 'bg-slate-50 border border-slate-200' : 'bg-white/5 border border-white/10'}`}>
+      <div className={`rounded-xl p-3 ${isLight ? 'bg-stone-50 border border-stone-200' : 'bg-white/5 border border-white/10'}`}>
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <Target className="w-3.5 h-3.5 text-amber-400" />
-            <span className={`text-xs font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>Completion Rate</span>
+            <Target className="w-3.5 h-3.5 text-[#c6a667]" />
+            <span className={`text-xs font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>Completion Rate</span>
           </div>
-          <span className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{stats.completionRate}%</span>
+          <span className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{stats.completionRate}%</span>
         </div>
-        <div className={`h-2 rounded-full overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+        <div className={`h-2 rounded-full overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
           <div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-green-400 transition-all"
+            className="h-full rounded-full bg-[#7f9c78] transition-all"
             style={{ width: `${stats.completionRate}%` }}
           />
         </div>
       </div>
 
       {/* Priority Distribution */}
-      <div className={`rounded-xl p-3 ${isLight ? 'bg-slate-50 border border-slate-200' : 'bg-white/5 border border-white/10'}`}>
+      <div className={`rounded-xl p-3 ${isLight ? 'bg-stone-50 border border-stone-200' : 'bg-white/5 border border-white/10'}`}>
         <div className="flex items-center gap-2 mb-3">
-          <Flame className="w-3.5 h-3.5 text-orange-400" />
-          <span className={`text-xs font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>Priority Distribution</span>
+          <Flame className="w-3.5 h-3.5 text-[#c67a2e]" />
+          <span className={`text-xs font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>Priority Distribution</span>
         </div>
         <div className="space-y-2">
           {priorityDist.map(({ priority, count, percent }) => (
             <div key={priority} className="flex items-center gap-2">
               <span className={`w-1.5 h-1.5 rounded-full ${
-                priority === 'urgent' ? 'bg-red-500' :
-                priority === 'high' ? 'bg-orange-500' :
-                priority === 'medium' ? 'bg-sky-500' : 'bg-emerald-500'
+                priority === 'urgent' ? 'bg-[#c24b3e]' :
+                priority === 'high' ? 'bg-[#c67a2e]' :
+                priority === 'medium' ? 'bg-[#6e8ca0]' : 'bg-[#7f9c78]'
               }`} />
-              <span className={`text-[10px] w-12 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>{priority}</span>
-              <div className={`flex-1 h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+              <span className={`text-[10px] w-12 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>{priority}</span>
+              <div className={`flex-1 h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
                 <div
                   className="h-full rounded-full transition-all"
                   style={{
@@ -78,34 +78,34 @@ export const TaskStats: React.FC<TaskStatsProps> = ({ tasks, theme }) => {
                   }}
                 />
               </div>
-              <span className={`text-[10px] w-8 text-right ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{count}</span>
+              <span className={`text-[10px] w-8 text-right ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{count}</span>
             </div>
           ))}
         </div>
       </div>
 
       {/* Quick Summary */}
-      <div className={`rounded-xl p-3 ${isLight ? 'bg-slate-50 border border-slate-200' : 'bg-white/5 border border-white/10'}`}>
+      <div className={`rounded-xl p-3 ${isLight ? 'bg-stone-50 border border-stone-200' : 'bg-white/5 border border-white/10'}`}>
         <div className="flex items-center gap-2 mb-2">
-          <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
-          <span className={`text-xs font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>Quick Summary</span>
+          <TrendingUp className="w-3.5 h-3.5 text-[#c6a667]" />
+          <span className={`text-xs font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>Quick Summary</span>
         </div>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>Due Today</span>
-            <span className={`text-[10px] font-bold ${stats.dueToday > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+            <span className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Due Today</span>
+            <span className={`text-[10px] font-bold ${stats.dueToday > 0 ? 'text-[#c6a667]' : 'text-[#7f9c78]'}`}>
               {stats.dueToday}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>Due This Week</span>
-            <span className={`text-[10px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+            <span className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Due This Week</span>
+            <span className={`text-[10px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
               {stats.dueThisWeek}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>Avg Completion Time</span>
-            <span className={`text-[10px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+            <span className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Avg Completion Time</span>
+            <span className={`text-[10px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
               {stats.avgCompletionTime > 0 ? `${Math.round(stats.avgCompletionTime / 60)}h` : '-'}
             </span>
           </div>

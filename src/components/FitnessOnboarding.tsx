@@ -32,9 +32,9 @@ const GOALS = [
 ];
 
 const EXPERIENCE = [
-  { id: 'beginner' as const, label: 'Beginner', desc: '< 1 year training', color: '#22c55e' },
-  { id: 'intermediate' as const, label: 'Intermediate', desc: '1-3 years training', color: '#3b82f6' },
-  { id: 'advanced' as const, label: 'Advanced', desc: '3+ years training', color: '#a855f7' },
+  { id: 'beginner' as const, label: 'Beginner', desc: '< 1 year training', color: '#7f9c78' },
+  { id: 'intermediate' as const, label: 'Intermediate', desc: '1-3 years training', color: '#6e8ca0' },
+  { id: 'advanced' as const, label: 'Advanced', desc: '3+ years training', color: '#7d7296' },
 ];
 
 export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
@@ -90,19 +90,19 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
   const totalSteps = 3;
 
   return (
-    <div className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 backdrop-blur-md ${
-      isLight ? 'bg-black/40' : 'bg-black/75'
+    <div className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 ${
+      isLight ? 'bg-black/40' : 'bg-black/70'
     }`}>
-      <div className={`w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl shadow-2xl overflow-hidden mb-20 sm:mb-0 ${
+      <div className={`w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl overflow-hidden mb-20 sm:mb-0 ${
         isLight
-          ? 'bg-white border border-slate-200 text-slate-900'
-          : 'bg-[#121215] border border-white/15 text-white'
+          ? 'bg-white border border-black/[0.06] text-stone-900'
+          : 'bg-[#131211] border border-white/[0.07] text-white'
       }`}>
         <div className="p-6 text-center">
           <div className="flex justify-center gap-1.5 mb-6">
             {[0, 1, 2].map((i) => (
               <div key={i} className={`h-1 rounded-full transition-all ${
-                i <= step ? 'w-8 bg-amber-500' : `w-4 ${isLight ? 'bg-slate-200' : 'bg-white/10'}`
+                i <= step ? 'w-8 bg-[#c6a667]' : `w-4 ${isLight ? 'bg-stone-200' : 'bg-white/10'}`
               }`} />
             ))}
           </div>
@@ -110,10 +110,10 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
           {step === 0 && (
             <div className="space-y-6">
               <div>
-                <h2 className={`text-xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <h2 className={`text-xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   What are your goals?
                 </h2>
-                <p className={`text-sm mt-1 ${isLight ? 'text-slate-500' : 'text-white/60'}`}>
+                <p className={`text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/60'}`}>
                   Select one or more goals
                 </p>
               </div>
@@ -126,22 +126,22 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
                       onClick={() => toggleGoal(g.id)}
                       className={`p-3.5 rounded-2xl border-2 text-left transition-all relative ${
                         selected
-                          ? 'border-amber-500 bg-amber-500/10'
+                          ? 'border-[#c6a667] bg-[#c6a667]/10'
                           : isLight
-                          ? 'border-slate-200 hover:border-slate-300 bg-slate-50'
+                          ? 'border-stone-200 hover:border-stone-300 bg-stone-50'
                           : 'border-white/10 hover:border-white/20 bg-white/5'
                       }`}
                     >
                       {selected && (
                         <div className="absolute top-2 right-2">
-                          <Check className="w-4 h-4 text-amber-400" />
+                          <Check className="w-4 h-4 text-[#c6a667]" />
                         </div>
                       )}
                       <span className="text-xl">{g.icon}</span>
-                      <p className={`text-xs font-bold mt-1.5 ${isLight ? 'text-slate-800' : 'text-white/90'}`}>
+                      <p className={`text-xs font-bold mt-1.5 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>
                         {g.label}
                       </p>
-                      <p className={`text-[10px] mt-0.5 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                      <p className={`text-[10px] mt-0.5 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                         {g.desc}
                       </p>
                     </button>
@@ -154,10 +154,10 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
           {step === 1 && (
             <div className="space-y-6">
               <div>
-                <h2 className={`text-xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <h2 className={`text-xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Training experience?
                 </h2>
-                <p className={`text-sm mt-1 ${isLight ? 'text-slate-500' : 'text-white/60'}`}>
+                <p className={`text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/60'}`}>
                   Be honest — it helps set the right expectations
                 </p>
               </div>
@@ -168,22 +168,22 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
                     onClick={() => setExperience(exp.id)}
                     className={`w-full p-4 rounded-2xl border-2 text-left transition-all flex items-center gap-3 ${
                       experience === exp.id
-                        ? 'border-amber-500 bg-amber-500/10'
+                        ? 'border-[#c6a667] bg-[#c6a667]/10'
                         : isLight
-                        ? 'border-slate-200 hover:border-slate-300 bg-slate-50'
+                        ? 'border-stone-200 hover:border-stone-300 bg-stone-50'
                         : 'border-white/10 hover:border-white/20 bg-white/5'
                     }`}
                   >
                     <div className="w-3 h-3 rounded-full" style={{ background: exp.color }} />
                     <div className="flex-1">
-                      <p className={`text-sm font-bold ${isLight ? 'text-slate-800' : 'text-white/90'}`}>
+                      <p className={`text-sm font-bold ${isLight ? 'text-stone-800' : 'text-white/90'}`}>
                         {exp.label}
                       </p>
-                      <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                      <p className={`text-xs ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                         {exp.desc}
                       </p>
                     </div>
-                    {experience === exp.id && <Check className="w-5 h-5 text-amber-400" />}
+                    {experience === exp.id && <Check className="w-5 h-5 text-[#c6a667]" />}
                   </button>
                 ))}
               </div>
@@ -193,16 +193,16 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
           {step === 2 && (
             <div className="space-y-6">
               <div>
-                <h2 className={`text-xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                <h2 className={`text-xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                   Optional details
                 </h2>
-                <p className={`text-sm mt-1 ${isLight ? 'text-slate-500' : 'text-white/60'}`}>
+                <p className={`text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/60'}`}>
                   For better progress tracking (you can skip this)
                 </p>
               </div>
 
               <div>
-                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                   Weight Unit
                 </label>
                 <div className="flex gap-2">
@@ -212,9 +212,9 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
                       onClick={() => setWeightUnit(unit)}
                       className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                         weightUnit === unit
-                          ? 'bg-amber-500 text-black'
+                          ? 'bg-[#c6a667] text-black'
                           : isLight
-                          ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          ? 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                           : 'bg-white/5 text-white/60 hover:bg-white/10'
                       }`}
                     >
@@ -226,7 +226,7 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                     <Scale className="w-3 h-3 inline mr-1" />
                     Body Weight
                   </label>
@@ -237,13 +237,13 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
                     placeholder={weightUnit === 'lbs' ? 'e.g. 180' : 'e.g. 80'}
                     className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none ${
                       isLight
-                        ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                     }`}
                   />
                 </div>
                 <div>
-                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
                     <Ruler className="w-3 h-3 inline mr-1" />
                     Height
                   </label>
@@ -256,8 +256,8 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
                         placeholder="ft"
                         className={`w-1/2 rounded-xl px-3 py-2.5 text-sm focus:outline-none ${
                           isLight
-                            ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                            : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                            ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                            : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                         }`}
                       />
                       <input
@@ -267,8 +267,8 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
                         placeholder="in"
                         className={`w-1/2 rounded-xl px-3 py-2.5 text-sm focus:outline-none ${
                           isLight
-                            ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                            : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                            ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                            : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                         }`}
                       />
                     </div>
@@ -280,8 +280,8 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
                       placeholder="cm"
                       className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none ${
                         isLight
-                          ? 'bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-amber-400'
-                          : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                          ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-[#c6a667]'
+                          : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                       }`}
                     />
                   )}
@@ -292,14 +292,14 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
         </div>
 
         <div className={`p-5 border-t flex items-center gap-3 ${
-          isLight ? 'border-slate-200' : 'border-white/10'
+          isLight ? 'border-stone-200' : 'border-white/10'
         }`}>
           {step > 0 && (
             <button
               onClick={() => setStep(step - 1)}
               className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                 isLight
-                  ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                   : 'bg-white/5 text-white/60 hover:bg-white/10'
               }`}
             >
@@ -316,7 +316,7 @@ export const FitnessOnboarding: React.FC<FitnessOnboardingProps> = ({
               }
             }}
             disabled={!canProceed()}
-            className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.99] transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="flex-1 py-2.5 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] font-semibold text-sm active:scale-[0.99] transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {step < totalSteps - 1 ? (
               <>

@@ -55,10 +55,10 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
       id: 'q1',
       title: 'Do First (Urgent & Important)',
       subtitle: 'Immediate critical deadlines & crisis mitigation',
-      icon: <Flame className="w-5 h-5 text-red-500" />,
+      icon: <Flame className="w-5 h-5 text-[#c24b3e]" />,
       tasks: q1Tasks,
-      borderClass: isLight ? 'border-red-200 bg-red-50/40' : 'border-red-500/20 bg-gradient-to-b from-white/[0.05] to-white/[0.02]',
-      badgeClass: isLight ? 'bg-red-100 text-red-700 border-red-200' : 'bg-red-500/10 text-red-400 border-red-500/30',
+      borderClass: isLight ? 'border-[#c24b3e]/25 bg-[#c24b3e]/[0.06]' : 'border-[#c24b3e]/20 bg-white/[0.03]',
+      badgeClass: isLight ? 'bg-[#c24b3e]/12 text-[#a83a2e] border-[#c24b3e]/25' : 'bg-[#c24b3e]/10 text-[#c24b3e] border-[#c24b3e]/30',
       isUrgent: true,
       isImportant: true,
       defaultPriority: 'urgent' as Priority
@@ -67,10 +67,10 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
       id: 'q2',
       title: 'Schedule (Important & Not Urgent)',
       subtitle: 'Strategic architecture, deep work & personal goals',
-      icon: <CalendarClock className="w-5 h-5 text-amber-500" />,
+      icon: <CalendarClock className="w-5 h-5 text-[#c6a667]" />,
       tasks: q2Tasks,
-      borderClass: isLight ? 'border-amber-200 bg-amber-50/40' : 'border-amber-500/20 bg-gradient-to-b from-white/[0.05] to-white/[0.02]',
-      badgeClass: isLight ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+      borderClass: isLight ? 'border-[#c6a667]/30 bg-[#c6a667]/[0.08]' : 'border-[#c6a667]/20 bg-white/[0.03]',
+      badgeClass: isLight ? 'bg-[#c6a667]/15 text-[#7a6233] border-[#c6a667]/30' : 'bg-[#c6a667]/10 text-[#c6a667] border-[#c6a667]/30',
       isUrgent: false,
       isImportant: true,
       defaultPriority: 'high' as Priority
@@ -79,10 +79,10 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
       id: 'q3',
       title: 'Delegate (Urgent & Not Important)',
       subtitle: 'Quick operational tasks, requests & interruptions',
-      icon: <Users className="w-5 h-5 text-sky-500" />,
+      icon: <Users className="w-5 h-5 text-[#6e8ca0]" />,
       tasks: q3Tasks,
-      borderClass: isLight ? 'border-sky-200 bg-sky-50/40' : 'border-sky-500/20 bg-gradient-to-b from-white/[0.05] to-white/[0.02]',
-      badgeClass: isLight ? 'bg-sky-100 text-sky-700 border-sky-200' : 'bg-sky-500/10 text-sky-400 border-sky-500/30',
+      borderClass: isLight ? 'border-[#6e8ca0]/25 bg-[#6e8ca0]/[0.06]' : 'border-[#6e8ca0]/20 bg-white/[0.03]',
+      badgeClass: isLight ? 'bg-[#6e8ca0]/12 text-[#52707f] border-[#6e8ca0]/25' : 'bg-[#6e8ca0]/10 text-[#6e8ca0] border-[#6e8ca0]/30',
       isUrgent: true,
       isImportant: false,
       defaultPriority: 'medium' as Priority
@@ -91,10 +91,10 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
       id: 'q4',
       title: 'Backlog / Relax (Not Urgent & Low Priority)',
       subtitle: 'Routine errands, low-impact chores & leisure',
-      icon: <Coffee className="w-5 h-5 text-emerald-500" />,
+      icon: <Coffee className="w-5 h-5 text-[#7f9c78]" />,
       tasks: q4Tasks,
-      borderClass: isLight ? 'border-emerald-200 bg-emerald-50/40' : 'border-emerald-500/20 bg-gradient-to-b from-white/[0.05] to-white/[0.02]',
-      badgeClass: isLight ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+      borderClass: isLight ? 'border-[#7f9c78]/25 bg-[#7f9c78]/[0.06]' : 'border-[#7f9c78]/20 bg-white/[0.03]',
+      badgeClass: isLight ? 'bg-[#7f9c78]/12 text-[#5f7c58] border-[#7f9c78]/25' : 'bg-[#7f9c78]/10 text-[#7f9c78] border-[#7f9c78]/30',
       isUrgent: false,
       isImportant: false,
       defaultPriority: 'low' as Priority
@@ -106,31 +106,31 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
       {/* Header Info */}
       <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl border transition-all ${
         isLight 
-          ? 'bg-white border-slate-200 shadow-[0_4px_20px_rgba(0,0,0,0.04)]' 
-          : 'bg-gradient-to-r from-white/[0.08] to-white/[0.02] border-white/10 backdrop-blur-xl shadow-2xl'
+          ? 'bg-white border-stone-200' 
+          : 'bg-[#191817] border-white/[0.08]'
       }`}>
         <div>
           <div className={`text-[11px] uppercase tracking-[0.2em] font-bold mb-1 ${
-            isLight ? 'text-slate-400' : 'text-white/40'
+            isLight ? 'text-stone-400' : 'text-white/40'
           }`}>Strategic Framework</div>
-          <h2 className={`text-xl sm:text-2xl font-light tracking-tight flex items-center gap-2 ${
-            isLight ? 'text-slate-900' : 'text-white'
+          <h2 className={`font-heading text-xl sm:text-2xl font-medium tracking-tight flex items-center gap-2 ${
+            isLight ? 'text-stone-900' : 'text-white'
           }`}>
             <span>Eisenhower Decision</span>
-            <span className="font-semibold text-orange-500">Matrix</span>
+            <span className="text-[#c6a667]">Matrix</span>
           </h2>
           <p className={`text-xs sm:text-sm mt-1 max-w-xl ${
-            isLight ? 'text-slate-600' : 'text-white/50'
+            isLight ? 'text-stone-600' : 'text-white/50'
           }`}>
             Categorize cognitive load by urgency and strategic impact to unlock high-leverage flow states.
           </p>
         </div>
         <button
           onClick={() => { haptic.mediumClick(); onOpenNewTask(); }}
-          className={`self-start sm:self-auto flex items-center gap-2 px-6 py-2.5 font-bold rounded-full text-xs sm:text-sm active:scale-95 transition-all cursor-pointer ${
+          className={`self-start sm:self-auto flex items-center gap-2 px-6 py-2.5 font-semibold rounded-full text-xs sm:text-sm active:scale-95 transition-all cursor-pointer ${
             isLight 
-              ? 'bg-orange-500 text-white hover:bg-orange-600 shadow-[0_4px_14px_rgba(249,115,22,0.3)]' 
-              : 'bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.2)]'
+              ? 'bg-[#c6a667] text-[#14120e] hover:bg-[#b8985c]' 
+              : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]'
           }`}
         >
           <Plus className="w-4 h-4 stroke-[3]" />
@@ -151,19 +151,19 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
           >
             {/* Quadrant Header */}
             <div className={`flex items-start justify-between gap-3 mb-4 pb-3.5 border-b ${
-              isLight ? 'border-slate-200/80' : 'border-white/10'
+              isLight ? 'border-stone-200/80' : 'border-white/10'
             }`}>
               <div className="flex items-center gap-3.5">
                 <div className={`p-2.5 rounded-2xl border shadow-sm ${
-                  isLight ? 'bg-white border-slate-200' : 'bg-white/5 border-white/10'
+                  isLight ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'
                 }`}>
                   {quad.icon}
                 </div>
                 <div>
                   <h3 className={`font-semibold text-sm sm:text-base tracking-tight ${
-                    isLight ? 'text-slate-900' : 'text-white'
+                    isLight ? 'text-stone-900' : 'text-white'
                   }`}>{quad.title}</h3>
-                  <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{quad.subtitle}</p>
+                  <p className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{quad.subtitle}</p>
                 </div>
               </div>
               <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${quad.badgeClass}`}>
@@ -176,12 +176,12 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
               {quad.tasks.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center py-10 text-center">
                   <div className={`w-10 h-10 rounded-full border flex items-center justify-center mb-2 ${
-                    isLight ? 'bg-slate-100 border-slate-200 text-slate-400' : 'bg-white/5 border-white/10 text-white/30'
+                    isLight ? 'bg-stone-100 border-stone-200 text-stone-400' : 'bg-white/5 border-white/10 text-white/30'
                   }`}>
                     <Check className="w-5 h-5" />
                   </div>
-                  <p className={`text-xs font-semibold ${isLight ? 'text-slate-600' : 'text-white/60'}`}>Quadrant Clear</p>
-                  <p className={`text-[11px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>No pending missions in this sector</p>
+                  <p className={`text-xs font-semibold ${isLight ? 'text-stone-600' : 'text-white/60'}`}>Quadrant Clear</p>
+                  <p className={`text-[11px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>No pending missions in this sector</p>
                 </div>
               ) : (
                 quad.tasks.map((task) => {
@@ -190,26 +190,28 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
                     <motion.div
                       layout
                       key={task.id}
-                      className={`p-4 rounded-2xl border transition-all liquid-glass-subtle`}
+                      className={`p-4 rounded-lg border transition-all liquid-glass-subtle ${
+                        isLight ? 'border-black/[0.06]' : 'border-white/[0.07]'
+                      }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3 flex-1 min-w-0">
                           <button
                             onClick={() => onToggleComplete(task)}
-                            className={`mt-0.5 w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs transition-colors shrink-0 cursor-pointer ${
-                              isLight ? 'border-slate-300 hover:border-orange-500' : 'border-white/20 hover:border-orange-400'
+                            className={`mt-0.5 w-6 h-6 rounded-full border flex items-center justify-center text-xs transition-colors shrink-0 cursor-pointer ${
+                              isLight ? 'border-black/15 hover:border-[#c6a667]' : 'border-white/15 hover:border-[#c6a667]'
                             }`}
                           >
-                            {task.completed && <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[3]" />}
+                            {task.completed && <Check className="w-3.5 h-3.5 text-[#c6a667] stroke-[3]" />}
                           </button>
                           <div className="flex-1 min-w-0" onClick={() => onEditTask(task)}>
                             <h4 className={`text-xs sm:text-sm font-medium truncate cursor-pointer transition-colors ${
-                              isLight ? 'text-slate-900 hover:text-orange-600' : 'text-white hover:text-orange-400'
+                              isLight ? 'text-stone-900 hover:text-[#7a6233]' : 'text-white hover:text-[#c6a667]'
                             }`}>
                               {task.title}
                             </h4>
                             <div className={`flex flex-wrap items-center gap-2 mt-1.5 text-[10px] font-mono uppercase tracking-wider ${
-                              isLight ? 'text-slate-400' : 'text-white/40'
+                              isLight ? 'text-stone-400' : 'text-white/40'
                             }`}>
                               {task.dueDate && (
                                 <span className="inline-flex items-center gap-1">
@@ -238,7 +240,7 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
                               else onMoveQuadrant(task, true, true, 'urgent');
                             }}
                             className={`min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full transition-colors cursor-pointer ${
-                              isLight ? 'text-slate-400 hover:text-slate-800 hover:bg-slate-100' : 'text-white/30 hover:text-white hover:bg-white/10'
+                              isLight ? 'text-stone-400 hover:text-stone-800 hover:bg-stone-100' : 'text-white/30 hover:text-white hover:bg-white/10'
                             }`}
                           >
                             <ArrowRight className="w-3.5 h-3.5" />

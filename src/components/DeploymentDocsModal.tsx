@@ -90,7 +90,7 @@ export default function DoITApp() {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-      <Text style={styles.headerTitle}>⚡ DoIT Suite</Text>
+      <Text style={styles.headerTitle}>âš¡ DoIT Suite</Text>
       {/* Animated Task Cards with Moti/Framer */}
     </View>
   );
@@ -130,18 +130,18 @@ eas submit -p ios --latest`;
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         className={`w-full sm:max-w-4xl sm:rounded-3xl rounded-t-3xl border shadow-2xl overflow-hidden mb-20 sm:mb-0 sm:my-8 backdrop-blur-2xl ${
           isLight
-            ? 'bg-white border-slate-200 text-slate-900 shadow-[0_8px_40px_rgba(0,0,0,0.12)]'
+            ? 'bg-white border-stone-200 text-stone-900 shadow-[0_8px_40px_rgba(0,0,0,0.12)]'
             : 'bg-[#0a0a0c]/95 border-white/10 text-white'
         }`}
       >
         {/* Mobile drag handle */}
         <div className="sm:hidden flex justify-center pt-3 pb-1">
-          <div className={`w-10 h-1 rounded-full ${isLight ? 'bg-slate-300' : 'bg-white/20'}`} />
+          <div className={`w-10 h-1 rounded-full ${isLight ? 'bg-stone-300' : 'bg-white/20'}`} />
         </div>
 
         {/* Modal Header */}
         <div className={`flex items-center justify-between px-6 sm:px-8 py-5 border-b backdrop-blur-xl ${
-          isLight ? 'border-slate-200 bg-slate-50' : 'border-white/10 bg-white/[0.02]'
+          isLight ? 'border-stone-200 bg-stone-50' : 'border-white/10 bg-white/[0.02]'
         }`}>
           <div className="flex items-center gap-3.5">
             <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.25)] ${
@@ -151,10 +151,10 @@ eas submit -p ios --latest`;
             </div>
             <div>
               <div className={`text-[10px] uppercase tracking-[0.2em] font-bold ${
-                isLight ? 'text-slate-400' : 'text-white/40'
+                isLight ? 'text-stone-400' : 'text-white/40'
               }`}>Production Pipeline</div>
               <h2 className={`font-light text-lg sm:text-xl tracking-tight ${
-                isLight ? 'text-slate-900' : 'text-white'
+                isLight ? 'text-stone-900' : 'text-white'
               }`}>
                 Cross-Platform App & Store Deployment
               </h2>
@@ -163,7 +163,7 @@ eas submit -p ios --latest`;
           <button
             onClick={() => { haptic.lightTap(); onClose(); }}
             className={`p-2 rounded-full transition-colors cursor-pointer ${
-              isLight ? 'text-slate-400 hover:text-slate-700 hover:bg-slate-100' : 'text-white/40 hover:text-white hover:bg-white/10'
+              isLight ? 'text-stone-400 hover:text-stone-700 hover:bg-stone-100' : 'text-white/40 hover:text-white hover:bg-white/10'
             }`}
           >
             <X className="w-5 h-5" />
@@ -179,7 +179,7 @@ eas submit -p ios --latest`;
           }`}>
             <div className="flex items-center gap-2.5">
               <Zap className="w-4 h-4 text-orange-400 shrink-0" />
-              <span className={`text-xs ${isLight ? 'text-slate-700' : 'text-white/80'}`}>
+              <span className={`text-xs ${isLight ? 'text-stone-700' : 'text-white/80'}`}>
                 Designated Local Project Directory: <span className={`font-mono font-bold ${isLight ? 'text-orange-600' : 'text-orange-300'}`}>{projectPath}</span>
               </span>
             </div>
@@ -195,13 +195,13 @@ eas submit -p ios --latest`;
 
           {/* Section 1: Project Setup */}
           <div className={`p-5 rounded-3xl border space-y-3 ${
-            isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/[0.03] border-white/10'
+            isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/[0.03] border-white/10'
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <FolderDown className="w-4 h-4 text-orange-400" />
                 <h3 className={`text-xs font-bold uppercase tracking-widest ${
-                  isLight ? 'text-slate-600' : 'text-white/70'
+                  isLight ? 'text-stone-600' : 'text-white/70'
                 }`}>
                   1. Local Folder Setup & Initialization
                 </h3>
@@ -209,7 +209,7 @@ eas submit -p ios --latest`;
               <button
                 onClick={() => copyToClipboard(initCommand, 'init')}
                 className={`flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-                  isLight ? 'text-slate-400 hover:text-orange-600' : 'text-white/40 hover:text-orange-400'
+                  isLight ? 'text-stone-400 hover:text-orange-600' : 'text-white/40 hover:text-orange-400'
                 }`}
               >
                 {copiedSection === 'init' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -217,7 +217,7 @@ eas submit -p ios --latest`;
               </button>
             </div>
             <pre className={`p-4 rounded-2xl font-mono text-xs overflow-x-auto border leading-relaxed ${
-              isLight ? 'bg-slate-900 text-white/80 border-slate-200' : 'bg-black/60 text-white/80 border-white/10'
+              isLight ? 'bg-stone-900 text-white/80 border-stone-200' : 'bg-black/60 text-white/80 border-white/10'
             }`}>
               {initCommand}
             </pre>
@@ -225,13 +225,13 @@ eas submit -p ios --latest`;
 
           {/* Section 2: React Native + Framer Motion Architecture */}
           <div className={`p-5 rounded-3xl border space-y-3 ${
-            isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/[0.03] border-white/10'
+            isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/[0.03] border-white/10'
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-sky-400" />
                 <h3 className={`text-xs font-bold uppercase tracking-widest ${
-                  isLight ? 'text-slate-600' : 'text-white/70'
+                  isLight ? 'text-stone-600' : 'text-white/70'
                 }`}>
                   2. React Native (Expo) + Moti/Framer Motion + Native Haptics
                 </h3>
@@ -239,7 +239,7 @@ eas submit -p ios --latest`;
               <button
                 onClick={() => copyToClipboard(reactNativeSetupCode, 'rn')}
                 className={`flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-                  isLight ? 'text-slate-400 hover:text-sky-600' : 'text-white/40 hover:text-sky-400'
+                  isLight ? 'text-stone-400 hover:text-sky-600' : 'text-white/40 hover:text-sky-400'
                 }`}
               >
                 {copiedSection === 'rn' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -247,7 +247,7 @@ eas submit -p ios --latest`;
               </button>
             </div>
             <pre className={`p-4 rounded-2xl font-mono text-xs overflow-x-auto border leading-relaxed ${
-              isLight ? 'bg-slate-900 text-white/80 border-slate-200' : 'bg-black/60 text-white/80 border-white/10'
+              isLight ? 'bg-stone-900 text-white/80 border-stone-200' : 'bg-black/60 text-white/80 border-white/10'
             }`}>
               {reactNativeSetupCode}
             </pre>
@@ -255,37 +255,37 @@ eas submit -p ios --latest`;
 
           {/* Section 3: Firebase Cloud Sync & Authentication Architecture */}
           <div className={`p-5 rounded-3xl border space-y-3 ${
-            isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/[0.03] border-white/10'
+            isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/[0.03] border-white/10'
           }`}>
             <div className="flex items-center gap-2">
               <Database className="w-4 h-4 text-emerald-400" />
               <h3 className={`text-xs font-bold uppercase tracking-widest ${
-                isLight ? 'text-slate-600' : 'text-white/70'
+                isLight ? 'text-stone-600' : 'text-white/70'
               }`}>
                 3. Firebase Real-Time Firestore & Offline Persistence Schema
               </h3>
             </div>
-            <div className={`text-xs space-y-2 leading-relaxed ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+            <div className={`text-xs space-y-2 leading-relaxed ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
               <p>
                 To enable seamless multi-device synchronization between web, iOS, and Android:
               </p>
               <ul className="list-disc list-inside space-y-1.5 ml-2">
-                <li><strong className={isLight ? 'text-slate-900' : 'text-white'}>Firestore Collections:</strong> <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-orange-600 bg-orange-50' : 'text-orange-400 bg-white/5'}`}>{'users/{userId}/tasks/{taskId}'}</code> and <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-orange-600 bg-orange-50' : 'text-orange-400 bg-white/5'}`}>{'users/{userId}/categories'}</code></li>
-                <li><strong className={isLight ? 'text-slate-900' : 'text-white'}>Offline Caching:</strong> Enable <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-sky-600 bg-sky-50' : 'text-sky-400 bg-white/5'}`}>{'enableIndexedDbPersistence()'}</code> (Web) and <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-sky-600 bg-sky-50' : 'text-sky-400 bg-white/5'}`}>{'persistentMultipleTabManager()'}</code> for zero-latency local optimistic updates.</li>
-                <li><strong className={isLight ? 'text-slate-900' : 'text-white'}>Recurring Task Worker:</strong> A Firebase Cloud Function (or cron endpoint) triggers every midnight to verify rolled dates and dispatches email notifications.</li>
+                <li><strong className={isLight ? 'text-stone-900' : 'text-white'}>Firestore Collections:</strong> <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-orange-600 bg-orange-50' : 'text-orange-400 bg-white/5'}`}>{'users/{userId}/tasks/{taskId}'}</code> and <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-orange-600 bg-orange-50' : 'text-orange-400 bg-white/5'}`}>{'users/{userId}/categories'}</code></li>
+                <li><strong className={isLight ? 'text-stone-900' : 'text-white'}>Offline Caching:</strong> Enable <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-sky-600 bg-sky-50' : 'text-sky-400 bg-white/5'}`}>{'enableIndexedDbPersistence()'}</code> (Web) and <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-sky-600 bg-sky-50' : 'text-sky-400 bg-white/5'}`}>{'persistentMultipleTabManager()'}</code> for zero-latency local optimistic updates.</li>
+                <li><strong className={isLight ? 'text-stone-900' : 'text-white'}>Recurring Task Worker:</strong> A Firebase Cloud Function (or cron endpoint) triggers every midnight to verify rolled dates and dispatches email notifications.</li>
               </ul>
             </div>
           </div>
 
           {/* Section 4: Store Deployment Command */}
           <div className={`p-5 rounded-3xl border space-y-3 ${
-            isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/[0.03] border-white/10'
+            isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/[0.03] border-white/10'
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <UploadCloud className="w-4 h-4 text-orange-400" />
                 <h3 className={`text-xs font-bold uppercase tracking-widest ${
-                  isLight ? 'text-slate-600' : 'text-white/70'
+                  isLight ? 'text-stone-600' : 'text-white/70'
                 }`}>
                   4. Simultaneous iOS & Android Store Deployment (EAS / Fastlane)
                 </h3>
@@ -293,7 +293,7 @@ eas submit -p ios --latest`;
               <button
                 onClick={() => copyToClipboard(easBuildCommand, 'eas')}
                 className={`flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-                  isLight ? 'text-slate-400 hover:text-orange-600' : 'text-white/40 hover:text-orange-400'
+                  isLight ? 'text-stone-400 hover:text-orange-600' : 'text-white/40 hover:text-orange-400'
                 }`}
               >
                 {copiedSection === 'eas' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -301,7 +301,7 @@ eas submit -p ios --latest`;
               </button>
             </div>
             <pre className={`p-4 rounded-2xl font-mono text-xs overflow-x-auto border leading-relaxed ${
-              isLight ? 'bg-slate-900 text-orange-300/90 border-slate-200' : 'bg-black/60 text-orange-300/90 border-white/10'
+              isLight ? 'bg-stone-900 text-orange-300/90 border-stone-200' : 'bg-black/60 text-orange-300/90 border-white/10'
             }`}>
               {easBuildCommand}
             </pre>
@@ -311,9 +311,9 @@ eas submit -p ios --latest`;
 
         {/* Modal Footer */}
         <div className={`flex items-center justify-between px-6 sm:px-8 py-4 border-t ${
-          isLight ? 'border-slate-200 bg-slate-50' : 'border-white/10 bg-white/[0.02]'
+          isLight ? 'border-stone-200 bg-stone-50' : 'border-white/10 bg-white/[0.02]'
         }`}>
-          <span className={`text-xs ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+          <span className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
             Engineered for high performance, zero-latency execution & fluid native feel.
           </span>
           <button

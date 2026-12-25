@@ -140,7 +140,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
       <div className="flex items-center gap-3">
         <button
           onClick={() => { haptic.lightTap(); onBack(); }}
-          className={`p-2 rounded-xl ${isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/10 text-white/60'}`}
+          className={`p-2 rounded-xl ${isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'}`}
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
@@ -151,31 +151,31 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
           {group.name[0]?.toUpperCase()}
         </div>
         <div className="flex-1 min-w-0">
-          <h1 className={`text-lg font-bold truncate ${isLight ? 'text-slate-900' : 'text-white'}`}>
+          <h1 className={`text-lg font-bold truncate ${isLight ? 'text-stone-900' : 'text-white'}`}>
             {group.name}
           </h1>
-          <p className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+          <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
             {group.members.length} member{group.members.length !== 1 ? 's' : ''}
           </p>
         </div>
         <button
           onClick={() => { haptic.lightTap(); setShowAddTask(!showAddTask); }}
-          className={`p-2 rounded-xl ${showAddTask ? 'bg-orange-500 text-white' : isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/10 text-white/60'}`}
+          className={`p-2 rounded-xl ${showAddTask ? 'bg-[#c67a2e] text-white' : isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'}`}
         >
           {showAddTask ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
         </button>
       </div>
 
       {/* Filter Bar */}
-      <div className={`flex gap-1 p-1 rounded-2xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/10'}`}>
+      <div className={`flex gap-1 p-1 rounded-2xl border ${isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/5 border-white/10'}`}>
         {(['all', 'pending', 'completed'] as const).map((f) => (
           <button
             key={f}
             onClick={() => { haptic.lightTap(); setFilter(f); }}
             className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer capitalize ${
               filter === f
-                ? isLight ? 'bg-white text-slate-900 border border-slate-200 shadow-sm' : 'bg-white/10 text-white border border-white/10'
-                : isLight ? 'text-slate-500' : 'text-white/40'
+                ? isLight ? 'bg-white text-stone-900 border border-stone-200 shadow-sm' : 'bg-white/10 text-white border border-white/10'
+                : isLight ? 'text-stone-500' : 'text-white/40'
             }`}
           >
             {f === 'all' ? t('groups.all') : f === 'pending' ? t('groups.pending') : t('groups.completed')}
@@ -185,14 +185,14 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
 
       {/* Add Task Form */}
       {showAddTask && (
-        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
+        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
           <input
             type="text"
             value={newTaskTitle}
             onChange={(e) => setNewTaskTitle(e.target.value)}
             placeholder={t('groups.taskTitle')}
             className={`w-full px-4 py-3 rounded-xl border text-sm mb-3 ${
-              isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
             }`}
             autoFocus
           />
@@ -202,7 +202,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
                 key={p}
                 onClick={() => setNewTaskPriority(p)}
                 className={`flex-1 py-2 rounded-xl text-[10px] font-bold uppercase transition-all cursor-pointer border ${
-                  newTaskPriority === p ? 'text-white' : isLight ? 'text-slate-500 border-slate-200' : 'text-white/40 border-white/10'
+                  newTaskPriority === p ? 'text-white' : isLight ? 'text-stone-500 border-stone-200' : 'text-white/40 border-white/10'
                 }`}
                 style={newTaskPriority === p ? { background: priorityStyles[p], borderColor: priorityStyles[p] } : {}}
               >
@@ -215,16 +215,16 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
             value={newTaskDue}
             onChange={(e) => setNewTaskDue(e.target.value)}
             className={`w-full px-4 py-2.5 rounded-xl border text-xs mb-3 ${
-              isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
             }`}
           />
           <div className="mb-3">
-            <p className={`text-xs font-semibold mb-1 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>{t('groups.assignTo')}</p>
+            <p className={`text-xs font-semibold mb-1 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>{t('groups.assignTo')}</p>
             <select
               value={assignedTo || ''}
               onChange={(e) => setAssignedTo(e.target.value || undefined)}
               className={`w-full px-4 py-2.5 rounded-xl border text-xs ${
-                isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+                isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
               }`}
             >
               <option value="">Unassigned</option>
@@ -236,7 +236,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
           <button
             onClick={handleAddTask}
             disabled={!newTaskTitle.trim()}
-            className="w-full py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#c67a2e] text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
           >
             {t('groups.addTask')}
           </button>
@@ -245,15 +245,15 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
 
       {/* Edit Task Form */}
       {editingTask && (
-        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-          <p className={`text-xs font-semibold mb-3 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>{t('groups.editTask')}</p>
+        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+          <p className={`text-xs font-semibold mb-3 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>{t('groups.editTask')}</p>
           <input
             type="text"
             value={editTitle}
             onChange={(e) => setEditTitle(e.target.value)}
             placeholder={t('groups.taskTitle')}
             className={`w-full px-4 py-3 rounded-xl border text-sm mb-3 ${
-              isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
             }`}
             autoFocus
           />
@@ -263,7 +263,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
                 key={p}
                 onClick={() => setEditPriority(p)}
                 className={`flex-1 py-2 rounded-xl text-[10px] font-bold uppercase transition-all cursor-pointer border ${
-                  editPriority === p ? 'text-white' : isLight ? 'text-slate-500 border-slate-200' : 'text-white/40 border-white/10'
+                  editPriority === p ? 'text-white' : isLight ? 'text-stone-500 border-stone-200' : 'text-white/40 border-white/10'
                 }`}
                 style={editPriority === p ? { background: priorityStyles[p], borderColor: priorityStyles[p] } : {}}
               >
@@ -276,14 +276,14 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
             value={editDue}
             onChange={(e) => setEditDue(e.target.value)}
             className={`w-full px-4 py-2.5 rounded-xl border text-xs mb-3 ${
-              isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
             }`}
           />
           <div className="flex gap-2">
             <button
               onClick={() => setEditingTask(null)}
               className={`flex-1 py-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${
-                isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-white/60'
+                isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
               }`}
             >
               {t('groups.cancel')}
@@ -291,7 +291,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
             <button
               onClick={handleEditSave}
               disabled={!editTitle.trim()}
-              className="flex-1 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+              className="flex-1 py-2.5 rounded-xl bg-[#c67a2e] text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
             >
               {t('groups.saveChanges')}
             </button>
@@ -301,8 +301,8 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
 
       {/* Tasks List */}
       {filteredTasks.length === 0 ? (
-        <div className={`text-center py-12 rounded-2xl border ${isLight ? 'bg-white border-slate-200' : 'bg-white/5 border-white/10'}`}>
-          <p className={`text-sm ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+        <div className={`text-center py-12 rounded-2xl border ${isLight ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'}`}>
+          <p className={`text-sm ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
             {filter === 'all' ? t('groups.noTasksYet') : filter === 'pending' ? t('groups.noPendingTasks') : t('groups.noCompletedTasks')}
           </p>
         </div>
@@ -317,7 +317,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
               <div
                 key={task.id}
                 className={`rounded-2xl border-2 overflow-hidden transition-all ${
-                  isLight ? 'bg-white' : 'bg-[#111113]/90'
+                  isLight ? 'bg-white' : 'bg-[#121110]/90'
                 }`}
                 style={{ borderColor: task.completed ? (isLight ? '#e2e8f0' : 'rgba(255,255,255,0.1)') : priorityStyles[task.priority] + '60', borderRadius: '1.5rem' }}
               >
@@ -326,8 +326,8 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
                     onClick={() => handleToggleComplete(task)}
                     className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all cursor-pointer ${
                       task.completed
-                        ? 'bg-emerald-500 border-emerald-500'
-                        : isLight ? 'border-slate-300' : 'border-white/30'
+                        ? 'bg-[#7f9c78] border-[#7f9c78]'
+                        : isLight ? 'border-stone-300' : 'border-white/30'
                     }`}
                   >
                     {task.completed && <Check className="w-3.5 h-3.5 text-white" />}
@@ -335,31 +335,31 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
                   <div className="flex-1 min-w-0">
                     <p className={`text-sm font-semibold truncate ${
                       task.completed
-                        ? isLight ? 'text-slate-400 line-through' : 'text-white/30 line-through'
-                        : isLight ? 'text-slate-800' : 'text-white/90'
+                        ? isLight ? 'text-stone-400 line-through' : 'text-white/30 line-through'
+                        : isLight ? 'text-stone-800' : 'text-white/90'
                     }`}>
                       {task.title}
                     </p>
                     <div className="flex items-center gap-2 mt-0.5">
                       {creator && (
-                        <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                        <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                           by {creator.displayName}
                         </span>
                       )}
                       {task.assignedToName && (
-                        <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
-                          → {task.assignedToName}
+                        <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
+                          â†’ {task.assignedToName}
                         </span>
                       )}
-                      {overdue && !task.completed && <AlertCircle className="w-3 h-3 text-red-500" />}
-                      <span className={`text-[10px] ${overdue && !task.completed ? 'text-red-500' : isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                      {overdue && !task.completed && <AlertCircle className="w-3 h-3 text-[#c24b3e]" />}
+                      <span className={`text-[10px] ${overdue && !task.completed ? 'text-[#c24b3e]' : isLight ? 'text-stone-400' : 'text-white/40'}`}>
                         {deadline.text}
                       </span>
                     </div>
                   </div>
                   <button
                     onClick={() => { haptic.lightTap(); setExpandedTask(isExpanded ? null : task.id); }}
-                    className={`p-1.5 rounded-lg ${isLight ? 'text-slate-400 hover:bg-slate-100' : 'text-white/40 hover:bg-white/5'}`}
+                    className={`p-1.5 rounded-lg ${isLight ? 'text-stone-400 hover:bg-stone-100' : 'text-white/40 hover:bg-white/5'}`}
                   >
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </button>
@@ -367,16 +367,16 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
 
                 {/* Expanded: Comments */}
                 {isExpanded && (
-                  <div className={`px-4 pb-4 border-t ${isLight ? 'border-slate-100' : 'border-white/5'}`}>
+                  <div className={`px-4 pb-4 border-t ${isLight ? 'border-stone-100' : 'border-white/5'}`}>
                     <div className="mt-3 space-y-2">
                       {task.comments?.map((c) => (
-                        <div key={c.id} className={`px-3 py-2 rounded-xl text-xs ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-                          <span className={`font-semibold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{c.displayName}</span>
-                          <span className={`ml-2 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{c.text}</span>
+                        <div key={c.id} className={`px-3 py-2 rounded-xl text-xs ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+                          <span className={`font-semibold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{c.displayName}</span>
+                          <span className={`ml-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{c.text}</span>
                         </div>
                       ))}
                       {(!task.comments || task.comments.length === 0) && (
-                        <p className={`text-[10px] text-center py-2 ${isLight ? 'text-slate-300' : 'text-white/20'}`}>
+                        <p className={`text-[10px] text-center py-2 ${isLight ? 'text-stone-300' : 'text-white/20'}`}>
                           {t('groups.noCommentsYet')}
                         </p>
                       )}
@@ -389,13 +389,13 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
                         onKeyDown={(e) => e.key === 'Enter' && handleComment(task.id)}
                         placeholder={t('groups.addComment')}
                         className={`flex-1 px-3 py-2 rounded-xl border text-xs ${
-                          isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+                          isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
                         }`}
                       />
                       <button
                         onClick={() => handleComment(task.id)}
                         disabled={!commentText.trim()}
-                        className="p-2 rounded-xl bg-blue-500 text-white disabled:opacity-40 cursor-pointer"
+                        className="p-2 rounded-xl bg-[#c6a667] text-[#14120e] disabled:opacity-40 cursor-pointer"
                       >
                         <Send className="w-3.5 h-3.5" />
                       </button>
@@ -405,13 +405,13 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
                         <div className="flex gap-2 mt-2">
                           <button
                             onClick={() => handleEditStart(task)}
-                            className="flex items-center gap-1 text-[10px] text-blue-500 cursor-pointer"
+                            className="flex items-center gap-1 text-[10px] text-[#c6a667] cursor-pointer"
                           >
                             <Pencil className="w-3 h-3" /> {t('groups.editTask')}
                           </button>
                           <button
                             onClick={() => handleDelete(task.id)}
-                            className="flex items-center gap-1 text-[10px] text-red-500 cursor-pointer"
+                            className="flex items-center gap-1 text-[10px] text-[#c24b3e] cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" /> {t('groups.deleteTask')}
                           </button>
@@ -427,7 +427,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
                               });
                             }}
                             className={`w-full px-3 py-1.5 rounded-xl border text-[10px] ${
-                              isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-white/5 border-white/10 text-white'
+                              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
                             }`}
                           >
                             <option value="">{t('groups.unassigned')}</option>

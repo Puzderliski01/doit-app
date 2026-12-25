@@ -2,17 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Priority, RecurringType, Category } from '../types';
 import {
   Plus,
-  Sparkles,
   Calendar,
   Repeat,
-  Flag,
   Folder,
-  Mail,
   Clock,
   ArrowRight,
-  Zap,
-  ChevronDown,
-  X,
   Layers
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -33,11 +27,11 @@ interface QuickAddBarProps {
   onOpenFullModal?: () => void;
 }
 
-const PRIORITY_CONFIG: Record<Priority, { label: string; color: string; ring: string; lightBg: string }> = {
-  urgent: { label: 'Urgent', color: '#ef4444', ring: 'ring-red-500/40', lightBg: 'bg-red-50 text-red-600' },
-  high: { label: 'High', color: '#f97316', ring: 'ring-orange-500/40', lightBg: 'bg-orange-50 text-orange-600' },
-  medium: { label: 'Medium', color: '#3b82f6', ring: 'ring-blue-500/40', lightBg: 'bg-blue-50 text-blue-600' },
-  low: { label: 'Low', color: '#22c55e', ring: 'ring-green-500/40', lightBg: 'bg-green-50 text-green-600' },
+const PRIORITY_CONFIG: Record<Priority, { label: string; color: string }> = {
+  urgent: { label: 'Urgent', color: '#c24b3e' },
+  high: { label: 'High', color: '#c67a2e' },
+  medium: { label: 'Medium', color: '#6e8ca0' },
+  low: { label: 'Low', color: '#7f9c78' },
 };
 
 export const QuickAddBar: React.FC<QuickAddBarProps> = ({
@@ -102,22 +96,28 @@ export const QuickAddBar: React.FC<QuickAddBarProps> = ({
   return (
     <motion.div
       layout
-      className={`w-full rounded-2xl border transition-all overflow-hidden ${
+      className={`w-full rounded-xl border transition-all overflow-hidden ${
         isLight
-          ? 'bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] border-gray-100'
-          : 'bg-white/[0.04] border-white/[0.06] backdrop-blur-xl'
+          ? 'bg-white border-black/[0.05]'
+          : 'bg-white/[0.025] border-white/[0.06]'
       }`}
     >
-      <form onSubmit={handleSubmit} className="p-4">
+      <form onSubmit={handleSubmit} className="p-3.5">
         {/* Main Input Row */}
         <div className="flex items-center gap-3">
-          <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all ${
-            isLight
-              ? 'bg-[#c8ff00]/15 text-[#7da300]'
-              : 'bg-[#c8ff00]/10 text-[#c8ff00] shadow-[0_0_12px_rgba(200,255,0,0.15)]'
-          }`}>
-            <Zap className="w-4 h-4" />
-          </div>
+          {/* Priority Dot */}
+          <motion.button
+            type="button"
+            onClick={() => {
+              haptic.lightTap();
+              const priorities: Priority[] = ['urgent', 'high', 'medium', 'low'];
+              const idx = priorities.indexOf(priority);
+              setPriority(priorities[(idx + 1) % 4]);
+            }}
+            className="shrink-0 w-4 h-4 rounded-full flex items-center justify-center transition-all active:scale-90"
+            style={{ boxShadow: `inset 0 0 0 4px ${PRIORITY_CONFIG[priority].color}` }}
+            title={`Priority: ${priority}`}
+          />
 
           <input
             ref={inputRef}
@@ -131,7 +131,7 @@ export const QuickAddBar: React.FC<QuickAddBarProps> = ({
               }
             }}
             onFocus={() => setIsExpanded(true)}
-            placeholder="Quick capture... (e.g. 'Review audit tomorrow 5pm')"
+            placeholder="Quick capture…"
             className={`flex-1 min-w-0 bg-transparent text-sm font-medium focus:outline-none placeholder:font-normal ${
               isLight
                 ? 'text-gray-900 placeholder:text-gray-400'
@@ -139,34 +139,14 @@ export const QuickAddBar: React.FC<QuickAddBarProps> = ({
             }`}
           />
 
-          {/* Priority Indicator Circle */}
-          {isExpanded && (
-            <motion.button
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              type="button"
-              onClick={() => {
-                haptic.lightTap();
-                const priorities: Priority[] = ['urgent', 'high', 'medium', 'low'];
-                const idx = priorities.indexOf(priority);
-                setPriority(priorities[(idx + 1) % 4]);
-              }}
-              className="shrink-0 w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all active:scale-90"
-              style={{ borderColor: PRIORITY_CONFIG[priority].color, backgroundColor: PRIORITY_CONFIG[priority].color + '15' }}
-              title={`Priority: ${priority}`}
-            >
-              <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: PRIORITY_CONFIG[priority].color }} />
-            </motion.button>
-          )}
-
           <button
             id="btn-quick-add-submit"
             type="submit"
             disabled={!title.trim()}
-            className="shrink-0 h-9 px-4 rounded-xl bg-gradient-to-r from-[#c8ff00] to-[#b8f000] disabled:opacity-25 disabled:cursor-not-allowed text-[#0a0a0a] font-bold text-xs flex items-center gap-1.5 shadow-[0_2px_10px_rgba(200,255,0,0.25)] active:scale-95 transition-all cursor-pointer"
+            className="shrink-0 h-8 px-4 rounded-lg bg-[#c6a667] disabled:opacity-25 disabled:cursor-not-allowed text-[#14120e] hover:bg-[#d0b078] font-semibold text-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
           >
             <span>Add</span>
-            <ArrowRight className="w-3 h-3 stroke-[3]" />
+            <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
@@ -184,16 +164,16 @@ export const QuickAddBar: React.FC<QuickAddBarProps> = ({
                 {/* Due Date + Recurring Row */}
                 <div className="flex flex-wrap items-center gap-2">
                   {/* Due Date Chips */}
-                  <div className={`flex items-center gap-0.5 p-0.5 rounded-xl border ${isLight ? 'bg-gray-50 border-gray-100' : 'bg-white/[0.03] border-white/[0.06]'}`}>
+                  <div className={`flex items-center gap-0.5 p-0.5 rounded-lg border ${isLight ? 'bg-black/[0.02] border-black/[0.06]' : 'bg-white/[0.02] border-white/[0.06]'}`}>
                     <Clock className={`w-3 h-3 ml-1.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
                     {(['today', 'tomorrow', 'nextWeek'] as const).map((opt) => (
                       <button
                         key={opt}
                         type="button"
                         onClick={() => { haptic.lightTap(); setDueOption(opt); }}
-                        className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                        className={`px-2 py-1 rounded-md text-[10px] font-semibold uppercase tracking-[0.06em] transition-all cursor-pointer ${
                           dueOption === opt
-                            ? 'bg-[#c8ff00] text-[#0a0a0a] shadow-sm'
+                            ? 'bg-[#c6a667] text-[#14120e]'
                             : isLight ? 'text-gray-500 hover:text-gray-700' : 'text-white/35 hover:text-white/60'
                         }`}
                       >
@@ -203,8 +183,8 @@ export const QuickAddBar: React.FC<QuickAddBarProps> = ({
                   </div>
 
                   {/* Recurring */}
-                  <div className={`flex items-center gap-1 px-2 py-1 rounded-xl border ${isLight ? 'bg-gray-50 border-gray-100' : 'bg-white/[0.03] border-white/[0.06]'}`}>
-                    <Repeat className="w-3 h-3 text-cyan-400" />
+                  <div className={`flex items-center gap-1 px-2 py-1 rounded-lg border ${isLight ? 'bg-black/[0.02] border-black/[0.06]' : 'bg-white/[0.02] border-white/[0.06]'}`}>
+                    <Repeat className={`w-3 h-3 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
                     <select
                       value={recurringType}
                       onChange={(e) => { haptic.lightTap(); setRecurringType(e.target.value as RecurringType); }}
@@ -221,7 +201,7 @@ export const QuickAddBar: React.FC<QuickAddBarProps> = ({
                   </div>
 
                   {/* Category */}
-                  <div className={`flex items-center gap-1 px-2 py-1 rounded-xl border ${isLight ? 'bg-gray-50 border-gray-100' : 'bg-white/[0.03] border-white/[0.06]'}`}>
+                  <div className={`flex items-center gap-1 px-2 py-1 rounded-lg border ${isLight ? 'bg-black/[0.02] border-black/[0.06]' : 'bg-white/[0.02] border-white/[0.06]'}`}>
                     <Folder className={`w-3 h-3 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
                     <select
                       value={categoryId}
@@ -246,7 +226,7 @@ export const QuickAddBar: React.FC<QuickAddBarProps> = ({
                       type="button"
                       onClick={() => { haptic.lightTap(); onOpenFullModal(); }}
                       className={`flex items-center gap-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                        isLight ? 'text-gray-400 hover:text-[#7da300]' : 'text-white/25 hover:text-[#c8ff00]'
+                        isLight ? 'text-gray-400 hover:text-[#8a6d33]' : 'text-white/25 hover:text-[#c6a667]'
                       }`}
                     >
                       <Layers className="w-3 h-3" />

@@ -36,14 +36,14 @@ export const CongratulationScreen: React.FC<CongratulationScreenProps> = ({
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            className="w-20 h-20 rounded-full bg-[#0a0a0a]/20 flex items-center justify-center"
+            className="w-20 h-20 rounded-full bg-[#0b0a09]/20 flex items-center justify-center"
           >
             <motion.div
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
             >
-              <Check className="w-10 h-10 text-[#0a0a0a]" strokeWidth={3} />
+              <Check className="w-10 h-10 text-[#0b0a09]" strokeWidth={3} />
             </motion.div>
           </motion.div>
         </div>
@@ -76,7 +76,7 @@ export const CongratulationScreen: React.FC<CongratulationScreenProps> = ({
             className={`w-full py-4 rounded-[16px] font-bold text-sm transition-all cursor-pointer ${
               isLight 
                 ? 'bg-[#1a1a1a] text-white hover:bg-[#333]' 
-                : 'bg-white text-[#0a0a0a] hover:bg-white/90'
+                : 'bg-white text-[#0b0a09] hover:bg-white/90'
             }`}
           >
             Close

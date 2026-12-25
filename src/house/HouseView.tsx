@@ -1,7 +1,7 @@
 /**
  * DoIT — House (Kuća) modul: glavni pogled sa 4 pod-taba.
  * Danas · Zadaci · Lista · Kuća — portano iz Project BetterMe (Naša kuća),
- * prilagođeno DoIT dizajn sistemu (dark/light tema, neon akcenat).
+ * prilagođeno DoIT dizajn sistemu (dark/light tema, champagne akcenat).
  */
 import React, { useState } from 'react';
 import { Check, Copy, Crown, House, ListChecks, Plus, RotateCcw, ShoppingBag, ShoppingCart, X } from 'lucide-react';
@@ -56,7 +56,7 @@ const HouseCard = ({
     {(title || action) && (
       <div className="mb-3 flex items-center justify-between">
         {title && (
-          <h2 className={`text-[13px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+          <h2 className={`text-[13px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
             {title}
           </h2>
         )}
@@ -68,7 +68,7 @@ const HouseCard = ({
 );
 
 const HouseEmpty = ({ children, isLight }: { children: React.ReactNode; isLight: boolean }) => (
-  <p className={`py-2 text-sm ${isLight ? 'text-slate-400' : 'text-white/40'}`}>{children}</p>
+  <p className={`py-2 text-sm ${isLight ? 'text-stone-400' : 'text-white/40'}`}>{children}</p>
 );
 
 const HousePill = ({
@@ -81,9 +81,9 @@ const HousePill = ({
   isLight: boolean;
 }) => {
   const tones = {
-    neutral: isLight ? 'bg-slate-100 text-slate-500' : 'bg-white/5 text-white/50',
-    done: isLight ? 'bg-green-50 text-green-600' : 'bg-[#c8ff00]/10 text-[#c8ff00]',
-    warn: isLight ? 'bg-amber-50 text-amber-600' : 'bg-amber-500/10 text-amber-400',
+    neutral: isLight ? 'bg-stone-100 text-stone-500' : 'bg-white/5 text-white/50',
+    done: isLight ? 'bg-[#7f9c78]/12 text-[#5f7c58]' : 'bg-[#c6a667]/10 text-[#c6a667]',
+    warn: isLight ? 'bg-[#c67a2e]/10 text-[#a5621f]' : 'bg-[#c67a2e]/10 text-[#c67a2e]',
   } as const;
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${tones[tone]}`}>
@@ -114,22 +114,22 @@ export const HouseView: React.FC<HouseViewProps> = ({ theme }) => {
 
   const syncBadge =
     syncStatus === 'live'
-      ? { text: 'cloud ✅', cls: isLight ? 'bg-green-50 text-green-600' : 'bg-[#c8ff00]/10 text-[#c8ff00]' }
+      ? { text: 'cloud', cls: isLight ? 'bg-[#c6a667]/12 text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]' }
       : syncStatus === 'connecting'
-        ? { text: 'povezujem…', cls: isLight ? 'bg-slate-100 text-slate-500' : 'bg-white/5 text-white/50' }
+        ? { text: 'povezujem…', cls: isLight ? 'bg-stone-100 text-stone-500' : 'bg-white/5 text-white/50' }
         : syncStatus === 'error'
-          ? { text: 'greska ⚠️', cls: isLight ? 'bg-red-50 text-red-500' : 'bg-red-500/10 text-red-400' }
-          : { text: 'lokalno 📱', cls: isLight ? 'bg-slate-100 text-slate-500' : 'bg-white/5 text-white/50' };
+          ? { text: 'greška', cls: isLight ? 'bg-[#c24b3e]/10 text-[#a83a2e]' : 'bg-[#c24b3e]/10 text-[#c24b3e]' }
+          : { text: 'lokalno', cls: isLight ? 'bg-stone-100 text-stone-500' : 'bg-white/5 text-white/50' };
 
   return (
     <div className="space-y-4 pb-24">
       {/* Glava: ime kuće + tabovi */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <House className={`w-5 h-5 ${isLight ? 'text-slate-400' : 'text-white/40'}`} />
+          <House className={`w-5 h-5 ${isLight ? 'text-stone-400' : 'text-white/40'}`} />
           <div>
-            <h1 className={`text-xl font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>{s.house.name}</h1>
-            <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+            <h1 className={`font-heading text-xl font-medium tracking-tight ${isLight ? 'text-stone-900' : 'text-white'}`}>{s.house.name}</h1>
+            <p className={`text-xs ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
               {s.members.length} članova · ti si <span className="font-semibold">{me.name} {me.emoji}</span>
             </p>
           </div>
@@ -208,9 +208,9 @@ const DanasTab = ({
   return (
     <>
       <div>
-        <p className={`text-sm ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{kapitalizovano}</p>
-        <h2 className={`text-lg font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
-          {mine.length === 0 ? 'Nemaš zadataka 🎉' : `Tvoji zadaci, ${me.name}`}
+        <p className={`text-sm ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{kapitalizovano}</p>
+        <h2 className={`text-lg font-bold tracking-tight ${isLight ? 'text-stone-900' : 'text-white'}`}>
+          {mine.length === 0 ? 'Nemaš zadataka' : `Tvoji zadaci, ${me.name}`}
         </h2>
       </div>
 
@@ -223,7 +223,7 @@ const DanasTab = ({
               <li
                 key={a.task.id}
                 className={`flex items-center gap-3 rounded-xl border p-3 ${
-                  isLight ? 'border-black/5 bg-slate-50/50' : 'border-white/5 bg-white/[0.02]'
+                  isLight ? 'border-black/5 bg-stone-50/50' : 'border-white/5 bg-white/[0.02]'
                 }`}
               >
                 <button
@@ -233,22 +233,22 @@ const DanasTab = ({
                   }}
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition ${
                     done
-                      ? 'border-[#c8ff00] bg-[#c8ff00] text-[#0a0a0a]'
+                      ? 'border-[#c6a667] bg-[#c6a667] text-[#0b0a09]'
                       : isLight
-                        ? 'border-slate-200 text-transparent hover:border-[#c8ff00]'
-                        : 'border-white/15 text-transparent hover:border-[#c8ff00]'
+                        ? 'border-stone-200 text-transparent hover:border-[#c6a667]'
+                        : 'border-white/15 text-transparent hover:border-[#c6a667]'
                   }`}
                   aria-label={done ? 'Poništi' : 'Završi zadatak'}
                 >
                   <Check size={18} strokeWidth={3} />
                 </button>
                 <div className="min-w-0 flex-1">
-                  <p className={`truncate text-sm font-semibold ${done ? (isLight ? 'text-slate-400 line-through' : 'text-white/40 line-through') : isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <p className={`truncate text-sm font-semibold ${done ? (isLight ? 'text-stone-400 line-through' : 'text-white/40 line-through') : isLight ? 'text-stone-900' : 'text-white'}`}>
                     {a.task.name}
                   </p>
-                  <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                  <p className={`text-xs ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                     {a.task.time ? `u ${a.task.time}` : 'tokom dana'}
-                    {done && a.completedBy === me.id ? ' · +10 bodova 🎉' : ''}
+                    {done && a.completedBy === me.id ? ' · +10 bodova' : ''}
                   </p>
                 </div>
                 {done && <HousePill tone="done" isLight={isLight}>gotovo</HousePill>}
@@ -268,13 +268,13 @@ const DanasTab = ({
               <li
                 key={a.task.id}
                 className={`flex items-center gap-3 rounded-xl border p-3 ${
-                  isLight ? 'border-black/5 bg-slate-50/50' : 'border-white/5 bg-white/[0.02]'
+                  isLight ? 'border-black/5 bg-stone-50/50' : 'border-white/5 bg-white/[0.02]'
                 }`}
               >
-                {m ? <HouseAvatar member={m} size={30} isLight={isLight} /> : <span className="text-lg">🏖️</span>}
+                {m ? <HouseAvatar member={m} size={30} isLight={isLight} /> : <span className={`text-lg ${isLight ? 'text-stone-300' : 'text-white/25'}`}>—</span>}
                 <div className="min-w-0 flex-1">
-                  <p className={`truncate text-sm font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>{a.task.name}</p>
-                  <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{m ? m.name : 'svi na pasusu'}</p>
+                  <p className={`truncate text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>{a.task.name}</p>
+                  <p className={`text-xs ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{m ? m.name : 'svi na pasusu'}</p>
                 </div>
                 {done ? (
                   <HousePill tone="done" isLight={isLight}>
@@ -295,7 +295,7 @@ const DanasTab = ({
         title={`Lista za kupovinu · ${needed.length}`}
         isLight={isLight}
         action={
-          <button onClick={onOpenLista} className="flex items-center gap-1 text-xs font-semibold text-[#c8ff00]">
+          <button onClick={onOpenLista} className="flex items-center gap-1 text-xs font-semibold text-[#c6a667]">
             <ShoppingCart size={14} /> otvori
           </button>
         }
@@ -325,16 +325,16 @@ const DanasTab = ({
             <li key={it.id} className="flex items-center gap-2.5 text-sm">
               <button
                 onClick={() => buyItem(it.id)}
-                className={`h-5 w-5 shrink-0 rounded-full border-2 transition hover:border-[#c8ff00] ${
-                  isLight ? 'border-slate-200' : 'border-white/15'
+                className={`h-5 w-5 shrink-0 rounded-full border-2 transition hover:border-[#c6a667] ${
+                  isLight ? 'border-stone-200' : 'border-white/15'
                 }`}
                 aria-label={`Kupljeno: ${it.name}`}
               />
-              <span className={`flex-1 truncate ${isLight ? 'text-slate-700' : 'text-white/80'}`}>{it.name}</span>
+              <span className={`flex-1 truncate ${isLight ? 'text-stone-700' : 'text-white/80'}`}>{it.name}</span>
               <HouseAvatar member={memberById(it.addedBy) ?? s.members[0]} size={22} isLight={isLight} />
             </li>
           ))}
-          {needed.length === 0 && <HouseEmpty isLight={isLight}>Prazna lista — ko kupuje danas? 🛒</HouseEmpty>}
+          {needed.length === 0 && <HouseEmpty isLight={isLight}>Prazna lista — ko kupuje danas?</HouseEmpty>}
         </ul>
       </HouseCard>
     </>
@@ -367,7 +367,7 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
   return (
     <>
       <div className="flex items-center justify-between">
-        <h2 className={`text-lg font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>Zadaci</h2>
+        <h2 className={`text-lg font-bold tracking-tight ${isLight ? 'text-stone-900' : 'text-white'}`}>Zadaci</h2>
         <button className="btn-primary" onClick={() => { haptic.lightTap(); setShowForm((v) => !v); }}>
           <Plus size={16} /> Novi zadatak
         </button>
@@ -404,7 +404,7 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
               )}
             </div>
             <input className={inputCls} type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-            <p className={`text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+            <p className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
               Svi članovi kuće rotiraju se po krugu — app sam preskače one na pasusu.
             </p>
             <button type="submit" className="btn-primary w-full">
@@ -425,17 +425,17 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
               onClick={() => setSelected(d)}
               className={`flex flex-1 flex-col items-center rounded-xl border py-2 transition ${
                 isSelected
-                  ? 'border-[#c8ff00] bg-[#c8ff00] text-[#0a0a0a]'
+                  ? 'border-[#c6a667] bg-[#c6a667] text-[#0b0a09]'
                   : isLight
-                    ? 'border-black/5 bg-white text-slate-900'
+                    ? 'border-black/5 bg-white text-stone-900'
                     : 'border-white/5 bg-white/[0.03] text-white'
               }`}
             >
-              <span className={`text-[10px] font-medium uppercase ${isSelected ? 'text-[#0a0a0a]/70' : isLight ? 'text-slate-400' : 'text-white/40'}`}>
+              <span className={`text-[10px] font-medium uppercase ${isSelected ? 'text-[#0b0a09]/70' : isLight ? 'text-stone-400' : 'text-white/40'}`}>
                 {DAN_KRATKO[i]}
               </span>
               <span className="text-sm font-bold">{d.getDate()}</span>
-              <span className={`h-1 w-1 rounded-full ${count ? (isSelected ? 'bg-[#0a0a0a]' : 'bg-[#c8ff00]') : 'bg-transparent'}`} />
+              <span className={`h-1 w-1 rounded-full ${count ? (isSelected ? 'bg-[#0b0a09]' : 'bg-[#c6a667]') : 'bg-transparent'}`} />
             </button>
           );
         })}
@@ -452,21 +452,21 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
               <li
                 key={a.task.id}
                 className={`flex items-center gap-3 rounded-xl border p-3 ${
-                  isLight ? 'border-black/5 bg-slate-50/50' : 'border-white/5 bg-white/[0.02]'
+                  isLight ? 'border-black/5 bg-stone-50/50' : 'border-white/5 bg-white/[0.02]'
                 }`}
               >
                 <div className="min-w-0 flex-1">
-                  <p className={`truncate text-sm font-semibold ${done ? (isLight ? 'text-slate-400 line-through' : 'text-white/40 line-through') : isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <p className={`truncate text-sm font-semibold ${done ? (isLight ? 'text-stone-400 line-through' : 'text-white/40 line-through') : isLight ? 'text-stone-900' : 'text-white'}`}>
                     {a.task.name}
                   </p>
-                  <p className={`flex items-center gap-1.5 text-xs ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                  <p className={`flex items-center gap-1.5 text-xs ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                     {m ? (
                       <>
                         <HouseAvatar member={m} size={18} isLight={isLight} /> {m.name}
                       </>
                     ) : (
                       <>
-                        <span>🏖️</span> svi na pasusu
+                        <HouseAvatar member={{ id: 'pasus', name: 'pasus', emoji: '–', role: 'member' } as HouseMember} size={18} isLight={isLight} /> svi na pasusu
                       </>
                     )}
                     {a.task.time && ` · u ${a.task.time}`}
@@ -476,7 +476,7 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
                 {done ? (
                   <button
                     onClick={() => mineRow && uncompleteShift(a.task.id, a.key)}
-                    className={`btn-secondary text-xs ${isLight ? 'text-green-600' : 'text-[#c8ff00]'}`}
+                    className={`btn-secondary text-xs ${isLight ? 'text-[#5f7c58]' : 'text-[#c6a667]'}`}
                   >
                     <Check size={15} /> završeno
                   </button>
@@ -497,14 +497,14 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
         title="Pasus (odmor)"
         isLight={isLight}
         action={
-          <button onClick={() => setShowPasus((v) => !v)} className="text-xs font-semibold text-[#c8ff00]">
+          <button onClick={() => setShowPasus((v) => !v)} className="text-xs font-semibold text-[#c6a667]">
             {showPasus ? 'zatvori' : '+ dodaj'}
           </button>
         }
       >
         {pasus && (
           <HousePill tone="warn" isLight={isLight}>
-            🏖️ {fmtShort(new Date(pasus.from + 'T00:00'))} – {fmtShort(new Date(pasus.to + 'T00:00'))}
+            {fmtShort(new Date(pasus.from + 'T00:00'))} – {fmtShort(new Date(pasus.to + 'T00:00'))}
             {pasus.reason ? ` · ${pasus.reason}` : ''}
           </HousePill>
         )}
@@ -524,11 +524,11 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
           >
             <div className="flex gap-2">
               <label className="flex-1">
-                <span className={`mb-1 block text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>od</span>
+                <span className={`mb-1 block text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>od</span>
                 <input className={inputCls} type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
               </label>
               <label className="flex-1">
-                <span className={`mb-1 block text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>do</span>
+                <span className={`mb-1 block text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>do</span>
                 <input className={inputCls} type="date" value={to} onChange={(e) => setTo(e.target.value)} />
               </label>
             </div>
@@ -545,10 +545,10 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
               return (
                 <li key={a.id} className="flex items-center gap-2 py-2 text-sm">
                   {m && <HouseAvatar member={m} size={22} isLight={isLight} />}
-                  <span className={`flex-1 ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+                  <span className={`flex-1 ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                     {m?.name} · {fmtShort(new Date(a.from + 'T00:00'))}–{fmtShort(new Date(a.to + 'T00:00'))}
                   </span>
-                  <button onClick={() => removeAvailability(a.id)} className={`${isLight ? 'text-slate-400 hover:text-slate-600' : 'text-white/30 hover:text-white/60'}`} aria-label="Ukloni">
+                  <button onClick={() => removeAvailability(a.id)} className={`${isLight ? 'text-stone-400 hover:text-stone-600' : 'text-white/30 hover:text-white/60'}`} aria-label="Ukloni">
                     <X size={15} />
                   </button>
                 </li>
@@ -558,7 +558,7 @@ const ZadaciTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string }
         )}
       </HouseCard>
 
-      <p className={`px-1 text-center text-xs ${isLight ? 'text-slate-400' : 'text-white/25'}`}>
+      <p className={`px-1 text-center text-xs ${isLight ? 'text-stone-400' : 'text-white/25'}`}>
         Rotacija za sledeće nedelje:{' '}
         {s.tasks[0] &&
           Array.from({ length: 4 }, (_, i) => {
@@ -587,7 +587,7 @@ const ListaTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string })
   return (
     <>
       <div className="flex items-center justify-between">
-        <h2 className={`text-lg font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>Lista</h2>
+        <h2 className={`text-lg font-bold tracking-tight ${isLight ? 'text-stone-900' : 'text-white'}`}>Lista</h2>
         <HousePill isLight={isLight}>{needed.length} stavki</HousePill>
       </div>
 
@@ -598,25 +598,25 @@ const ListaTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string })
         }}
         className={`flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-4 text-sm font-bold transition active:scale-[0.99] ${
           jaSamUKupovini
-            ? 'bg-[#c8ff00] text-[#0a0a0a]'
+            ? 'bg-[#c6a667] text-[#0b0a09]'
             : isLight
-              ? 'bg-slate-900 text-white'
+              ? 'bg-stone-900 text-white'
               : 'bg-white/10 text-white'
         }`}
       >
         <ShoppingBag size={18} />
-        {jaSamUKupovini ? 'Tu sam — kupujem 🛒' : 'U kupovini sam'}
+        {jaSamUKupovini ? 'Tu sam — kupujem' : 'U kupovini sam'}
       </button>
 
       {nekoDrugJe && (
-        <div className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm ${isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/5 text-white/60'}`}>
+        <div className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm ${isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/5 text-white/60'}`}>
           <HouseAvatar member={nekoDrugJe} size={22} isLight={isLight} />
           <span className="font-medium">{nekoDrugJe.name} je trenutno u marketu</span>
         </div>
       )}
       {turn && !nekoDrugJe && (
-        <p className={`px-1 text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
-          Ove nedelje na redu za kupovinu: <span className={`font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>{turn.emoji} {turn.name}</span>
+        <p className={`px-1 text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+          Ove nedelje na redu za kupovinu: <span className={`font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>{turn.emoji} {turn.name}</span>
         </p>
       )}
 
@@ -641,19 +641,19 @@ const ListaTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string })
             <li key={it.id} className="flex items-center gap-2.5 rounded-lg py-1.5">
               <button
                 onClick={() => buyItem(it.id)}
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-transparent transition hover:border-[#c8ff00] ${
-                  isLight ? 'border-slate-200' : 'border-white/15'
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-transparent transition hover:border-[#c6a667] ${
+                  isLight ? 'border-stone-200' : 'border-white/15'
                 }`}
                 aria-label={`Kupljeno: ${it.name}`}
               >
                 <Check size={12} strokeWidth={3} />
               </button>
-              <span className={`flex-1 truncate text-sm ${isLight ? 'text-slate-700' : 'text-white/80'}`}>{it.name}</span>
+              <span className={`flex-1 truncate text-sm ${isLight ? 'text-stone-700' : 'text-white/80'}`}>{it.name}</span>
               <HouseAvatar member={memberById(it.addedBy) ?? s.members[0]} size={22} isLight={isLight} />
             </li>
           ))}
         </ul>
-        {needed.length === 0 && <HouseEmpty isLight={isLight}>Sve kupljeno — lista je prazna 🎉</HouseEmpty>}
+        {needed.length === 0 && <HouseEmpty isLight={isLight}>Sve kupljeno — lista je prazna.</HouseEmpty>}
       </HouseCard>
 
       <HouseCard title={`Kupljeno · ${boughtToday.length}`} isLight={isLight}>
@@ -661,11 +661,11 @@ const ListaTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string })
           {boughtToday.map((it) => {
             const by = it.boughtBy ? memberById(it.boughtBy) : null;
             return (
-              <li key={it.id} className={`flex items-center gap-2.5 py-1.5 text-sm ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
-                <Check size={16} className="text-[#c8ff00]" strokeWidth={3} />
+              <li key={it.id} className={`flex items-center gap-2.5 py-1.5 text-sm ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
+                <Check size={16} className="text-[#c6a667]" strokeWidth={3} />
                 <span className="flex-1 truncate line-through">{it.name}</span>
                 {by && <HouseAvatar member={by} size={22} isLight={isLight} />}
-                <button onClick={() => returnItem(it.id)} className="text-xs font-semibold text-[#c8ff00]" aria-label="Vrati">
+                <button onClick={() => returnItem(it.id)} className="text-xs font-semibold text-[#c6a667]" aria-label="Vrati">
                   <RotateCcw size={14} />
                 </button>
               </li>
@@ -675,7 +675,7 @@ const ListaTab = ({ isLight, inputCls }: { isLight: boolean; inputCls: string })
         {boughtToday.length === 0 && <HouseEmpty isLight={isLight}>Još ništa nije kupljeno danas.</HouseEmpty>}
       </HouseCard>
 
-      <p className={`px-1 text-center text-xs ${isLight ? 'text-slate-400' : 'text-white/25'}`}>
+      <p className={`px-1 text-center text-xs ${isLight ? 'text-stone-400' : 'text-white/25'}`}>
         <ShoppingCart size={12} className="mr-1 inline" />
         {syncStatus === 'live'
           ? 'Lista se vidi svima u kući — u realnom vremenu.'
@@ -733,7 +733,7 @@ const KucaTab = ({
       {/* Cloud sinhronizacija */}
       <HouseCard title={houseId ? 'Kuća u cloudu' : 'Sync sa ukućanima'} isLight={isLight}>
         {!identity && (
-          <p className={`text-sm ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+          <p className={`text-sm ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
             Prijavi se na DoIT nalog da bi kuću delio/la sa ukućanima u realnom vremenu. Bez naloga, kuća radi samo na
             ovom uređaju.
           </p>
@@ -741,16 +741,16 @@ const KucaTab = ({
 
         {identity && houseId && (
           <div className="space-y-3">
-            <p className={`text-sm ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+            <p className={`text-sm ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
               Svi članovi vide izmene u realnom vremenu. Pošalji im pozivni kod:
             </p>
             <div className="flex items-center gap-3">
               <div className="flex-1">
-                <p className={`text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>Pozivni kod</p>
-                <p className={`font-mono text-lg font-bold tracking-widest ${isLight ? 'text-slate-900' : 'text-white'}`}>{s.house.inviteCode}</p>
+                <p className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>Pozivni kod</p>
+                <p className={`font-mono text-lg font-bold tracking-widest ${isLight ? 'text-stone-900' : 'text-white'}`}>{s.house.inviteCode}</p>
               </div>
               <button onClick={kopiraj} className="btn-secondary">
-                {kopirano ? <Check size={15} className="text-[#c8ff00]" /> : <Copy size={15} />}
+                {kopirano ? <Check size={15} className="text-[#c6a667]" /> : <Copy size={15} />}
                 {kopirano ? 'Kopirano' : 'Kopiraj'}
               </button>
             </div>
@@ -761,7 +761,7 @@ const KucaTab = ({
                 }
               }}
               disabled={cloudBusy}
-              className={`btn-secondary w-full text-xs ${isLight ? 'text-red-500' : 'text-red-400'} ${cloudBusy ? 'opacity-50' : ''}`}
+              className={`btn-secondary w-full text-xs ${isLight ? 'text-[#a83a2e]' : 'text-[#c24b3e]'} ${cloudBusy ? 'opacity-50' : ''}`}
             >
               Napusti kuću
             </button>
@@ -779,7 +779,7 @@ const KucaTab = ({
                 });
               }}
             >
-              <p className={`text-[13px] font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>Napravi novu kuću</p>
+              <p className={`text-[13px] font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>Napravi novu kuću</p>
               <div className="flex gap-2">
                 <input
                   className={inputCls}
@@ -803,7 +803,7 @@ const KucaTab = ({
                   });
                 }}
               >
-                <p className={`text-[13px] font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>Pridruži se postojećoj</p>
+                <p className={`text-[13px] font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>Pridruži se postojećoj</p>
                 <div className="flex gap-2">
                   <input
                     className={`${inputCls} font-mono uppercase tracking-widest`}
@@ -820,7 +820,7 @@ const KucaTab = ({
             </div>
 
             {cloudError && (
-              <p className={`text-xs font-medium ${isLight ? 'text-red-500' : 'text-red-400'}`}>{cloudError}</p>
+              <p className={`text-xs font-medium ${isLight ? 'text-[#a83a2e]' : 'text-[#c24b3e]'}`}>{cloudError}</p>
             )}
           </div>
         )}
@@ -831,11 +831,11 @@ const KucaTab = ({
         <HouseCard title="Pozivni kod (demo)" isLight={isLight}>
           <div className="flex items-center gap-3">
             <div className="flex-1">
-              <p className={`text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>Demo kod — ne radi u cloudu</p>
-              <p className={`font-mono text-lg font-bold tracking-widest ${isLight ? 'text-slate-900' : 'text-white'}`}>{s.house.inviteCode}</p>
+              <p className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>Demo kod — ne radi u cloudu</p>
+              <p className={`font-mono text-lg font-bold tracking-widest ${isLight ? 'text-stone-900' : 'text-white'}`}>{s.house.inviteCode}</p>
             </div>
             <button onClick={kopiraj} className="btn-secondary">
-              {kopirano ? <Check size={15} className="text-[#c8ff00]" /> : <Copy size={15} />}
+              {kopirano ? <Check size={15} className="text-[#c6a667]" /> : <Copy size={15} />}
               {kopirano ? 'Kopirano' : 'Kopiraj'}
             </button>
           </div>
@@ -859,11 +859,11 @@ const KucaTab = ({
                   className={`flex w-full items-center gap-3 py-2.5 text-left ${houseId ? 'cursor-default' : ''}`}
                 >
                   <HouseAvatar member={m} isLight={isLight} />
-                  <span className={`flex-1 text-sm font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <span className={`flex-1 text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                     {m.name}
-                    {aktivan && <span className="ml-2 text-xs font-normal text-[#c8ff00]">ti si ovaj</span>}
+                    {aktivan && <span className="ml-2 text-xs font-normal text-[#c6a667]">ti si ovaj</span>}
                   </span>
-                  {naPasusu && <HousePill tone="warn" isLight={isLight}>🏖️ pasus</HousePill>}
+                  {naPasusu && <HousePill tone="warn" isLight={isLight}>pasus</HousePill>}
                   {m.role === 'host' && <HousePill isLight={isLight}>domaćin</HousePill>}
                 </button>
               </li>
@@ -875,13 +875,13 @@ const KucaTab = ({
       {/* Troškovi */}
       <HouseCard title="Dugovanja" isLight={isLight}>
         <div className="mb-3 grid grid-cols-2 gap-2">
-          <div className={`rounded-xl p-3 text-center ${isLight ? 'bg-green-50' : 'bg-[#c8ff00]/5'}`}>
-            <p className={`text-xs ${isLight ? 'text-green-600' : 'text-[#c8ff00]/70'}`}>tebi duguju</p>
-            <p className={`text-sm font-bold ${isLight ? 'text-green-600' : 'text-[#c8ff00]'}`}>{fmtDinars(meniDuguju)}</p>
+          <div className={`rounded-xl p-3 text-center ${isLight ? 'bg-[#7f9c78]/10' : 'bg-[#7f9c78]/8'}`}>
+            <p className={`text-xs ${isLight ? 'text-[#5f7c58]' : 'text-[#7f9c78]/70'}`}>tebi duguju</p>
+            <p className={`text-sm font-semibold ${isLight ? 'text-[#5f7c58]' : 'text-[#7f9c78]'}`}>{fmtDinars(meniDuguju)}</p>
           </div>
-          <div className={`rounded-xl p-3 text-center ${isLight ? 'bg-amber-50' : 'bg-amber-500/5'}`}>
-            <p className={`text-xs ${isLight ? 'text-amber-600' : 'text-amber-400/70'}`}>ti duguješ</p>
-            <p className={`text-sm font-bold ${isLight ? 'text-amber-600' : 'text-amber-400'}`}>{fmtDinars(jaDugujem)}</p>
+          <div className={`rounded-xl p-3 text-center ${isLight ? 'bg-[#c24b3e]/[0.06]' : 'bg-[#c24b3e]/8'}`}>
+            <p className={`text-xs ${isLight ? 'text-[#a83a2e]' : 'text-[#c24b3e]/70'}`}>ti duguješ</p>
+            <p className={`text-sm font-semibold ${isLight ? 'text-[#a83a2e]' : 'text-[#c24b3e]'}`}>{fmtDinars(jaDugujem)}</p>
           </div>
         </div>
         <ul className="space-y-2">
@@ -894,11 +894,11 @@ const KucaTab = ({
               <li
                 key={key}
                 className={`flex items-center gap-2 rounded-xl border p-2.5 text-sm ${
-                  isLight ? 'border-black/5 bg-slate-50/50' : 'border-white/5 bg-white/[0.02]'
+                  isLight ? 'border-black/5 bg-stone-50/50' : 'border-white/5 bg-white/[0.02]'
                 }`}
               >
                 <HouseAvatar member={from} size={24} isLight={isLight} />
-                <span className={`flex-1 truncate ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+                <span className={`flex-1 truncate ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                   <b>{from.name}</b> duguje <b>{to.name}</b> — {fmtDinars(v)}
                 </span>
                 <button onClick={() => settleDebt(fromId, toId, v)} className="btn-secondary px-2 py-1 text-xs">
@@ -908,7 +908,7 @@ const KucaTab = ({
             );
           })}
         </ul>
-        {debts.size === 0 && <HouseEmpty isLight={isLight}>Svi su se raskusurali. Mir u kući ☮️</HouseEmpty>}
+        {debts.size === 0 && <HouseEmpty isLight={isLight}>Svi su se raskusurali. Mir u kući.</HouseEmpty>}
 
         <form
           className="mt-4 space-y-2 border-t border-white/5 pt-4"
@@ -921,7 +921,7 @@ const KucaTab = ({
             setIznos('');
           }}
         >
-          <p className={`text-[13px] font-semibold uppercase tracking-wider ${isLight ? 'text-slate-500' : 'text-white/50'}`}>Novi trošak</p>
+          <p className={`text-[13px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-500' : 'text-white/50'}`}>Novi trošak</p>
           <input className={inputCls} placeholder="Opis (npr. struja)" value={opis} onChange={(e) => setOpis(e.target.value)} />
           <div className="flex gap-2">
             <input
@@ -953,12 +953,12 @@ const KucaTab = ({
               <li key={e.id} className="flex items-center gap-2.5 py-2 text-sm">
                 {p && <HouseAvatar member={p} size={24} isLight={isLight} />}
                 <span className="min-w-0 flex-1">
-                  <span className={`block truncate font-medium ${isLight ? 'text-slate-900' : 'text-white'}`}>{e.description}</span>
-                  <span className={`text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                  <span className={`block truncate font-medium ${isLight ? 'text-stone-900' : 'text-white'}`}>{e.description}</span>
+                  <span className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                     platio {p?.name} · {fmtShort(new Date(e.createdAt + 'T00:00'))}
                   </span>
                 </span>
-                <span className={`font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>{fmtDinars(e.amount)}</span>
+                <span className={`font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>{fmtDinars(e.amount)}</span>
               </li>
             );
           })}
@@ -972,33 +972,33 @@ const KucaTab = ({
             <li
               key={m.id}
               className={`flex items-center gap-3 rounded-xl border p-3 ${
-                isLight ? 'border-black/5 bg-slate-50/50' : 'border-white/5 bg-white/[0.02]'
+                isLight ? 'border-black/5 bg-stone-50/50' : 'border-white/5 bg-white/[0.02]'
               }`}
             >
-              <span className={`w-5 text-center text-sm font-bold ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{i + 1}</span>
+              <span className={`w-5 text-center text-sm font-bold ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{i + 1}</span>
               <HouseAvatar member={m} isLight={isLight} />
-              <span className={`flex-1 text-sm font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <span className={`flex-1 text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 {m.name}
                 {i === 0 && (scores.get(m.id) ?? 0) > 0 && (
-                  <span className="ml-2 text-xs font-medium text-[#c8ff00]">
+                  <span className="ml-2 text-xs font-medium text-[#c6a667]">
                     <Crown size={12} className="mr-0.5 inline" />
                     šef kuće
                   </span>
                 )}
               </span>
-              <span className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{scores.get(m.id) ?? 0} b.</span>
+              <span className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{scores.get(m.id) ?? 0} b.</span>
             </li>
           ))}
         </ul>
         {sef && (scores.get(sef.id) ?? 0) === 0 && (
-          <p className={`mt-2 text-center text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+          <p className={`mt-2 text-center text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
             Ovog meseca još niko nije skupio bodove — prvi zadatak je +10.
           </p>
         )}
       </HouseCard>
 
       <div className="space-y-2 pt-2 text-center">
-        <p className={`text-xs ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+        <p className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
           {houseId
             ? 'Kuća je u cloudu — izmene se sinhronizuju sa svim članovima.'
             : 'Lokalna demo kuća — podaci se čuvaju samo u tvom pregledaču. Prijavi se i napravi kuću za sync.'}
@@ -1008,7 +1008,7 @@ const KucaTab = ({
             onClick={() => {
               if (confirm('Vrati demo kuću na početno stanje?')) resetHouse();
             }}
-            className={`btn-secondary text-xs ${isLight ? 'text-slate-500' : 'text-white/40'}`}
+            className={`btn-secondary text-xs ${isLight ? 'text-stone-500' : 'text-white/40'}`}
           >
             <RotateCcw size={13} /> Resetuj demo
           </button>

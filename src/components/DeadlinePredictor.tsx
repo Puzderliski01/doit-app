@@ -111,10 +111,10 @@ export const DeadlinePredictor: React.FC<DeadlinePredictorProps> = ({
   };
 
   return (
-    <div className={`rounded-2xl border overflow-hidden liquid-glass-card ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-      <div className={`px-4 py-3 border-b flex items-center gap-2 ${isLight ? 'border-slate-100' : 'border-white/5'}`}>
+    <div className={`rounded-2xl border overflow-hidden liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+      <div className={`px-4 py-3 border-b flex items-center gap-2 ${isLight ? 'border-stone-100' : 'border-white/5'}`}>
         {isAIConfigured() ? <Zap className="w-4 h-4 text-purple-500" /> : <AlertCircle className={`w-4 h-4 ${isLight ? 'text-amber-500' : 'text-amber-400'}`} />}
-        <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+        <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
           Deadline Predictions {isAIConfigured() ? '(AI)' : ''}
         </h3>
         {aiLoading && <div className="w-3 h-3 border-2 border-purple-500 border-t-transparent rounded-full animate-spin ml-auto" />}
@@ -127,8 +127,8 @@ export const DeadlinePredictor: React.FC<DeadlinePredictorProps> = ({
               <div className={colors.text}>{riskIcons[pred.risk]}</div>
               <div className="flex-1 min-w-0">
                 <p className={`text-xs font-semibold truncate ${colors.text}`}>{pred.taskTitle}</p>
-                <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{pred.reason}</p>
-                {pred.suggestion && <p className={`text-[10px] italic ${isLight ? 'text-slate-400' : 'text-white/30'}`}>{pred.suggestion}</p>}
+                <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{pred.reason}</p>
+                {pred.suggestion && <p className={`text-[10px] italic ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{pred.suggestion}</p>}
               </div>
               <div className={`shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold uppercase ${colors.text} ${colors.bg}`}>
                 {pred.risk}

@@ -68,10 +68,10 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
   }, [tasks, userProfile]);
 
   return (
-    <div className={`rounded-2xl border overflow-hidden liquid-glass-card ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-      <div className={`px-4 py-3 border-b flex items-center gap-2 ${isLight ? 'border-slate-100' : 'border-white/5'}`}>
-        <BarChart3 className={`w-4 h-4 ${isLight ? 'text-blue-500' : 'text-blue-400'}`} />
-        <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+    <div className={`rounded-2xl border overflow-hidden liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+      <div className={`px-4 py-3 border-b flex items-center gap-2 ${isLight ? 'border-stone-100' : 'border-white/5'}`}>
+        <BarChart3 className={`w-4 h-4 ${isLight ? 'text-[#6e8ca0]' : 'text-[#6e8ca0]'}`} />
+        <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
           Weekly Report
         </h3>
       </div>
@@ -79,32 +79,32 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
       <div className="p-4">
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-3 mb-4">
-          <div className={`p-3 rounded-xl text-center ${isLight ? 'bg-emerald-50' : 'bg-emerald-500/10'}`}>
-            <CheckCircle className="w-4 h-4 mx-auto mb-1 text-emerald-500" />
-            <p className={`text-lg font-bold ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>
+          <div className={`p-3 rounded-xl text-center ${isLight ? 'bg-[#7f9c78]/[0.06]' : 'bg-[#7f9c78]/10'}`}>
+            <CheckCircle className="w-4 h-4 mx-auto mb-1 text-[#7f9c78]" />
+            <p className={`text-lg font-bold ${isLight ? 'text-[#5f7c58]' : 'text-[#7f9c78]'}`}>
               {stats.completedThisWeek}
             </p>
-            <p className={`text-[10px] ${isLight ? 'text-emerald-600/60' : 'text-emerald-400/60'}`}>Completed</p>
+            <p className={`text-[10px] ${isLight ? 'text-[#5f7c58]/60' : 'text-[#7f9c78]/60'}`}>Completed</p>
           </div>
-          <div className={`p-3 rounded-xl text-center ${isLight ? 'bg-blue-50' : 'bg-blue-500/10'}`}>
-            <Target className="w-4 h-4 mx-auto mb-1 text-blue-500" />
-            <p className={`text-lg font-bold ${isLight ? 'text-blue-700' : 'text-blue-400'}`}>
+          <div className={`p-3 rounded-xl text-center ${isLight ? 'bg-[#6e8ca0]/[0.06]' : 'bg-[#6e8ca0]/10'}`}>
+            <Target className="w-4 h-4 mx-auto mb-1 text-[#6e8ca0]" />
+            <p className={`text-lg font-bold ${isLight ? 'text-[#52707f]' : 'text-[#6e8ca0]'}`}>
               {stats.createdThisWeek}
             </p>
-            <p className={`text-[10px] ${isLight ? 'text-blue-600/60' : 'text-blue-400/60'}`}>Created</p>
+            <p className={`text-[10px] ${isLight ? 'text-[#52707f]/60' : 'text-[#6e8ca0]/60'}`}>Created</p>
           </div>
-          <div className={`p-3 rounded-xl text-center ${isLight ? 'bg-amber-50' : 'bg-amber-500/10'}`}>
-            <Flame className="w-4 h-4 mx-auto mb-1 text-amber-500" />
-            <p className={`text-lg font-bold ${isLight ? 'text-amber-700' : 'text-amber-400'}`}>
+          <div className={`p-3 rounded-xl text-center ${isLight ? 'bg-[#c6a667]/[0.06]' : 'bg-[#c6a667]/10'}`}>
+            <Flame className="w-4 h-4 mx-auto mb-1 text-[#c6a667]" />
+            <p className={`text-lg font-bold ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>
               {stats.streak}d
             </p>
-            <p className={`text-[10px] ${isLight ? 'text-amber-600/60' : 'text-amber-400/60'}`}>Streak</p>
+            <p className={`text-[10px] ${isLight ? 'text-[#7a6233]/60' : 'text-[#c6a667]/60'}`}>Streak</p>
           </div>
         </div>
 
         {/* Bar Chart */}
-        <div className={`p-3 rounded-xl mb-4 ${isLight ? 'bg-slate-50' : 'bg-white/5'}`}>
-          <p className={`text-[10px] font-semibold mb-2 ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+        <div className={`p-3 rounded-xl mb-4 ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}>
+          <p className={`text-[10px] font-semibold mb-2 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
             Tasks Completed (Last 7 days)
           </p>
           <div className="flex items-end gap-1.5 h-16">
@@ -115,11 +115,11 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
                   style={{
                     height: `${(d.completed / stats.maxDaily) * 100}%`,
                     minHeight: d.completed > 0 ? '4px' : '1px',
-                    background: isLight ? '#3b82f6' : '#60a5fa',
+                    background: isLight ? '#6e8ca0' : '#6e8ca0',
                     opacity: 0.3 + (d.completed / stats.maxDaily) * 0.7,
                   }}
                 />
-                <span className={`text-[8px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                <span className={`text-[8px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                   {d.day}
                 </span>
               </div>
@@ -129,18 +129,18 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
 
         {/* Warnings */}
         {stats.overdue > 0 && (
-          <div className={`flex items-center gap-2 p-3 rounded-xl mb-3 ${isLight ? 'bg-red-50' : 'bg-red-500/10'}`}>
-            <AlertTriangle className="w-4 h-4 text-red-500 shrink-0" />
-            <p className={`text-xs ${isLight ? 'text-red-600' : 'text-red-400'}`}>
+          <div className={`flex items-center gap-2 p-3 rounded-xl mb-3 ${isLight ? 'bg-[#c24b3e]/[0.06]' : 'bg-[#c24b3e]/10'}`}>
+            <AlertTriangle className="w-4 h-4 text-[#c24b3e] shrink-0" />
+            <p className={`text-xs ${isLight ? 'text-[#a83a2e]' : 'text-[#c24b3e]'}`}>
               {stats.overdue} overdue task{stats.overdue !== 1 ? 's' : ''} need attention
             </p>
           </div>
         )}
 
         {stats.urgentPending > 0 && (
-          <div className={`flex items-center gap-2 p-3 rounded-xl ${isLight ? 'bg-orange-50' : 'bg-orange-500/10'}`}>
-            <Clock className="w-4 h-4 text-orange-500 shrink-0" />
-            <p className={`text-xs ${isLight ? 'text-orange-600' : 'text-orange-400'}`}>
+          <div className={`flex items-center gap-2 p-3 rounded-xl ${isLight ? 'bg-[#c6a667]/[0.06]' : 'bg-[#c6a667]/10'}`}>
+            <Clock className="w-4 h-4 text-[#c6a667] shrink-0" />
+            <p className={`text-xs ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>
               {stats.urgentPending} urgent + {stats.highPending} high priority pending
             </p>
           </div>
@@ -149,12 +149,12 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
         {/* Completion Rate */}
         <div className="mt-4">
           <div className="flex items-center justify-between mb-1">
-            <span className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/50'}`}>Overall Completion</span>
-            <span className={`text-[10px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>{stats.completionRate}%</span>
+            <span className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/50'}`}>Overall Completion</span>
+            <span className={`text-[10px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{stats.completionRate}%</span>
           </div>
-          <div className={`h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-slate-200' : 'bg-white/10'}`}>
+          <div className={`h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-stone-200' : 'bg-white/10'}`}>
             <div
-              className="h-full rounded-full bg-blue-500 transition-all duration-700"
+              className="h-full rounded-full bg-[#6e8ca0] transition-all duration-700"
               style={{ width: `${stats.completionRate}%` }}
             />
           </div>

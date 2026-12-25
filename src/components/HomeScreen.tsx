@@ -61,19 +61,20 @@ const MOOD_OPTIONS = [
 ];
 
 const QUICK_SHORTCUTS = [
-  { label: 'Tasks', icon: <CheckSquare className="w-4 h-4" />, view: 'tasks', color: '#3b82f6' },
-  { label: 'Fitness', icon: <Dumbbell className="w-4 h-4" />, view: 'fitness', color: '#f97316' },
-  { label: 'Today', icon: <Calendar className="w-4 h-4" />, view: 'tasks', filter: 'today' as const, color: '#22c55e' },
-  { label: 'Overdue', icon: <AlertTriangle className="w-4 h-4" />, view: 'tasks', filter: 'overdue' as const, color: '#ef4444' },
-  { label: 'Done', icon: <CheckCircle2 className="w-4 h-4" />, view: 'tasks', filter: 'completed' as const, color: '#8b5cf6' },
-  { label: 'Stats', icon: <BarChart3 className="w-4 h-4" />, view: 'fitness', color: '#06b6d4' },
+  { label: 'Tasks', icon: <CheckSquare className="w-4 h-4" />, view: 'tasks' },
+  { label: 'Study', icon: <BookOpen className="w-4 h-4" />, view: 'study' },
+  { label: 'Fitness', icon: <Dumbbell className="w-4 h-4" />, view: 'fitness' },
+  { label: 'Today', icon: <Calendar className="w-4 h-4" />, view: 'tasks', filter: 'today' as const },
+  { label: 'Overdue', icon: <AlertTriangle className="w-4 h-4" />, view: 'tasks', filter: 'overdue' as const },
+  { label: 'Done', icon: <CheckCircle2 className="w-4 h-4" />, view: 'tasks', filter: 'completed' as const },
+  { label: 'Stats', icon: <BarChart3 className="w-4 h-4" />, view: 'fitness' },
 ];
 
 const PRIORITY_COLORS = {
-  urgent: { bg: 'bg-red-500', text: 'text-red-400', light: 'bg-red-50 text-red-600', border: 'border-red-500/20' },
-  high: { bg: 'bg-orange-500', text: 'text-orange-400', light: 'bg-orange-50 text-orange-600', border: 'border-orange-500/20' },
-  medium: { bg: 'bg-blue-500', text: 'text-blue-400', light: 'bg-blue-50 text-blue-600', border: 'border-blue-500/20' },
-  low: { bg: 'bg-green-500', text: 'text-green-400', light: 'bg-green-50 text-green-600', border: 'border-green-500/20' },
+  urgent: { bg: 'bg-[#c24b3e]', text: 'text-[#c24b3e]', light: 'bg-[#c24b3e]/10 text-[#a83a2e]', border: 'border-[#c24b3e]/20' },
+  high: { bg: 'bg-[#c67a2e]', text: 'text-[#c67a2e]', light: 'bg-[#c67a2e]/10 text-[#a5621f]', border: 'border-[#c67a2e]/20' },
+  medium: { bg: 'bg-[#6e8ca0]', text: 'text-[#6e8ca0]', light: 'bg-[#6e8ca0]/10 text-[#52707f]', border: 'border-[#6e8ca0]/20' },
+  low: { bg: 'bg-[#7f9c78]', text: 'text-[#7f9c78]', light: 'bg-[#7f9c78]/10 text-[#5f7c58]', border: 'border-[#7f9c78]/20' },
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -208,9 +209,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const getTimeIcon = () => {
     const hour = now.getHours();
-    if (hour < 12) return <Sun className="w-4 h-4 text-amber-400" />;
-    if (hour < 18) return <Sun className="w-4 h-4 text-orange-400" />;
-    return <Moon className="w-4 h-4 text-indigo-400" />;
+    if (hour < 12) return <Sun className="w-3.5 h-3.5 text-[#c6a667]" />;
+    if (hour < 18) return <Sun className="w-3.5 h-3.5 text-[#c6a667]" />;
+    return <Moon className="w-3.5 h-3.5 text-[#c6a667]" />;
   };
 
   const getMotivationalLine = () => {
@@ -253,32 +254,29 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className={`relative rounded-3xl p-5 sm:p-6 overflow-hidden ${
+        className={`relative rounded-2xl p-5 sm:p-7 overflow-hidden ${
           isLight
-            ? 'bg-gradient-to-br from-white via-white to-gray-50 shadow-[0_2px_12px_rgba(0,0,0,0.04)]'
-            : 'bg-gradient-to-br from-white/[0.06] via-white/[0.03] to-transparent border border-white/[0.04]'
+            ? 'bg-white border border-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
+            : 'bg-white/[0.025] border border-white/[0.06]'
         }`}
       >
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#c8ff00]/5 rounded-full blur-3xl" />
-        <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-[#c8ff00]/3 rounded-full blur-2xl" />
-
         <div className="relative flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/logo1.jpg" alt="DoIT" className="w-10 h-10 rounded-xl object-cover shadow-md" />
+            <div className="flex items-center gap-3.5 mb-4">
+              <img src="/logo1.jpg" alt="DoIT" className="w-11 h-11 rounded-xl object-cover" />
               <div>
-                <h1 className={`text-xl sm:text-2xl font-bold tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
+                <h1 className={`text-xl sm:text-2xl font-medium tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
                   {getGreeting()}, {userName || 'there'}
                 </h1>
-                <div className="flex items-center gap-1.5 mt-0.5">
+                <div className="flex items-center gap-1.5 mt-1">
                   {getTimeIcon()}
-                  <p className={`text-xs ${isLight ? 'text-gray-400' : 'text-white/35'}`}>
+                  <p className={`text-[11px] tracking-wide ${isLight ? 'text-gray-400' : 'text-white/35'}`}>
                     {now.toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' })}
                   </p>
                 </div>
               </div>
             </div>
-            <p className={`text-sm font-medium ${isLight ? 'text-gray-500' : 'text-white/45'}`}>
+            <p className={`text-sm ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
               {getMotivationalLine()}
             </p>
           </div>
@@ -286,9 +284,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           {userProfile.fitnessStats && (() => {
             const rankInfo = getRankInfo(userProfile.fitnessStats.rank);
             return rankInfo ? (
-              <div className={`flex items-center gap-2 px-3 py-2 rounded-xl shrink-0 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.06]'}`}>
-                <span className="text-base">{rankInfo.icon}</span>
-                <span className="text-[10px] font-bold" style={{ color: rankInfo.color }}>{rankInfo.rank}</span>
+              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full shrink-0 border ${isLight ? 'bg-white border-black/5' : 'bg-white/[0.03] border-white/[0.06]'}`}>
+                <span className="text-sm">{rankInfo.icon}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.1em]" style={{ color: rankInfo.color }}>{rankInfo.rank}</span>
               </div>
             ) : null;
           })()}
@@ -300,21 +298,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.05 }}
-        className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+        className={`rounded-2xl px-5 py-5 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
       >
-        <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#c8ff00]/10 flex items-center justify-center shrink-0 mt-0.5">
-            <Sparkles className="w-4 h-4 text-[#c8ff00]" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className={`text-xs font-medium italic leading-relaxed ${isLight ? 'text-gray-600' : 'text-white/50'}`}>
-              "{dailyQuote.text}"
-            </p>
-            <p className={`text-[10px] mt-1 ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
-              — {dailyQuote.author}
-            </p>
-          </div>
-        </div>
+        <p className={`text-[15px] italic leading-relaxed font-heading ${isLight ? 'text-gray-700' : 'text-white/60'}`}>
+          &ldquo;{dailyQuote.text}&rdquo;
+        </p>
+        <p className={`text-[10px] mt-2 uppercase tracking-[0.15em] ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
+          {dailyQuote.author}
+        </p>
       </motion.div>
 
       {/* Side-by-Side Quick Captures */}
@@ -327,40 +318,40 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Quick Task Capture */}
         <button
           onClick={onNewTask}
-          className={`flex items-center gap-2.5 p-3.5 rounded-2xl transition-all active:scale-[0.97] ${
+          className={`flex items-center gap-3 p-4 rounded-2xl transition-all active:scale-[0.97] border ${
             isLight
-              ? 'bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-100 hover:shadow-md'
-              : 'bg-gradient-to-br from-blue-500/[0.08] to-sky-500/[0.04] border border-blue-500/10 hover:border-blue-500/20'
+              ? 'bg-white border-black/[0.05] hover:border-black/10'
+              : 'bg-white/[0.025] border-white/[0.06] hover:border-white/[0.1]'
           }`}
         >
           <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-            isLight ? 'bg-blue-100 text-blue-600' : 'bg-blue-500/15 text-blue-400'
+            isLight ? 'bg-black/[0.04] text-gray-600' : 'bg-white/[0.05] text-white/60'
           }`}>
             <Plus className="w-4 h-4" />
           </div>
           <div className="text-left flex-1 min-w-0">
-            <p className={`text-xs font-semibold ${isLight ? 'text-gray-700' : 'text-white/70'}`}>New Task</p>
-            <p className={`text-[10px] ${isLight ? 'text-gray-400' : 'text-white/25'}`}>Quick add it</p>
+            <p className={`text-xs font-semibold ${isLight ? 'text-gray-800' : 'text-white/75'}`}>New Task</p>
+            <p className={`text-[10px] mt-0.5 ${isLight ? 'text-gray-400' : 'text-white/25'}`}>Quick add it</p>
           </div>
         </button>
 
         {/* Quick Workout Capture */}
         <button
           onClick={onLogWorkout}
-          className={`flex items-center gap-2.5 p-3.5 rounded-2xl transition-all active:scale-[0.97] ${
+          className={`flex items-center gap-3 p-4 rounded-2xl transition-all active:scale-[0.97] border ${
             isLight
-              ? 'bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-100 hover:shadow-md'
-              : 'bg-gradient-to-br from-orange-500/[0.08] to-amber-500/[0.04] border border-orange-500/10 hover:border-orange-500/20'
+              ? 'bg-white border-black/[0.05] hover:border-black/10'
+              : 'bg-white/[0.025] border-white/[0.06] hover:border-white/[0.1]'
           }`}
         >
           <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-            isLight ? 'bg-orange-100 text-orange-600' : 'bg-orange-500/15 text-orange-400'
+            isLight ? 'bg-[#c6a667]/10 text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'
           }`}>
             <Dumbbell className="w-4 h-4" />
           </div>
           <div className="text-left flex-1 min-w-0">
-            <p className={`text-xs font-semibold ${isLight ? 'text-gray-700' : 'text-white/70'}`}>Workout Mode</p>
-            <p className={`text-[10px] ${isLight ? 'text-gray-400' : 'text-white/25'}`}>Track sets like pro</p>
+            <p className={`text-xs font-semibold ${isLight ? 'text-gray-800' : 'text-white/75'}`}>Workout Mode</p>
+            <p className={`text-[10px] mt-0.5 ${isLight ? 'text-gray-400' : 'text-white/25'}`}>Track sets like pro</p>
           </div>
         </button>
       </motion.div>
@@ -370,25 +361,23 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.1 }}
-        className={`rounded-2xl p-3 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
       >
-        <div className="grid grid-cols-6 gap-2">
+        <div className="grid grid-cols-6 gap-1">
           {QUICK_SHORTCUTS.map((shortcut, i) => (
             <motion.button
               key={shortcut.label}
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.2, delay: 0.1 + i * 0.03 }}
+              transition={{ duration: 0.25, delay: 0.1 + i * 0.03 }}
               onClick={() => onNavigateToView(shortcut.view, shortcut.filter)}
-              className="flex flex-col items-center gap-1.5 p-2 rounded-xl transition-all active:scale-95 hover:bg-white/[0.06]"
+              className="flex flex-col items-center gap-2 py-3 rounded-xl transition-colors active:scale-95 hover:bg-white/[0.04]"
             >
-              <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center"
-                style={{ backgroundColor: `${shortcut.color}15`, color: shortcut.color }}
-              >
+              <div className={`w-9 h-9 rounded-full flex items-center justify-center ${
+                isLight ? 'text-gray-500' : 'text-white/45'
+              }`}>
                 {shortcut.icon}
               </div>
-              <span className={`text-[10px] font-semibold ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
+              <span className={`text-[10px] font-medium ${isLight ? 'text-gray-500' : 'text-white/35'}`}>
                 {shortcut.label}
               </span>
             </motion.button>
@@ -401,34 +390,34 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.12 }}
-        className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+        className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
       >
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Smile className="w-4 h-4 text-yellow-400" />
-            <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
+            <Smile className="w-3.5 h-3.5 text-[#c6a667]" />
+            <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
               How are you feeling?
             </h3>
           </div>
           {moodToday && (
-            <span className={`text-[10px] font-semibold ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
+            <span className={`text-[10px] font-medium ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>
               Logged ✓
             </span>
           )}
         </div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-1.5">
           {MOOD_OPTIONS.map((m) => (
             <button
               key={m.value}
               onClick={() => saveMood(m.value)}
-              className={`flex flex-col items-center gap-1 p-2.5 rounded-xl flex-1 transition-all active:scale-95 ${
+              className={`flex flex-col items-center gap-1.5 py-2.5 rounded-xl flex-1 transition-all active:scale-95 ${
                 moodToday === m.value
-                  ? 'bg-[#c8ff00]/10 border border-[#c8ff00]/30 shadow-sm'
-                  : isLight ? 'bg-gray-50 hover:bg-gray-100' : 'bg-white/[0.03] hover:bg-white/[0.06]'
+                  ? isLight ? 'bg-[#c6a667]/10 border border-[#c6a667]/30' : 'bg-[#c6a667]/10 border border-[#c6a667]/25'
+                  : isLight ? 'hover:bg-gray-50 border border-transparent' : 'hover:bg-white/[0.03] border border-transparent'
               }`}
             >
-              <span className="text-xl">{m.emoji}</span>
-              <span className={`text-[9px] font-semibold ${isLight ? 'text-gray-500' : 'text-white/35'}`}>
+              <span className="text-lg">{m.emoji}</span>
+              <span className={`text-[9px] font-medium ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
                 {m.label}
               </span>
             </button>
@@ -444,17 +433,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             value: `${productivityScore}%`,
             sub: `${completedTasks.length}/${tasks.length}`,
             icon: <TrendingUp className="w-4 h-4" />,
-            color: productivityScore >= 70 ? '#22c55e' : productivityScore >= 40 ? '#f59e0b' : '#ef4444',
-            gradient: productivityScore >= 70
-              ? 'from-green-500/10 to-emerald-500/5'
-              : productivityScore >= 40
-                ? 'from-amber-500/10 to-yellow-500/5'
-                : 'from-red-500/10 to-rose-500/5',
-            lightGradient: productivityScore >= 70
-              ? 'from-green-50 to-emerald-50/50'
-              : productivityScore >= 40
-                ? 'from-amber-50 to-yellow-50/50'
-                : 'from-red-50 to-rose-50/50',
             filter: 'completed' as const,
           },
           {
@@ -462,9 +440,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             value: dueTodayTasks.length,
             sub: `${focusMinutes}min focus`,
             icon: <Calendar className="w-4 h-4" />,
-            color: '#3b82f6',
-            gradient: 'from-blue-500/10 to-sky-500/5',
-            lightGradient: 'from-blue-50 to-sky-50/50',
             filter: 'today' as const,
           },
           {
@@ -472,9 +447,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             value: overdueTasks.length,
             sub: overdueTasks.length > 0 ? 'Needs action' : 'All clear',
             icon: <AlertTriangle className="w-4 h-4" />,
-            color: '#ef4444',
-            gradient: 'from-red-500/10 to-rose-500/5',
-            lightGradient: 'from-red-50 to-rose-50/50',
             filter: 'overdue' as const,
           },
           {
@@ -482,9 +454,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             value: doneToday.length,
             sub: doneToday.length > 0 ? 'Keep going!' : 'Start strong',
             icon: <Zap className="w-4 h-4" />,
-            color: '#22c55e',
-            gradient: 'from-green-500/10 to-emerald-500/5',
-            lightGradient: 'from-green-50 to-emerald-50/50',
             filter: 'completed' as const,
           },
         ].map((stat, i) => (
@@ -494,17 +463,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.15 + i * 0.05 }}
             onClick={() => onNavigateToView('tasks', stat.filter)}
-            className={`relative p-3 sm:p-4 rounded-2xl text-left transition-all active:scale-[0.97] overflow-hidden ${
+            className={`relative p-4 sm:p-5 rounded-2xl text-left transition-colors active:scale-[0.97] border ${
               isLight
-                ? `bg-gradient-to-br ${stat.lightGradient} shadow-sm hover:shadow-md`
-                : `bg-gradient-to-br ${stat.gradient} border border-white/[0.04] hover:border-white/[0.08]`
+                ? 'bg-white border-black/[0.05] hover:border-black/10'
+                : 'bg-white/[0.025] border-white/[0.06] hover:border-white/[0.1]'
             }`}
           >
-            <div className="mb-2.5" style={{ color: stat.color }}>{stat.icon}</div>
-            <p className={`text-2xl sm:text-3xl font-bold tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
+            <div className={`mb-3 ${isLight ? 'text-gray-400' : 'text-white/35'}`}>{stat.icon}</div>
+            <p className={`text-[28px] sm:text-[32px] leading-none font-heading font-normal tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
               {stat.value}
             </p>
-            <p className={`text-[10px] font-semibold uppercase tracking-wider mt-1 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
+            <p className={`text-[10px] font-semibold uppercase tracking-[0.12em] mt-2 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
               {stat.label}
             </p>
             <p className={`text-[10px] mt-0.5 ${isLight ? 'text-gray-400/70' : 'text-white/20'}`}>
@@ -520,22 +489,22 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
-          className={`rounded-2xl p-3 flex items-center gap-3 ${
+          className={`rounded-2xl p-3.5 flex items-center gap-3 border ${
             urgentDeadline.urgency === 'critical'
-              ? 'bg-red-500/10 border border-red-500/20'
-              : 'bg-amber-500/10 border border-amber-500/20'
+              ? 'bg-[#c24b3e]/[0.07] border-[#c24b3e]/20'
+              : 'bg-[#c67a2e]/[0.07] border-[#c67a2e]/20'
           }`}
         >
           <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-            urgentDeadline.urgency === 'critical' ? 'bg-red-500/20' : 'bg-amber-500/20'
+            urgentDeadline.urgency === 'critical' ? 'bg-[#c24b3e]/15' : 'bg-[#c67a2e]/15'
           }`}>
-            <Timer className={`w-4 h-4 ${urgentDeadline.urgency === 'critical' ? 'text-red-400' : 'text-amber-400'}`} />
+            <Timer className={`w-4 h-4 ${urgentDeadline.urgency === 'critical' ? 'text-[#c24b3e]' : 'text-[#c67a2e]'}`} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className={`text-xs font-semibold truncate ${isLight ? 'text-gray-700' : 'text-white/70'}`}>
+            <p className={`text-xs font-medium truncate ${isLight ? 'text-gray-700' : 'text-white/70'}`}>
               {urgentDeadline.task.title}
             </p>
-            <p className={`text-[10px] font-bold ${urgentDeadline.urgency === 'critical' ? 'text-red-400' : 'text-amber-400'}`}>
+            <p className={`text-[10px] font-semibold uppercase tracking-wider mt-0.5 ${urgentDeadline.urgency === 'critical' ? 'text-[#c24b3e]' : 'text-[#c67a2e]'}`}>
               {urgentDeadline.text}
             </p>
           </div>
@@ -550,14 +519,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.2 }}
           onClick={schedulingSuggestion.action}
-          className={`w-full flex items-center gap-3 p-3.5 rounded-2xl transition-all active:scale-[0.98] ${
+          className={`w-full flex items-center gap-3 p-3.5 rounded-2xl transition-all active:scale-[0.98] border ${
             isLight
-              ? 'bg-gradient-to-r from-[#c8ff00]/10 to-[#b8f000]/5 border border-[#c8ff00]/20'
-              : 'bg-gradient-to-r from-[#c8ff00]/8 to-[#b8f000]/4 border border-[#c8ff00]/15'
+              ? 'bg-white border-[#c6a667]/25'
+              : 'bg-[#c6a667]/[0.05] border-[#c6a667]/20'
           }`}
         >
-          <span className="text-xl">{schedulingSuggestion.icon}</span>
-          <p className={`text-xs font-semibold flex-1 text-left ${isLight ? 'text-gray-700' : 'text-white/60'}`}>
+          <span className="text-lg">{schedulingSuggestion.icon}</span>
+          <p className={`text-xs font-medium flex-1 text-left ${isLight ? 'text-gray-700' : 'text-white/60'}`}>
             {schedulingSuggestion.text}
           </p>
           <ArrowRight className={`w-4 h-4 shrink-0 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
@@ -569,16 +538,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.22 }}
-        className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+        className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
       >
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Droplets className="w-4 h-4 text-blue-400" />
-            <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
+            <Droplets className="w-3.5 h-3.5 text-[#c6a667]" />
+            <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
               Water Intake
             </h3>
           </div>
-          <span className={`text-[10px] font-semibold ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
+          <span className={`text-[10px] font-medium ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
             {waterCount}/{waterGoal} glasses
           </span>
         </div>
@@ -587,11 +556,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <motion.div
               key={i}
               initial={false}
-              animate={{ scale: i < waterCount ? 1.1 : 1 }}
-              className={`h-2.5 flex-1 rounded-full transition-all ${
+              animate={{ scale: i < waterCount ? 1.05 : 1 }}
+              className={`h-1 flex-1 rounded-full transition-all ${
                 i < waterCount
-                  ? 'bg-gradient-to-r from-blue-400 to-cyan-400'
-                  : isLight ? 'bg-gray-100' : 'bg-white/[0.06]'
+                  ? 'bg-[#c6a667]'
+                  : isLight ? 'bg-black/[0.06]' : 'bg-white/[0.08]'
               }`}
             />
           ))}
@@ -599,15 +568,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => { const c = Math.max(0, waterCount - 1); setWaterCount(c); saveWater(c); }}
-            className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all active:scale-95 ${
-              isLight ? 'bg-gray-100 text-gray-600 hover:bg-gray-200' : 'bg-white/[0.06] text-white/50 hover:bg-white/[0.1]'
+            className={`w-11 py-2 rounded-xl text-xs font-medium transition-all active:scale-95 ${
+              isLight ? 'bg-black/[0.04] text-gray-500 hover:bg-black/[0.07]' : 'bg-white/[0.04] text-white/45 hover:bg-white/[0.07]'
             }`}
           >
             −
           </button>
           <button
             onClick={() => { const c = Math.min(waterGoal, waterCount + 1); setWaterCount(c); saveWater(c); }}
-            className="flex-1 py-2 rounded-xl text-xs font-bold bg-blue-500 text-white hover:bg-blue-600 transition-all active:scale-95"
+            className="px-5 py-2 rounded-xl text-xs font-semibold bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078] transition-all active:scale-95"
           >
             + Add Glass
           </button>
@@ -620,32 +589,28 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className={`rounded-3xl p-4 sm:p-5 overflow-hidden relative ${
+          className={`rounded-2xl p-4 sm:p-5 overflow-hidden relative border ${
             isLight
-              ? 'bg-gradient-to-br from-[#c8ff00]/10 via-white to-white shadow-sm border border-[#c8ff00]/20'
-              : 'bg-gradient-to-br from-[#c8ff00]/8 via-white/[0.04] to-white/[0.02] border border-[#c8ff00]/15'
+              ? 'bg-white border-[#c6a667]/25'
+              : 'bg-[#c6a667]/[0.04] border-[#c6a667]/20'
           }`}
         >
-          <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#c8ff00]/8 rounded-full blur-3xl" />
           <div className="relative">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 rounded-lg bg-[#c8ff00]/15 flex items-center justify-center">
-                <Target className="w-3.5 h-3.5 text-[#c8ff00]" />
-              </div>
-              <span className={`text-[10px] font-bold uppercase tracking-[0.15em] ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
+              <span className={`text-[10px] font-semibold uppercase tracking-[0.15em] ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>
                 Focus Now
               </span>
               {checkOverdue(focusTask.dueDate, focusTask.completed) && (
-                <span className="px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-400 text-[9px] font-bold uppercase">
+                <span className="px-1.5 py-0.5 rounded-full bg-[#c24b3e]/10 text-[#c24b3e] text-[9px] font-semibold uppercase tracking-wider">
                   Overdue
                 </span>
               )}
             </div>
 
             <div className="flex items-start gap-3">
-              <div className={`w-1 h-full min-h-[40px] rounded-full shrink-0 ${PRIORITY_COLORS[focusTask.priority].bg}`} />
+              <div className={`w-px h-full min-h-[40px] rounded-full shrink-0 ${PRIORITY_COLORS[focusTask.priority].bg}`} />
               <div className="flex-1 min-w-0">
-                <h3 className={`text-base sm:text-lg font-bold tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
+                <h3 className={`text-base sm:text-lg font-heading font-medium tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
                   {focusTask.title}
                 </h3>
                 {focusTask.description && (
@@ -666,7 +631,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
               <button
                 onClick={() => onNavigateToView('tasks')}
-                className="shrink-0 w-10 h-10 rounded-xl bg-[#c8ff00] flex items-center justify-center text-[#0a0a0a] shadow-[0_2px_12px_rgba(200,255,0,0.3)] active:scale-95 transition-all"
+                className="shrink-0 w-10 h-10 rounded-full bg-[#c6a667] flex items-center justify-center text-[#14120e] hover:bg-[#d0b078] active:scale-95 transition-all"
               >
                 <Play className="w-4 h-4 ml-0.5" fill="currentColor" />
               </button>
@@ -680,31 +645,31 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.28 }}
-        className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+        className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
       >
-        <div className="flex items-center justify-between mb-3">
-          <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
             This Week
           </h3>
-          <span className={`text-[10px] font-semibold ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
+          <span className={`text-[10px] font-medium ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
             {weeklyDots.filter(d => d.count > 0).length}/7 active days
           </span>
         </div>
         <div className="flex items-end justify-between gap-2">
           {weeklyDots.map((dot) => {
             const maxCount = Math.max(...weeklyDots.map(d => d.count), 1);
-            const height = dot.count > 0 ? Math.max(20, (dot.count / maxCount) * 48) : 6;
+            const height = dot.count > 0 ? Math.max(16, (dot.count / maxCount) * 44) : 4;
             return (
-              <div key={dot.date} className="flex flex-col items-center gap-1.5 flex-1">
+              <div key={dot.date} className="flex flex-col items-center gap-2 flex-1">
                 <div
-                  className={`w-full max-w-[24px] rounded-full transition-all ${
+                  className={`w-full max-w-[20px] rounded-full transition-all ${
                     dot.count > 0
-                      ? 'bg-gradient-to-t from-[#c8ff00] to-[#b8f000]'
-                      : isLight ? 'bg-gray-100' : 'bg-white/[0.06]'
-                  } ${dot.isToday ? 'ring-2 ring-[#c8ff00]/30' : ''}`}
+                      ? 'bg-[#c6a667]'
+                      : isLight ? 'bg-black/[0.06]' : 'bg-white/[0.07]'
+                  }`}
                   style={{ height: `${height}px` }}
                 />
-                <span className={`text-[9px] font-semibold ${dot.isToday ? (isLight ? 'text-gray-900' : 'text-white') : isLight ? 'text-gray-400' : 'text-white/25'}`}>
+                <span className={`text-[9px] font-medium uppercase tracking-wider ${dot.isToday ? (isLight ? 'text-gray-900' : 'text-white') : isLight ? 'text-gray-400' : 'text-white/25'}`}>
                   {dot.label}
                 </span>
               </div>
@@ -718,17 +683,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.3 }}
-        className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+        className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
       >
         <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0 mt-0.5">
-            <Lightbulb className="w-4 h-4 text-amber-400" />
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+            isLight ? 'bg-black/[0.04]' : 'bg-white/[0.04]'
+          }`}>
+            <Lightbulb className={`w-4 h-4 ${isLight ? 'text-gray-500' : 'text-white/40'}`} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-amber-600' : 'text-amber-400'}`}>
+            <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
               {dailyTip.icon} {dailyTip.title}
             </p>
-            <p className={`text-xs font-medium mt-1 leading-relaxed ${isLight ? 'text-gray-600' : 'text-white/50'}`}>
+            <p className={`text-xs mt-1.5 leading-relaxed ${isLight ? 'text-gray-600' : 'text-white/50'}`}>
               {dailyTip.tip}
             </p>
           </div>
@@ -741,18 +708,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.32 }}
-          className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+          className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-blue-400" />
-              <h3 className={`text-sm font-semibold ${isLight ? 'text-gray-900' : 'text-white'}`}>
+              <Clock className={`w-3.5 h-3.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
+              <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
                 Upcoming
               </h3>
             </div>
             <button
               onClick={() => onNavigateToView('tasks')}
-              className={`text-[10px] font-semibold ${isLight ? 'text-gray-400 hover:text-gray-600' : 'text-white/30 hover:text-white/50'}`}
+              className={`text-[10px] font-medium ${isLight ? 'text-gray-400 hover:text-gray-600' : 'text-white/30 hover:text-white/50'}`}
             >
               View All →
             </button>
@@ -779,7 +746,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     </p>
                   </div>
                   <span className={`text-[10px] font-semibold shrink-0 ${
-                    isToday ? 'text-amber-400' : isLight ? 'text-gray-400' : 'text-white/25'
+                    isToday ? (isLight ? 'text-[#7a6233]' : 'text-[#c6a667]') : isLight ? 'text-gray-400' : 'text-white/25'
                   }`}>
                     {relativeDate}
                   </span>
@@ -797,18 +764,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.35 }}
-          className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+          className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
         >
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Flame className="w-4 h-4 text-orange-400" />
-              <h3 className={`text-sm font-semibold ${isLight ? 'text-gray-900' : 'text-white'}`}>
+              <Flame className={`w-3.5 h-3.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
+              <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
                 Fitness
               </h3>
             </div>
             <div className="flex items-center gap-2">
               {streak > 0 && (
-                <span className="text-[10px] font-bold text-orange-400">🔥 {streak}d streak</span>
+                <span className="text-[10px] font-semibold text-[#c6a667]">🔥 {streak}d streak</span>
               )}
               <span className={`text-[10px] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
                 {thisWeekWorkouts}/{weeklyGoal} this week
@@ -817,12 +784,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
 
           <div className="mb-3">
-            <div className={`h-2 rounded-full overflow-hidden ${isLight ? 'bg-gray-100' : 'bg-white/5'}`}>
+            <div className={`h-1 rounded-full overflow-hidden ${isLight ? 'bg-black/[0.06]' : 'bg-white/[0.07]'}`}>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.min(100, (thisWeekWorkouts / weeklyGoal) * 100)}%` }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
+                className="h-full rounded-full bg-[#c6a667]"
               />
             </div>
           </div>
@@ -859,7 +826,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.9 }}
-            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold text-sm shadow-lg shadow-green-500/30 flex items-center gap-2"
+            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#191817] border border-[#c6a667]/30 text-[#f5f2ec] font-medium text-xs shadow-xl flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4" />
             Task completed! 🎉
@@ -871,10 +838,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="fixed bottom-24 right-5 z-[55] sm:hidden">
         <button
           onClick={() => setShowQuickNote(!showQuickNote)}
-          className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-95 ${
+          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all active:scale-95 ${
             showQuickNote
-              ? 'bg-red-500 text-white'
-              : 'bg-[#c8ff00] text-[#0a0a0a] shadow-[0_2px_16px_rgba(200,255,0,0.4)]'
+              ? 'bg-[#c24b3e] text-white'
+              : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]'
           }`}
         >
           {showQuickNote ? <X className="w-5 h-5" /> : <StickyNote className="w-5 h-5" />}
@@ -888,16 +855,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             className={`fixed bottom-38 right-5 left-5 z-[55] p-4 rounded-2xl shadow-xl sm:hidden ${
-              isLight ? 'bg-white border border-gray-200' : 'bg-gray-900 border border-white/10'
+              isLight ? 'bg-white border border-black/[0.06]' : 'bg-[#191817] border border-white/[0.08]'
             }`}
           >
-            <p className={`text-xs font-bold mb-2 ${isLight ? 'text-gray-700' : 'text-white/70'}`}>Quick Note</p>
+            <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] mb-2 ${isLight ? 'text-gray-400' : 'text-white/35'}`}>Quick Note</p>
             <textarea
               value={quickNoteText}
               onChange={(e) => setQuickNoteText(e.target.value)}
               placeholder="Jot something down..."
               rows={3}
-              className={`w-full text-xs p-2.5 rounded-xl border resize-none focus:outline-none focus:ring-2 focus:ring-[#c8ff00]/30 ${
+              className={`w-full text-xs p-2.5 rounded-xl border resize-none focus:outline-none focus:ring-2 focus:ring-[#c6a667]/30 ${
                 isLight ? 'bg-gray-50 border-gray-200 text-gray-900' : 'bg-white/5 border-white/10 text-white'
               }`}
             />
@@ -913,7 +880,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setShowQuickNote(false);
                 }
               }}
-              className="mt-2 w-full py-2 rounded-xl bg-[#c8ff00] text-[#0a0a0a] text-xs font-bold active:scale-95 transition-all"
+              className="mt-2 w-full py-2 rounded-xl bg-[#c6a667] text-[#14120e] text-xs font-semibold hover:bg-[#d0b078] active:scale-95 transition-all"
             >
               Save Note
             </button>
@@ -927,27 +894,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.38 }}
-          className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+          className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
         >
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-green-400" />
-              <h3 className={`text-sm font-semibold ${isLight ? 'text-gray-900' : 'text-white'}`}>
+              <CheckCircle2 className={`w-3.5 h-3.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
+              <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
                 Recently Done
               </h3>
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             {recentCompleted.map((task) => (
               <div
                 key={task.id}
-                className={`flex items-center gap-3 p-2 rounded-xl ${isLight ? 'bg-green-50/50' : 'bg-green-500/[0.03]'}`}
+                className={`flex items-center gap-3 p-2 rounded-lg ${isLight ? 'hover:bg-gray-50' : 'hover:bg-white/[0.02]'}`}
               >
-                <CheckCircle2 className="w-3.5 h-3.5 text-green-400 shrink-0" />
+                <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]/70'}`} />
                 <p className={`text-xs font-medium flex-1 truncate line-through ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
                   {task.title}
                 </p>
-                <span className={`text-[9px] font-semibold shrink-0 ${isLight ? 'text-gray-300' : 'text-white/15'}`}>
+                <span className={`text-[9px] font-medium shrink-0 ${isLight ? 'text-gray-300' : 'text-white/15'}`}>
                   {task.completedAt ? new Date(task.completedAt).toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' }) : ''}
                 </span>
               </div>
@@ -962,26 +929,26 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.4 }}
-          className={`rounded-2xl p-4 ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+          className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
         >
-          <div className="flex items-center gap-2 mb-3">
-            <Trophy className="w-4 h-4 text-yellow-400" />
-            <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
+          <div className="flex items-center gap-2 mb-4">
+            <Trophy className="w-3.5 h-3.5 text-[#c6a667]" />
+            <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
               Your Stats
             </h3>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <div className={`text-center p-2.5 rounded-xl ${isLight ? 'bg-gray-50' : 'bg-white/[0.03]'}`}>
-              <p className={`text-lg font-bold ${isLight ? 'text-gray-900' : 'text-white'}`}>{completedTasks.length}</p>
-              <p className={`text-[9px] font-semibold ${isLight ? 'text-gray-400' : 'text-white/30'}`}>Total Done</p>
+            <div className={`text-center py-4 rounded-xl ${isLight ? 'bg-black/[0.02]' : 'bg-white/[0.03]'}`}>
+              <p className={`text-xl font-heading font-normal ${isLight ? 'text-gray-900' : 'text-white'}`}>{completedTasks.length}</p>
+              <p className={`text-[9px] font-semibold uppercase tracking-[0.1em] mt-1 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>Total Done</p>
             </div>
-            <div className={`text-center p-2.5 rounded-xl ${isLight ? 'bg-gray-50' : 'bg-white/[0.03]'}`}>
-              <p className={`text-lg font-bold ${isLight ? 'text-gray-900' : 'text-white'}`}>{streak}</p>
-              <p className={`text-[9px] font-semibold ${isLight ? 'text-gray-400' : 'text-white/30'}`}>Day Streak</p>
+            <div className={`text-center py-4 rounded-xl ${isLight ? 'bg-black/[0.02]' : 'bg-white/[0.03]'}`}>
+              <p className={`text-xl font-heading font-normal ${isLight ? 'text-gray-900' : 'text-white'}`}>{streak}</p>
+              <p className={`text-[9px] font-semibold uppercase tracking-[0.1em] mt-1 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>Day Streak</p>
             </div>
-            <div className={`text-center p-2.5 rounded-xl ${isLight ? 'bg-gray-50' : 'bg-white/[0.03]'}`}>
-              <p className={`text-lg font-bold ${isLight ? 'text-gray-900' : 'text-white'}`}>{totalWorkoutsLogged}</p>
-              <p className={`text-[9px] font-semibold ${isLight ? 'text-gray-400' : 'text-white/30'}`}>Workouts</p>
+            <div className={`text-center py-4 rounded-xl ${isLight ? 'bg-black/[0.02]' : 'bg-white/[0.03]'}`}>
+              <p className={`text-xl font-heading font-normal ${isLight ? 'text-gray-900' : 'text-white'}`}>{totalWorkoutsLogged}</p>
+              <p className={`text-[9px] font-semibold uppercase tracking-[0.1em] mt-1 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>Workouts</p>
             </div>
           </div>
         </motion.div>
@@ -993,16 +960,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className={`text-center py-16 rounded-3xl ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+          className={`text-center py-16 rounded-3xl ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
         >
-          <img src="/logo1.jpg" alt="DoIT" className="w-16 h-16 rounded-2xl object-cover mx-auto mb-4 shadow-lg" />
-          <p className={`text-base font-bold ${isLight ? 'text-gray-900' : 'text-white'}`}>Welcome to DoIT</p>
-          <p className={`text-xs mt-1.5 max-w-[240px] mx-auto ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
+          <img src="/logo1.jpg" alt="DoIT" className="w-14 h-14 rounded-2xl object-cover mx-auto mb-4" />
+          <p className={`text-lg font-heading font-medium ${isLight ? 'text-gray-900' : 'text-white'}`}>Welcome to DoIT</p>
+          <p className={`text-xs mt-2 max-w-[240px] mx-auto leading-relaxed ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
             Your personal task & fitness command center. Start by creating your first task.
           </p>
           <button
             onClick={onNewTask}
-            className="mt-5 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#c8ff00] to-[#b8f000] text-[#0a0a0a] font-bold text-xs shadow-[0_2px_12px_rgba(200,255,0,0.3)] active:scale-95 transition-all"
+            className="mt-6 px-6 py-2.5 rounded-full bg-[#c6a667] text-[#14120e] font-semibold text-xs hover:bg-[#d0b078] active:scale-95 transition-all"
           >
             Create First Task
           </button>

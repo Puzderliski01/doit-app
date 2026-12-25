@@ -96,16 +96,16 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     <div className="space-y-5 pb-24">
       {/* Header */}
       <div>
-        <h1 className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+        <h1 className={`text-2xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
           Personal Trainer
         </h1>
-        <p className={`text-sm mt-1 ${isLight ? 'text-slate-500' : 'text-white/60'}`}>
+        <p className={`text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/60'}`}>
           Your AI-powered training assistant
         </p>
       </div>
 
       {/* Tab Navigation */}
-      <div className={`flex gap-1 p-1 rounded-xl border ${isLight ? 'bg-slate-100 border-slate-200' : 'bg-white/5 border-white/10'}`}>
+      <div className={`flex gap-1 p-1 rounded-xl border ${isLight ? 'bg-stone-100 border-stone-200' : 'bg-white/5 border-white/10'}`}>
         {tabs.map(tab => (
           <button
             key={tab.id}
@@ -113,10 +113,10 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex-1 cursor-pointer ${
               activeTab === tab.id
                 ? isLight
-                  ? 'bg-white text-slate-900 border border-slate-300 shadow-sm'
+                  ? 'bg-white text-stone-900 border border-stone-300 shadow-sm'
                   : 'bg-white/10 text-white border border-white/15 shadow-sm'
                 : isLight
-                  ? 'text-slate-500 hover:text-slate-700'
+                  ? 'text-stone-500 hover:text-stone-700'
                   : 'text-white/50 hover:text-white/70'
             }`}
           >
@@ -135,13 +135,13 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               {suggestions.slice(0, 3).map((s, i) => (
                 <div key={i} className={`p-4 rounded-xl border flex items-start gap-3 ${
                   s.priority === 'high'
-                    ? isLight ? 'bg-amber-50 border-amber-200' : 'bg-amber-500/10 border-amber-500/20'
+                    ? isLight ? 'bg-[#c6a667]/[0.06] border-[#c6a667]/30' : 'bg-[#c6a667]/10 border-[#c6a667]/20'
                     : s.priority === 'medium'
-                    ? isLight ? 'bg-blue-50 border-blue-200' : 'bg-blue-500/10 border-blue-500/20'
-                    : isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/10'
+                    ? isLight ? 'bg-[#6e8ca0]/[0.06] border-[#6e8ca0]/25' : 'bg-[#6e8ca0]/10 border-[#6e8ca0]/20'
+                    : isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/5 border-white/10'
                 }`}>
                   <div className={`mt-0.5 ${
-                    s.priority === 'high' ? 'text-amber-500' : s.priority === 'medium' ? 'text-blue-500' : 'text-slate-400'
+                    s.priority === 'high' ? 'text-[#c6a667]' : s.priority === 'medium' ? 'text-[#6e8ca0]' : 'text-stone-400'
                   }`}>
                     {s.type === 'weak_point' && <AlertTriangle className="w-4 h-4" />}
                     {s.type === 'recovery' && <RotateCcw className="w-4 h-4" />}
@@ -150,8 +150,8 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                     {s.type === 'milestone' && <Trophy className="w-4 h-4" />}
                   </div>
                   <div className="flex-1">
-                    <p className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{s.title}</p>
-                    <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>{s.description}</p>
+                    <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{s.title}</p>
+                    <p className={`text-xs mt-0.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>{s.description}</p>
                   </div>
                 </div>
               ))}
@@ -160,23 +160,23 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 
           {/* Quick Stats */}
           <div className="grid grid-cols-2 gap-3">
-            <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-slate-200' : 'bg-white/5 border-white/10'}`}>
-              <p className={`text-xs font-medium ${isLight ? 'text-slate-500' : 'text-white/50'}`}>Weak Points</p>
-              <p className={`text-2xl font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
+            <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'}`}>
+              <p className={`text-xs font-medium ${isLight ? 'text-stone-500' : 'text-white/50'}`}>Weak Points</p>
+              <p className={`text-2xl font-bold mt-1 ${isLight ? 'text-stone-900' : 'text-white'}`}>
                 {weakPoints.filter(w => w.priority === 'high').length}
               </p>
             </div>
-            <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-slate-200' : 'bg-white/5 border-white/10'}`}>
-              <p className={`text-xs font-medium ${isLight ? 'text-slate-500' : 'text-white/50'}`}>Recovered</p>
-              <p className={`text-2xl font-bold mt-1 text-emerald-500`}>
+            <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'}`}>
+              <p className={`text-xs font-medium ${isLight ? 'text-stone-500' : 'text-white/50'}`}>Recovered</p>
+              <p className={`text-2xl font-bold mt-1 text-[#7f9c78]`}>
                 {recovery.filter(r => r.isRecovered).length}/{recovery.filter(r => r.muscleGroup !== 'cardio' && r.muscleGroup !== 'full_body').length}
               </p>
             </div>
           </div>
 
           {/* Muscle Group Overview */}
-          <div className={`rounded-xl border p-4 ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-            <h3 className={`text-xs font-bold uppercase tracking-widest mb-3 ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+          <div className={`rounded-xl border p-4 ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+            <h3 className={`text-xs font-bold uppercase tracking-widest mb-3 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
               Muscle Group Status
             </h3>
             <div className="space-y-2">
@@ -191,18 +191,18 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 
                 return (
                   <div key={muscle} className={`flex items-center gap-3 p-2 rounded-lg ${
-                    isWeak ? (isLight ? 'bg-amber-50' : 'bg-amber-500/5') : ''
+                    isWeak ? (isLight ? 'bg-[#c6a667]/[0.06]' : 'bg-[#c6a667]/5') : ''
                   }`}>
                     <span className="text-lg w-8 text-center">{MUSCLE_ICONS[muscle]}</span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs font-bold ${isLight ? 'text-slate-800' : 'text-white/90'}`}>
+                        <span className={`text-xs font-bold ${isLight ? 'text-stone-800' : 'text-white/90'}`}>
                           {MUSCLE_LABELS[muscle]}
                         </span>
-                        {isWeak && <span className="text-[9px] font-bold text-amber-500 bg-amber-500/10 px-1.5 py-0.5 rounded">WEAK</span>}
-                        {isRecovered && <span className="text-[9px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded">READY</span>}
+                        {isWeak && <span className="text-[9px] font-bold text-[#c6a667] bg-[#c6a667]/10 px-1.5 py-0.5 rounded">WEAK</span>}
+                        {isRecovered && <span className="text-[9px] font-bold text-[#7f9c78] bg-[#7f9c78]/10 px-1.5 py-0.5 rounded">READY</span>}
                       </div>
-                      <div className={`h-1.5 rounded-full mt-1 ${isLight ? 'bg-slate-200' : 'bg-white/10'}`}>
+                      <div className={`h-1.5 rounded-full mt-1 ${isLight ? 'bg-stone-200' : 'bg-white/10'}`}>
                         <div
                           className="h-full rounded-full transition-all"
                           style={{ width: `${progress.percent}%`, background: rankInfo.color }}
@@ -211,7 +211,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                     </div>
                     <div className="text-right shrink-0">
                       <span className="text-xs" style={{ color: rankInfo.color }}>{rankInfo.icon}</span>
-                      <p className={`text-[10px] font-mono ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                      <p className={`text-[10px] font-mono ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                         {formatXp(xp)}
                       </p>
                     </div>
@@ -227,13 +227,13 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               onClick={() => { haptic.mediumClick(); setShowPlanBuilder(true); }}
               className={`w-full p-4 rounded-xl border-2 border-dashed transition-all cursor-pointer ${
                 isLight
-                  ? 'border-orange-300 text-orange-600 hover:bg-orange-50'
-                  : 'border-orange-500/30 text-orange-400 hover:bg-orange-500/10'
+                  ? 'border-[#c6a667]/70 text-[#7a6233] hover:bg-[#c6a667]/[0.06]'
+                  : 'border-[#c6a667]/30 text-[#c6a667] hover:bg-[#c6a667]/10'
               }`}
             >
               <Sparkles className="w-6 h-6 mx-auto mb-2" />
               <p className="text-sm font-bold">Generate Weekly Plan</p>
-              <p className={`text-xs mt-1 ${isLight ? 'text-orange-500/70' : 'text-orange-400/70'}`}>
+              <p className={`text-xs mt-1 ${isLight ? 'text-[#c6a667]/70' : 'text-[#c6a667]/70'}`}>
                 AI-powered plan based on your goals, recovery, and weak points
               </p>
             </button>
@@ -245,15 +245,15 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
       {activeTab === 'plan' && (
         <div className="space-y-4">
           {!weeklyPlan ? (
-            <div className={`text-center py-12 rounded-xl border ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-              <Calendar className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-slate-300' : 'text-white/20'}`} />
-              <p className={`text-sm font-bold ${isLight ? 'text-slate-600' : 'text-white/60'}`}>No plan generated yet</p>
-              <p className={`text-xs mt-1 ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+            <div className={`text-center py-12 rounded-xl border ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+              <Calendar className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-stone-300' : 'text-white/20'}`} />
+              <p className={`text-sm font-bold ${isLight ? 'text-stone-600' : 'text-white/60'}`}>No plan generated yet</p>
+              <p className={`text-xs mt-1 ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                 Go to Overview and generate your first plan
               </p>
               <button
                 onClick={() => { haptic.lightTap(); setShowPlanBuilder(true); }}
-                className="mt-4 px-4 py-2 rounded-full bg-orange-500 text-white text-xs font-bold cursor-pointer"
+                className="mt-4 px-4 py-2 rounded-full bg-[#c6a667] text-white text-xs font-bold cursor-pointer"
               >
                 Create Plan
               </button>
@@ -261,26 +261,26 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
           ) : (
             <>
               {/* Plan Header */}
-              <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-slate-200' : 'bg-white/5 border-white/10'}`}>
+              <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'}`}>
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <h3 className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                     {weeklyPlan.name}
                   </h3>
                   <button
                     onClick={() => { haptic.lightTap(); setWeeklyPlan(null); }}
-                    className={`text-xs font-semibold cursor-pointer ${isLight ? 'text-slate-400 hover:text-slate-600' : 'text-white/40 hover:text-white/60'}`}
+                    className={`text-xs font-semibold cursor-pointer ${isLight ? 'text-stone-400 hover:text-stone-600' : 'text-white/40 hover:text-white/60'}`}
                   >
                     Reset
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                    isLight ? 'bg-orange-100 text-orange-700' : 'bg-orange-500/20 text-orange-300'
+                    isLight ? 'bg-[#c6a667]/15 text-[#7a6233]' : 'bg-[#c6a667]/20 text-[#c6a667]/70'
                   }`}>
                     {weeklyPlan.goal.replace(/_/g, ' ')}
                   </span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                    isLight ? 'bg-blue-100 text-blue-700' : 'bg-blue-500/20 text-blue-300'
+                    isLight ? 'bg-[#6e8ca0]/12 text-[#52707f]' : 'bg-[#6e8ca0]/20 text-[#6e8ca0]/70'
                   }`}>
                     {weeklyPlan.trainingDays} days/week
                   </span>
@@ -290,7 +290,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               {/* Workouts */}
               {weeklyPlan.workouts.map(workout => (
                 <div key={workout.id} className={`rounded-xl border overflow-hidden ${
-                  isLight ? 'border-slate-200' : 'border-white/10'
+                  isLight ? 'border-stone-200' : 'border-white/10'
                 }`}>
                   <button
                     onClick={() => {
@@ -298,21 +298,21 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                       setExpandedWorkout(expandedWorkout === workout.id ? null : workout.id);
                     }}
                     className={`w-full p-4 flex items-center gap-3 cursor-pointer ${
-                      isLight ? 'bg-white hover:bg-slate-50' : 'bg-white/5 hover:bg-white/10'
+                      isLight ? 'bg-white hover:bg-stone-50' : 'bg-white/5 hover:bg-white/10'
                     }`}
                   >
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold ${
                       workout.completed
-                        ? 'bg-emerald-500 text-white'
-                        : isLight ? 'bg-orange-100 text-orange-600' : 'bg-orange-500/20 text-orange-400'
+                        ? 'bg-[#7f9c78] text-white'
+                        : isLight ? 'bg-[#c6a667]/15 text-[#7a6233]' : 'bg-[#c6a667]/20 text-[#c6a667]'
                     }`}>
                       {workout.completed ? <CheckCircle2 className="w-5 h-5" /> : workout.dayName.slice(0, 2)}
                     </div>
                     <div className="flex-1 text-left">
-                      <p className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                      <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                         {workout.splitName}
                       </p>
-                      <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                      <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                         {workout.exercises.length} exercises · ~{workout.estimatedMinutes} min
                       </p>
                     </div>
@@ -322,26 +322,26 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                       ))}
                     </div>
                     {expandedWorkout === workout.id
-                      ? <ChevronUp className="w-4 h-4 text-slate-400" />
-                      : <ChevronDown className="w-4 h-4 text-slate-400" />
+                      ? <ChevronUp className="w-4 h-4 text-stone-400" />
+                      : <ChevronDown className="w-4 h-4 text-stone-400" />
                     }
                   </button>
 
                   {expandedWorkout === workout.id && (
-                    <div className={`border-t divide-y ${isLight ? 'border-slate-200 divide-slate-100' : 'border-white/10 divide-white/5'}`}>
+                    <div className={`border-t divide-y ${isLight ? 'border-stone-200 divide-stone-100' : 'border-white/10 divide-white/5'}`}>
                       {workout.exercises.map((ex, i) => (
                         <div key={i} className={`px-4 py-3 flex items-center gap-3 ${
-                          isLight ? 'bg-slate-50/50' : 'bg-white/[0.02]'
+                          isLight ? 'bg-stone-50/50' : 'bg-white/[0.02]'
                         }`}>
                           <div className="flex-1 min-w-0">
-                            <p className={`text-xs font-bold ${isLight ? 'text-slate-800' : 'text-white/90'}`}>
+                            <p className={`text-xs font-bold ${isLight ? 'text-stone-800' : 'text-white/90'}`}>
                               {ex.exerciseName}
                             </p>
-                            <p className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                            <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                               {ex.sets} sets × {ex.repsMin}-{ex.repsMax} reps · {ex.restSeconds}s rest
                             </p>
                             {ex.notes && (
-                              <p className="text-[10px] text-amber-500 font-semibold mt-0.5">
+                              <p className="text-[10px] text-[#c6a667] font-semibold mt-0.5">
                                 ⚠️ {ex.notes}
                               </p>
                             )}
@@ -354,8 +354,8 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                             }}
                             className={`px-3 py-1.5 rounded-lg text-[10px] font-bold cursor-pointer ${
                               isLight
-                                ? 'bg-orange-100 text-orange-700 hover:bg-orange-200'
-                                : 'bg-orange-500/20 text-orange-300 hover:bg-orange-500/30'
+                                ? 'bg-[#c6a667]/15 text-[#7a6233] hover:bg-[#c6a667]/30'
+                                : 'bg-[#c6a667]/20 text-[#c6a667]/70 hover:bg-[#c6a667]/30'
                             }`}
                           >
                             Log
@@ -375,10 +375,10 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
       {activeTab === 'weakpoints' && (
         <div className="space-y-4">
           {weakPoints.length === 0 ? (
-            <div className={`text-center py-12 rounded-xl border ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-              <Target className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-slate-300' : 'text-white/20'}`} />
-              <p className={`text-sm font-bold ${isLight ? 'text-slate-600' : 'text-white/60'}`}>No weak points detected</p>
-              <p className={`text-xs mt-1 ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+            <div className={`text-center py-12 rounded-xl border ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+              <Target className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-stone-300' : 'text-white/20'}`} />
+              <p className={`text-sm font-bold ${isLight ? 'text-stone-600' : 'text-white/60'}`}>No weak points detected</p>
+              <p className={`text-xs mt-1 ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                 Keep training to build more data
               </p>
             </div>
@@ -389,45 +389,45 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               return (
                 <div key={wp.muscleGroup} className={`p-4 rounded-xl border ${
                   wp.priority === 'high'
-                    ? isLight ? 'bg-amber-50 border-amber-200' : 'bg-amber-500/10 border-amber-500/20'
-                    : isLight ? 'bg-white border-slate-200' : 'bg-white/5 border-white/10'
+                    ? isLight ? 'bg-[#c6a667]/[0.06] border-[#c6a667]/30' : 'bg-[#c6a667]/10 border-[#c6a667]/20'
+                    : isLight ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'
                 }`}>
                   <div className="flex items-center gap-3 mb-3">
                     <span className="text-2xl">{MUSCLE_ICONS[wp.muscleGroup]}</span>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <p className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                        <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
                           {MUSCLE_LABELS[wp.muscleGroup]}
                         </p>
                         <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
-                          wp.priority === 'high' ? 'bg-amber-500/20 text-amber-500'
-                          : 'bg-blue-500/20 text-blue-500'
+                          wp.priority === 'high' ? 'bg-[#c6a667]/20 text-[#c6a667]'
+                          : 'bg-[#6e8ca0]/20 text-[#6e8ca0]'
                         }`}>
                           {wp.priority.toUpperCase()}
                         </span>
                       </div>
-                      <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+                      <p className={`text-xs ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
                         {wp.reason}
                       </p>
                     </div>
                     <div className="text-right">
                       <span className="text-lg" style={{ color: rankInfo.color }}>{rankInfo.icon}</span>
-                      <p className={`text-[10px] font-mono ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                      <p className={`text-[10px] font-mono ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                         {formatXp(wp.currentXp)} XP
                       </p>
                     </div>
                   </div>
-                  <div className={`h-2 rounded-full overflow-hidden ${isLight ? 'bg-slate-200' : 'bg-white/10'}`}>
+                  <div className={`h-2 rounded-full overflow-hidden ${isLight ? 'bg-stone-200' : 'bg-white/10'}`}>
                     <div
                       className="h-full rounded-full transition-all"
                       style={{ width: `${progress.percent}%`, background: rankInfo.color }}
                     />
                   </div>
                   <div className="flex justify-between mt-1">
-                    <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                    <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                       {rankInfo.label}
                     </span>
-                    <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+                    <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                       {wp.avgWeeklyFrequency}x/week avg
                     </span>
                   </div>
@@ -441,8 +441,8 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
       {/* Recovery Tab */}
       {activeTab === 'recovery' && (
         <div className="space-y-4">
-          <div className={`rounded-xl border p-4 ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-            <h3 className={`text-xs font-bold uppercase tracking-widest mb-3 ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+          <div className={`rounded-xl border p-4 ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+            <h3 className={`text-xs font-bold uppercase tracking-widest mb-3 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
               Muscle Recovery Status
             </h3>
             <div className="space-y-2">
@@ -451,21 +451,21 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                   <span className="text-lg w-8 text-center">{MUSCLE_ICONS[r.muscleGroup]}</span>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <span className={`text-xs font-bold ${isLight ? 'text-slate-800' : 'text-white/90'}`}>
+                      <span className={`text-xs font-bold ${isLight ? 'text-stone-800' : 'text-white/90'}`}>
                         {MUSCLE_LABELS[r.muscleGroup]}
                       </span>
                       <span className={`text-[10px] font-semibold ${
-                        r.isRecovered ? 'text-emerald-500' : r.recoveryPercent > 50 ? 'text-amber-500' : 'text-red-500'
+                        r.isRecovered ? 'text-[#7f9c78]' : r.recoveryPercent > 50 ? 'text-[#c6a667]' : 'text-[#c24b3e]'
                       }`}>
                         {r.isRecovered ? 'Recovered' : `${r.daysSinceLast}/${r.daysNeeded} days`}
                       </span>
                     </div>
-                    <div className={`h-1.5 rounded-full mt-1 ${isLight ? 'bg-slate-200' : 'bg-white/10'}`}>
+                    <div className={`h-1.5 rounded-full mt-1 ${isLight ? 'bg-stone-200' : 'bg-white/10'}`}>
                       <div
                         className="h-full rounded-full transition-all"
                         style={{
                           width: `${r.recoveryPercent}%`,
-                          background: r.isRecovered ? '#10b981' : r.recoveryPercent > 50 ? '#f59e0b' : '#ef4444'
+                          background: r.isRecovered ? '#7f9c78' : r.recoveryPercent > 50 ? '#c6a667' : '#c24b3e'
                         }}
                       />
                     </div>
@@ -475,10 +475,10 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             </div>
           </div>
 
-          <div className={`p-3 rounded-xl border ${isLight ? 'bg-blue-50 border-blue-200' : 'bg-blue-500/10 border-blue-500/20'}`}>
+          <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#6e8ca0]/[0.06] border-[#6e8ca0]/25' : 'bg-[#6e8ca0]/10 border-[#6e8ca0]/20'}`}>
             <div className="flex items-start gap-2">
-              <Info className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
-              <p className={`text-xs ${isLight ? 'text-blue-700' : 'text-blue-300'}`}>
+              <Info className="w-4 h-4 text-[#6e8ca0] mt-0.5 shrink-0" />
+              <p className={`text-xs ${isLight ? 'text-[#52707f]' : 'text-[#6e8ca0]/70'}`}>
                 Muscles need 48-72 hours to recover after training. The plan generator uses this data to avoid training the same muscles on consecutive days.
               </p>
             </div>
@@ -488,16 +488,16 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 
       {/* Plan Builder Modal */}
       {showPlanBuilder && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/80 backdrop-blur-xl">
-          <div className={`w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl border shadow-2xl overflow-hidden mb-20 sm:mb-0 ${
-            isLight ? 'bg-white border-slate-200' : 'bg-[#0a0a0c] border-white/10'
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/70">
+          <div className={`w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl border overflow-hidden mb-20 sm:mb-0 ${
+            isLight ? 'bg-white border-stone-200' : 'bg-[#0a0a0c] border-white/10'
           }`}>
             {/* Header */}
-            <div className={`px-6 py-4 border-b flex items-center justify-between ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-              <h3 className={`font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>Generate Plan</h3>
+            <div className={`px-6 py-4 border-b flex items-center justify-between ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+              <h3 className={`font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>Generate Plan</h3>
               <button
                 onClick={() => { haptic.lightTap(); setShowPlanBuilder(false); }}
-                className={`p-1 rounded-full cursor-pointer ${isLight ? 'text-slate-400 hover:bg-slate-100' : 'text-white/40 hover:bg-white/10'}`}
+                className={`p-1 rounded-full cursor-pointer ${isLight ? 'text-stone-400 hover:bg-stone-100' : 'text-white/40 hover:bg-white/10'}`}
               >
                 ×
               </button>
@@ -506,7 +506,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
               {/* Goal */}
               <div>
-                <label className={`text-[10px] font-bold uppercase tracking-widest ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+                <label className={`text-[10px] font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
                   Training Goal
                 </label>
                 <div className="grid grid-cols-2 gap-2 mt-2">
@@ -516,13 +516,13 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                       onClick={() => { haptic.lightTap(); setSelectedGoal(opt.value); }}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedGoal === opt.value
-                          ? 'border-orange-500 bg-orange-500/10 ring-2 ring-orange-500/20'
-                          : isLight ? 'border-slate-200 hover:bg-slate-50' : 'border-white/10 hover:bg-white/5'
+                          ? 'border-[#c6a667] bg-[#c6a667]/10 ring-2 ring-[#c6a667]/20'
+                          : isLight ? 'border-stone-200 hover:bg-stone-50' : 'border-white/10 hover:bg-white/5'
                       }`}
                     >
                       <span className="text-lg">{opt.icon}</span>
-                      <p className={`text-xs font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>{opt.label}</p>
-                      <p className={`text-[10px] mt-0.5 ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{opt.desc}</p>
+                      <p className={`text-xs font-bold mt-1 ${isLight ? 'text-stone-900' : 'text-white'}`}>{opt.label}</p>
+                      <p className={`text-[10px] mt-0.5 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{opt.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -530,7 +530,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 
               {/* Split */}
               <div>
-                <label className={`text-[10px] font-bold uppercase tracking-widest ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+                <label className={`text-[10px] font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
                   Split Type
                 </label>
                 <div className="space-y-2 mt-2">
@@ -546,16 +546,16 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                       }}
                       className={`w-full p-3 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
                         selectedSplit === opt.value
-                          ? 'border-orange-500 bg-orange-500/10 ring-2 ring-orange-500/20'
-                          : isLight ? 'border-slate-200 hover:bg-slate-50' : 'border-white/10 hover:bg-white/5'
+                          ? 'border-[#c6a667] bg-[#c6a667]/10 ring-2 ring-[#c6a667]/20'
+                          : isLight ? 'border-stone-200 hover:bg-stone-50' : 'border-white/10 hover:bg-white/5'
                       }`}
                     >
                       <div className="flex-1">
-                        <p className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>{opt.label}</p>
-                        <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>{opt.desc}</p>
+                        <p className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{opt.label}</p>
+                        <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{opt.desc}</p>
                       </div>
                       <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                        isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/10 text-white/50'
+                        isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/50'
                       }`}>
                         {opt.days.join('-')} days
                       </span>
@@ -566,7 +566,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 
               {/* Training Days */}
               <div>
-                <label className={`text-[10px] font-bold uppercase tracking-widest ${isLight ? 'text-slate-500' : 'text-white/50'}`}>
+                <label className={`text-[10px] font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
                   Training Days per Week
                 </label>
                 <div className="flex gap-2 mt-2">
@@ -576,8 +576,8 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                       onClick={() => { haptic.lightTap(); setSelectedDays(d as TrainingDays); }}
                       className={`flex-1 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
                         selectedDays === d
-                          ? 'border-orange-500 bg-orange-500 text-white'
-                          : isLight ? 'border-slate-200 text-slate-600 hover:bg-slate-50' : 'border-white/10 text-white/60 hover:bg-white/5'
+                          ? 'border-[#c6a667] bg-[#c6a667] text-white'
+                          : isLight ? 'border-stone-200 text-stone-600 hover:bg-stone-50' : 'border-white/10 text-white/60 hover:bg-white/5'
                       }`}
                     >
                       {d}
@@ -589,7 +589,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               {/* Generate Button */}
               <button
                 onClick={handleGeneratePlan}
-                className="w-full py-3 rounded-xl bg-orange-500 text-white font-bold text-sm shadow-[0_4px_14px_rgba(249,115,22,0.35)] hover:bg-orange-600 active:scale-95 transition-all cursor-pointer"
+                className="w-full py-3 rounded-xl bg-[#c6a667] text-[#14120e] font-semibold text-sm hover:bg-[#d0b078] active:scale-95 transition-all cursor-pointer"
               >
                 Generate Plan
               </button>

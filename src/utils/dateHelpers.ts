@@ -10,17 +10,15 @@ export function isValidDate(d: Date): boolean {
   return d instanceof Date && !isNaN(d.getTime());
 }
 
-export function isOverdue(dueDateStr: string, completed: boolean): boolean {
+export function isOverdue(dueDateStr: string, completed: boolean, now: Date = new Date()): boolean {
   if (completed || !dueDateStr) return false;
   const due = new Date(dueDateStr).getTime();
-  const now = Date.now();
-  return due < now;
+  return due < now.getTime();
 }
 
-export function isDueToday(dueDateStr: string): boolean {
+export function isDueToday(dueDateStr: string, now: Date = new Date()): boolean {
   if (!dueDateStr) return false;
   const due = new Date(dueDateStr);
-  const now = new Date();
   return (
     due.getFullYear() === now.getFullYear() &&
     due.getMonth() === now.getMonth() &&
@@ -28,10 +26,9 @@ export function isDueToday(dueDateStr: string): boolean {
   );
 }
 
-export function isDueThisWeek(dueDateStr: string): boolean {
+export function isDueThisWeek(dueDateStr: string, now: Date = new Date()): boolean {
   if (!dueDateStr) return false;
   const due = new Date(dueDateStr);
-  const now = new Date();
   const diffDays = (due.getTime() - now.getTime()) / (1000 * 60 * 60 * 24);
   return diffDays >= 0 && diffDays <= 7;
 }

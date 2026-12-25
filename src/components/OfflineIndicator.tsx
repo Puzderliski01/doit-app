@@ -17,7 +17,7 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({ isOnline, th
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="fixed top-4 left-1/2 -translate-x-1/2 z-50"
+          className="fixed top-[calc(var(--statusbar-total)_+_1rem)] left-1/2 -translate-x-1/2 z-50"
         >
           <div className={`flex items-center gap-2 px-4 py-2.5 rounded-full border backdrop-blur-xl shadow-2xl ${
             isLight

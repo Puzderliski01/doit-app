@@ -61,16 +61,16 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
   };
 
   return (
-    <div className={`rounded-xl p-3 border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/10'}`}>
+    <div className={`rounded-xl p-3 border ${isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/5 border-white/10'}`}>
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-blue-400" />
-          <span className={`text-xs font-semibold ${isLight ? 'text-slate-700' : 'text-white/80'}`}>
+          <Clock className="w-4 h-4 text-[#c6a667]" />
+          <span className={`text-xs font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>
             Time Tracking
           </span>
         </div>
         {task.estimatedMinutes && (
-          <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+          <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
             Est: {task.estimatedMinutes}m
           </span>
         )}
@@ -80,8 +80,8 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
       <div className="flex items-center gap-3 mb-3">
         <div className={`flex-1 text-center py-3 rounded-xl font-mono text-2xl font-bold tracking-wider ${
           isRunning
-            ? 'bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-400'
-            : isLight ? 'bg-slate-100 text-slate-700' : 'bg-white/5 text-white/70'
+            ? 'bg-[#c6a667]/12 text-[#c6a667]'
+            : isLight ? 'bg-stone-100 text-stone-700' : 'bg-white/5 text-white/70'
         }`}>
           {isRunning ? formatDuration(elapsed) : formatDuration(totalTime)}
         </div>
@@ -91,8 +91,8 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
             onClick={() => isRunning ? onStopTimer(task.id) : onStartTimer(task.id)}
             className={`p-2.5 rounded-xl transition-all ${
               isRunning
-                ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30'
-                : 'bg-blue-500/20 text-blue-400 hover:bg-blue-500/30'
+                ? 'bg-[#c24b3e]/20 text-[#c24b3e] hover:bg-[#c24b3e]/30'
+                : 'bg-[#c6a667]/15 text-[#c6a667] hover:bg-[#c6a667]/25'
             }`}
           >
             {isRunning ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -100,7 +100,7 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
           <button
             onClick={() => setShowAddManual(!showAddManual)}
             className={`p-2.5 rounded-xl transition-all ${
-              isLight ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-white/5 text-white/50 hover:bg-white/10'
+              isLight ? 'bg-stone-100 text-stone-600 hover:bg-stone-200' : 'bg-white/5 text-white/50 hover:bg-white/10'
             }`}
           >
             <Plus className="w-4 h-4" />
@@ -112,14 +112,14 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
       {task.estimatedMinutes && totalTime > 0 && (
         <div className="mb-3">
           <div className="flex items-center justify-between mb-1">
-            <span className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-white/40'}`}>Progress</span>
+            <span className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Progress</span>
             <span className={`text-[10px] font-bold ${
-              totalTime <= task.estimatedMinutes * 60000 ? 'text-emerald-400' : 'text-amber-400'
+              totalTime <= task.estimatedMinutes * 60000 ? 'text-[#7f9c78]' : 'text-[#c6a667]'
             }`}>
               {Math.round((totalTime / (task.estimatedMinutes * 60000)) * 100)}%
             </span>
           </div>
-          <div className={`h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-slate-100' : 'bg-white/5'}`}>
+          <div className={`h-1.5 rounded-full overflow-hidden ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
             <div
               className="h-full rounded-full transition-all"
               style={{
@@ -133,7 +133,7 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
 
       {/* Manual Entry Form */}
       {showAddManual && (
-        <div className={`p-3 rounded-xl mb-3 space-y-2 ${isLight ? 'bg-white border border-slate-200' : 'bg-[#1a1a1f] border border-white/10'}`}>
+        <div className={`p-3 rounded-xl mb-3 space-y-2 ${isLight ? 'bg-white border border-stone-200' : 'bg-[#1a1a1f] border border-white/10'}`}>
           <input
             type="number"
             value={manualMinutes}
@@ -143,8 +143,8 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
             max="480"
             className={`w-full rounded-lg px-3 py-1.5 text-xs focus:outline-none ${
               isLight
-                ? 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-blue-400'
-                : 'bg-white/5 border border-white/10 text-white focus:border-blue-500'
+                ? 'bg-stone-50 border border-stone-200 text-stone-900 focus:border-[#c6a667]'
+                : 'bg-white/5 border border-white/10 text-white focus:border-[#c6a667]'
             }`}
           />
           <input
@@ -154,22 +154,22 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
             placeholder="Note (optional)"
             className={`w-full rounded-lg px-3 py-1.5 text-xs focus:outline-none ${
               isLight
-                ? 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-blue-400'
-                : 'bg-white/5 border border-white/10 text-white focus:border-blue-500'
+                ? 'bg-stone-50 border border-stone-200 text-stone-900 focus:border-[#c6a667]'
+                : 'bg-white/5 border border-white/10 text-white focus:border-[#c6a667]'
             }`}
           />
           <div className="flex gap-2">
             <button
               onClick={() => setShowAddManual(false)}
               className={`flex-1 py-1.5 rounded-lg text-[10px] font-medium ${
-                isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/5 text-white/50'
+                isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/5 text-white/50'
               }`}
             >
               Cancel
             </button>
             <button
               onClick={handleAddManual}
-              className="flex-1 py-1.5 rounded-lg text-[10px] font-bold bg-blue-500 text-white"
+              className="flex-1 py-1.5 rounded-lg text-[10px] font-bold bg-[#c6a667] text-[#14120e]"
             >
               Add Time
             </button>
@@ -186,18 +186,18 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
               className={`flex items-center justify-between p-2 rounded-lg ${isLight ? 'bg-white' : 'bg-white/[0.03]'}`}
             >
               <div className="flex items-center gap-2">
-                <span className={`text-[10px] font-bold ${isLight ? 'text-slate-700' : 'text-white/70'}`}>
+                <span className={`text-[10px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                   {formatDuration(entry.durationMs)}
                 </span>
                 {entry.note && (
-                  <span className={`text-[10px] ${isLight ? 'text-slate-400' : 'text-white/30'}`}>
+                  <span className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
                     {entry.note}
                   </span>
                 )}
               </div>
               <button
                 onClick={() => onDeleteTimeEntry(task.id, entry.id)}
-                className={`p-1 rounded ${isLight ? 'text-slate-300 hover:text-red-500' : 'text-white/20 hover:text-red-400'}`}
+                className={`p-1 rounded ${isLight ? 'text-stone-300 hover:text-[#c24b3e]' : 'text-white/20 hover:text-[#c24b3e]'}`}
               >
                 <Trash2 className="w-3 h-3" />
               </button>

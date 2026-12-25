@@ -2,14 +2,32 @@ import { Category, Task, FitnessEntry } from '../types';
 import { formatISODateInput } from './dateHelpers';
 
 export const INITIAL_CATEGORIES: Category[] = [
-  { id: 'cat-work', name: 'Work', color: '#f59e0b', iconName: 'Briefcase', description: 'Job tasks, meetings, deadlines' },
-  { id: 'cat-personal', name: 'Personal', color: '#ec4899', iconName: 'User', description: 'Life admin, errands, personal goals' },
-  { id: 'cat-health', name: 'Health', color: '#10b981', iconName: 'HeartPulse', description: 'Fitness, nutrition, mental health' },
-  { id: 'cat-finance', name: 'Finance', color: '#38bdf8', iconName: 'Coins', description: 'Budget, bills, investments' },
-  { id: 'cat-shopping', name: 'Shopping', color: '#8b5cf6', iconName: 'ShoppingCart', description: 'Groceries, purchases, orders' },
-  { id: 'cat-learning', name: 'Learning', color: '#f97316', iconName: 'BookOpen', description: 'Courses, reading, skill development' },
-  { id: 'cat-projects', name: 'Projects', color: '#06b6d4', iconName: 'Folder', description: 'Side projects, home improvements' },
+  { id: 'cat-work', name: 'Work', color: '#c67a2e', iconName: 'Briefcase', description: 'Job tasks, meetings, deadlines' },
+  { id: 'cat-personal', name: 'Personal', color: '#a56a8c', iconName: 'User', description: 'Life admin, errands, personal goals' },
+  { id: 'cat-health', name: 'Health', color: '#7f9c78', iconName: 'HeartPulse', description: 'Fitness, nutrition, mental health' },
+  { id: 'cat-finance', name: 'Finance', color: '#6e8ca0', iconName: 'Coins', description: 'Budget, bills, investments' },
+  { id: 'cat-shopping', name: 'Shopping', color: '#7d7296', iconName: 'ShoppingCart', description: 'Groceries, purchases, orders' },
+  { id: 'cat-learning', name: 'Learning', color: '#b3563e', iconName: 'BookOpen', description: 'Courses, reading, skill development' },
+  { id: 'cat-projects', name: 'Projects', color: '#58848c', iconName: 'Folder', description: 'Side projects, home improvements' },
 ];
+
+// Migrates legacy bright palette colors to the muted design palette
+const LEGACY_COLOR_MAP: Record<string, string> = {
+  '#f59e0b': '#c67a2e',
+  '#ec4899': '#a56a8c',
+  '#10b981': '#7f9c78',
+  '#38bdf8': '#6e8ca0',
+  '#8b5cf6': '#7d7296',
+  '#f97316': '#b3563e',
+  '#06b6d4': '#58848c',
+  '#ef4444': '#c24b3e',
+  '#84cc16': '#5f7c58',
+  '#6366f1': '#6a6fa8',
+};
+
+function migrateCategoryColors(cats: Category[]): Category[] {
+  return cats.map(c => (c.color && LEGACY_COLOR_MAP[c.color] ? { ...c, color: LEGACY_COLOR_MAP[c.color] } : c));
+}
 
 export function getInitialTasks(): Task[] {
   const now = new Date();
@@ -188,7 +206,7 @@ export const storage = {
       if (!data) {
         return INITIAL_CATEGORIES;
       }
-      return JSON.parse(data);
+      return migrateCategoryColors(JSON.parse(data));
     } catch {
       return INITIAL_CATEGORIES;
     }
@@ -241,6 +259,7 @@ export const storage = {
     }
   },
 
+  /** @deprecated Fitness se sada čuva u IndexedDB (`core/localData`); ostaje za backward compat/migraciju. */
   saveFitnessEntries(entries: FitnessEntry[], userId?: string) {
     try {
       const key = userId ? `doit_fitness_entries_${userId}` : 'doit_fitness_entries';
@@ -250,6 +269,7 @@ export const storage = {
     }
   },
 
+  /** @deprecated Vidi `saveFitnessEntries` — koristi `core/localData.loadFitnessEntries`. */
   getFitnessEntries(userId?: string): FitnessEntry[] {
     try {
       const key = userId ? `doit_fitness_entries_${userId}` : 'doit_fitness_entries';
