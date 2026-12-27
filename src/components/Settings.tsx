@@ -10,6 +10,8 @@ import {
   Smartphone, Globe, Database, RefreshCw, AlertTriangle, Check, Send, Upload, Users, Calendar
 } from 'lucide-react';
 import { haptic } from '../utils/haptics';
+import { isNativeRemindersSupported } from '../utils/nativeNotifications';
+import { NativeReminderSettings } from './NativeReminderSettings';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface SettingsProps {
@@ -320,6 +322,7 @@ export const Settings: React.FC<SettingsProps> = ({
           enabled={pushEnabled}
           onToggle={togglePush}
         />
+        {isNativeRemindersSupported() && <NativeReminderSettings isLight={isLight} />}
         <div>
           <p className={`text-xs font-semibold mb-1 ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{t('settings.reminderEmail')}</p>
           <input

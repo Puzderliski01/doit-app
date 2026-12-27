@@ -20,6 +20,7 @@ import { setLanguage } from './i18n';
 import { startBackgroundPoller, stopBackgroundPoller } from './utils/backgroundNotifier';
 import { useAppNotifications } from './features/notifications/useAppNotifications';
 import { useHouseNotifications } from './features/notifications/useHouseNotifications';
+import { useNativeReminders } from './features/notifications/useNativeReminders';
 import { useSettings } from './features/settings/useSettings';
 import { eventBus } from './core/eventBus';
 import { useTasks } from './features/tasks/useTasks';
@@ -270,6 +271,21 @@ export default function App() {
 
   // House događaji (tvoj red, pasus, "u marketu") → app notifikacije
   useHouseNotifications(triggerAppNotification);
+
+  // Native podsetnici (Capacitor Local Notifications): rokovi zadataka + kućne smene
+  useNativeReminders({
+    tasks,
+    onOpenTask: (taskId) => {
+      const target = tasks.find((t) => t.id === taskId);
+      if (target) {
+        setEditingTask(target);
+        setIsTaskModalOpen(true);
+      } else {
+        setCurrentView('tasks');
+      }
+    },
+    onOpenHouse: () => setCurrentView('house'),
+  });
 
   // Firestore sync: subscriptions, migracije, polling, localStorage cache
   useFirestoreSync({
