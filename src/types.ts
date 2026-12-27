@@ -46,6 +46,10 @@ export interface Task {
   groupName?: string;
   groupColor?: string;
   createdByName?: string;
+  // House shift bridge (optional, virtual tasks — ne upisuju se u tasks)
+  houseTaskId?: string;
+  houseShiftKey?: string;
+  houseAssignee?: string;
 }
 
 export interface TimeEntry {
@@ -246,6 +250,7 @@ export interface UserProfile {
   displayName?: string;
   showGroupTasksOnHome?: boolean;
   showGroupTasksInList?: boolean;
+  showHouseTasksInList?: boolean;
 }
 
 // Personal Trainer Types

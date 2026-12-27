@@ -247,6 +247,7 @@ export const DEFAULT_USER_PROFILE: UserProfile = {
   leaderboardPublic: false,
   showGroupTasksOnHome: true,
   showGroupTasksInList: true,
+  showHouseTasksInList: true,
 };
 
 export const MUSCLE_GROUP_LABELS: Record<MuscleGroup, string> = {

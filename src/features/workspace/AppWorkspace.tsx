@@ -188,6 +188,7 @@ export function AppWorkspace({
     pendingCount,
     overdueCount,
     todayCount,
+    houseTaskCount,
   } = taskFilters;
 
   const {
@@ -311,6 +312,9 @@ export function AppWorkspace({
             userGroups={userGroups}
             selectedGroup={selectedGroup}
             setSelectedGroup={setSelectedGroup}
+            showHouseTasks={userProfile.showHouseTasksInList !== false}
+            onToggleHouseTasks={() => setUserProfile(prev => ({ ...prev, showHouseTasksInList: prev.showHouseTasksInList === false }))}
+            houseTaskCount={houseTaskCount}
           />
         </Suspense>
       )}
@@ -431,6 +435,9 @@ export function AppWorkspace({
             userGroups={userGroups}
             selectedGroup={selectedGroup}
             setSelectedGroup={setSelectedGroup}
+            showHouseTasks={userProfile.showHouseTasksInList !== false}
+            onToggleHouseTasks={() => setUserProfile(prev => ({ ...prev, showHouseTasksInList: prev.showHouseTasksInList === false }))}
+            houseTaskCount={houseTaskCount}
           />
         </Suspense>
       )}

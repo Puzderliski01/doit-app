@@ -1,5 +1,16 @@
 # DoIT — dnevnik
 
+## 27.12.2026 — Faza 2 / 1: Zadaci ↔ Kuća ✅
+- **`src/house/taskBridge.ts`** (novo, čista logika) — `houseTaskId(taskId, key)` → `house:<taskId>:<key>`, `isHouseTask`, `houseTasksForDay(s, date = today())`: današnje smene iz `assignmentsOn` (preskače `skipped` i `assigneeId == null`) → virtualni `Task` (`title` = naziv zadatka, `description` = `<emoji> <ime>` + ` · <time>`, `dueDate` = `yyyy-mm-ddT<time|23:59>`, `completed`/`completedAt` iz `shifts`, `priority: 'medium'`, `tags: ['kuća']`, `isImportant` kad je smena moja, markere `houseTaskId`/`houseShiftKey`/`houseAssignee`). Virtualni zadaci se ne upisuju u `tasks`/Firestore.
+- **`src/types.ts`** — `Task` dobio opcione `houseTaskId?`, `houseShiftKey?`, `houseAssignee?`; `UserProfile.showHouseTasksInList?`. **`src/utils/fitness.ts`** — default `true`.
+- **`src/features/tasks/useTaskFilters.ts`** — opcija `houseTasks`; `mergedTasks`/`homeTasks` spajaju kućne smene kad `showHouseTasksInList !== false` (nezavisno od group toggle-a); vraća `houseTaskCount`.
+- **`src/features/tasks/useTasks.ts`** — opcija `onToggleHouseTask`; `handleToggleComplete` za `houseTaskId` delegira u House store; `handleBulkComplete` traži task i u `filteredTasks`; `handleBulkDelete` preskače virtualne kućne; `Select All` preskače kućne.
+- **`src/App.tsx`** — iz `useHouse()` uzima `s`, `completeShift`, `uncompleteShift`; `houseTasks` memo (`houseTasksForDay(s)`), `handleToggleHouseTask` (completed → `uncompleteShift`, inače `completeShift`), prosleđuje `houseTasks` filterima i handler `useTasks`-u.
+- **`src/components/TaskCard.tsx`** — za kućne: zeleni `#7f9c78` badge „Kuća" (Home ikona), bez star/menu tastera i inline akcija, prioritet neklikabilan, swipe-delete onemogućen (swipe-complete radi), bulk checkbox sakriven.
+- **`src/features/tasks/TasksView.tsx` + `AppWorkspace.tsx`** — chip „Kućne" sa brojem u redu filtera (uključuje/isključuje `showHouseTasksInList` u profilu i čuva se).
+- **Testovi:** `tests/house-task-bridge.test.ts` (+10) → **176/176**; `tsc --noEmit` ✅ · `npm run build` ✅ (12.19s) · browser smoke ✅ (guest „Pranje sudova" u listi sa KUĆA badge-om, checkbox → `shifts` status `done`/`completedBy` pa nazad `open`, chip off → kartica nestaje i `showHouseTasksInList: false` u profilu, reload → perzistira, console bez grešaka).
+- **Sledeće:** Faza 2 / 2 — Zadaci ↔ Fitnes (XP za kućne smene + jedinstveni profil).
+
 ## 27.12.2026 — Kuća ↔ Grupe: kuća kao grupa tipa `house` ✅
 - **`src/groups/houseGroup.ts`** (novo, čista logika bez Firestore-a) — `HOUSE_GROUP_TYPE`/`HOUSE_GROUP_COLOR`/`HOUSE_GROUP_DESCRIPTION`, `emojiForUid`, `isHouseGroup`, `houseGroupMatchesHouse`, `houseMemberToGroupMember`/`houseMembersToGroupMembers` (host → admin, member → member, čuva email/photoURL/joinedAt po uid-u), `groupMemberToHouseMember`, `buildHouseGroupDoc`, `houseStateToGroupInput`, `houseGroupNeedsSync`.
 - **`src/house/cloud.ts`** — `houses/{houseId}` ostaje izvor istine; ogledalo `groups/{houseId}` (`type: 'house'`, `houseId`) se sinhronizuje kroz `syncHouseGroupDoc`/`mirrorHouseGroup` na create/join/leave/push/discovery; brisanje kuće briše i group dokument + njegove taskove (`writeBatch`); `emojiFor` zamenjen deljenim `emojiForUid`.

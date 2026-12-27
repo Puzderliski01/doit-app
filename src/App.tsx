@@ -3,7 +3,7 @@
  * Ultra-luxurious, high-performance task management application.
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   Task,
   Category,
@@ -46,6 +46,7 @@ import {
 import { getLocalAuthSession } from './firebase';
 
 import { useHouse } from './house/store';
+import { houseTasksForDay } from './house/taskBridge';
 
 export default function App() {
   // Authentication State (currentUser/authLoading/authReady dolaze iz useAuthSession)
@@ -159,7 +160,12 @@ export default function App() {
   }, [currentUser?.uid]);
 
   // House (Kuća) cloud identitet — poveži kuću sa nalogom posle authReady
-  const { setIdentity: setHouseIdentity } = useHouse();
+  const {
+    s: houseState,
+    completeShift,
+    uncompleteShift,
+    setIdentity: setHouseIdentity,
+  } = useHouse();
   useEffect(() => {
     if (!authReady) return;
     if (currentUser && !(currentUser as AuthUser).isGuest && !(currentUser as AuthUser).isLocal) {
@@ -287,6 +293,14 @@ export default function App() {
     pendingFitnessDeletesRef,
   });
 
+  // Kućne smene danas kao virtualni zadaci u glavnoj listi (Faza 2: Zadaci ↔ Kuća)
+  const houseTasks = useMemo(() => houseTasksForDay(houseState), [houseState]);
+  const handleToggleHouseTask = useCallback((task: Task) => {
+    if (!task.houseTaskId || !task.houseShiftKey) return;
+    if (task.completed) uncompleteShift(task.houseTaskId, task.houseShiftKey);
+    else completeShift(task.houseTaskId, task.houseShiftKey);
+  }, [completeShift, uncompleteShift]);
+
   // Task filteri, pretraga, bulk/shortcuts stanje i izvedeni memo-i (useTaskFilters)
   const taskFilters = useTaskFilters({
     tasks,
@@ -294,6 +308,7 @@ export default function App() {
     userGroups,
     userProfile,
     categories,
+    houseTasks,
   });
   const {
     sortOrder, setSortOrder,
@@ -341,6 +356,7 @@ export default function App() {
     setBulkMode,
     selectedTasks,
     setSelectedTasks,
+    onToggleHouseTask: handleToggleHouseTask,
   });
 
   // Fitness: trening upis/brisanje (local + Firestore sync), onboarding, odabir vežbe

@@ -16,6 +16,7 @@ import {
   Sparkles,
   ListTodo,
   Star,
+  Home,
 } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -80,6 +81,8 @@ export const TaskCard: React.FC<TaskCardProps> = ({
   const overdue = isOverdue(task.dueDate, task.completed);
   const isLight = theme === 'light';
   const ps = PRIORITY_STYLES[task.priority];
+  // Virtualna kućna smena: badge "Kuća", bez editorial akcija (edit/delete/priority/star)
+  const isHouse = !!task.houseTaskId;
 
   // Swipe handling
   const x = useMotionValue(0);
@@ -101,7 +104,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         });
       } catch {}
       onToggleComplete(task);
-    } else if (info.offset.x < -80) {
+    } else if (info.offset.x < -80 && !isHouse) {
       haptic.deleteAction();
       onDelete(task.id);
     }
@@ -110,7 +113,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
   const handleDrag = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (info.offset.x > 40) setSwipeState('complete');
-    else if (info.offset.x < -40) setSwipeState('delete');
+    else if (info.offset.x < -40 && !isHouse) setSwipeState('delete');
     else setSwipeState('none');
   };
 
@@ -169,13 +172,15 @@ export const TaskCard: React.FC<TaskCardProps> = ({
     >
       {/* Swipe Background Indicators */}
       <div className="absolute inset-0 flex items-center justify-between pointer-events-none">
-        <motion.div
-          style={{ opacity: deleteOpacity, scale: deleteScale }}
-          className="flex items-center gap-2 pl-4"
-        >
-          <Trash2 className="w-5 h-5 text-[#c24b3e]" />
-          <span className="text-xs font-medium text-[#c24b3e]">Delete</span>
-        </motion.div>
+        {!isHouse && (
+          <motion.div
+            style={{ opacity: deleteOpacity, scale: deleteScale }}
+            className="flex items-center gap-2 pl-4"
+          >
+            <Trash2 className="w-5 h-5 text-[#c24b3e]" />
+            <span className="text-xs font-medium text-[#c24b3e]">Delete</span>
+          </motion.div>
+        )}
         <motion.div
           style={{ opacity: completeOpacity, scale: completeScale }}
           className="flex items-center gap-2 pr-4"
@@ -202,7 +207,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         <div className="p-4">
           <div className="flex items-start gap-3.5">
             {/* Checkbox / Bulk Select */}
-            {bulkMode && onSelectToggle ? (
+            {bulkMode && onSelectToggle && !isHouse ? (
               <button
                 onClick={(e) => { e.stopPropagation(); haptic.lightTap(); onSelectToggle(task.id); }}
                 className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 ${
@@ -241,8 +246,21 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                   {task.title}
                 </h3>
 
+                {/* House badge (virtualna smena iz Kuće) */}
+                {isHouse && (
+                  <span
+                    title="Zadatak iz Kuće — klik na krug završava smenu"
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-semibold uppercase tracking-[0.08em] shrink-0 ${
+                      isLight ? 'bg-[#7f9c78]/15 text-[#5f7c58]' : 'bg-[#7f9c78]/15 text-[#7f9c78]'
+                    }`}
+                  >
+                    <Home className="w-2.5 h-2.5" />
+                    Kuća
+                  </span>
+                )}
+
                 {/* Importance Star */}
-                {onToggleImportant && (
+                {onToggleImportant && !isHouse && (
                   <button
                     onClick={(e) => { e.stopPropagation(); haptic.lightTap(); onToggleImportant(task.id); }}
                     className={`min-w-[24px] min-h-[24px] flex items-center justify-center rounded-md transition-all cursor-pointer shrink-0 ${
@@ -256,16 +274,18 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 )}
 
                 {/* Action Button */}
-                <button
-                  onClick={() => { haptic.lightTap(); setShowMenu(!showMenu); }}
-                  className={`min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md transition-all cursor-pointer shrink-0 ${
-                    showMenu
-                      ? 'bg-[#c6a667]/10 text-[#c6a667]'
-                      : isLight ? 'text-gray-300 hover:text-gray-500 hover:bg-gray-50' : 'text-white/20 hover:text-white/60 hover:bg-white/[0.05]'
-                  }`}
-                >
-                  {showMenu ? <X className="w-3.5 h-3.5" /> : <MoreVertical className="w-3.5 h-3.5" />}
-                </button>
+                {!isHouse && (
+                  <button
+                    onClick={() => { haptic.lightTap(); setShowMenu(!showMenu); }}
+                    className={`min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md transition-all cursor-pointer shrink-0 ${
+                      showMenu
+                        ? 'bg-[#c6a667]/10 text-[#c6a667]'
+                        : isLight ? 'text-gray-300 hover:text-gray-500 hover:bg-gray-50' : 'text-white/20 hover:text-white/60 hover:bg-white/[0.05]'
+                    }`}
+                  >
+                    {showMenu ? <X className="w-3.5 h-3.5" /> : <MoreVertical className="w-3.5 h-3.5" />}
+                  </button>
+                )}
               </div>
 
               {/* Description */}
@@ -277,15 +297,22 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
               {/* Metadata */}
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                {/* Priority (clickable to cycle) */}
-                <button
-                  onClick={handlePriorityCycle}
-                  title="Click to change priority"
-                  className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] transition-opacity cursor-pointer hover:opacity-70 ${isLight ? ps.lightLabel : ps.label}`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${ps.dot}`} />
-                  {task.priority}
-                </button>
+                {/* Priority (clickable to cycle; kućne smene fiksne) */}
+                {isHouse ? (
+                  <span className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] ${isLight ? ps.lightLabel : ps.label}`}>
+                    <span className={`w-1.5 h-1.5 rounded-full ${ps.dot}`} />
+                    {task.priority}
+                  </span>
+                ) : (
+                  <button
+                    onClick={handlePriorityCycle}
+                    title="Click to change priority"
+                    className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] transition-opacity cursor-pointer hover:opacity-70 ${isLight ? ps.lightLabel : ps.label}`}
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full ${ps.dot}`} />
+                    {task.priority}
+                  </button>
+                )}
 
                 {/* Category */}
                 {category && (
@@ -408,7 +435,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
           {/* Inline Action Bar */}
           <AnimatePresence>
-            {showMenu && (
+            {showMenu && !isHouse && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}

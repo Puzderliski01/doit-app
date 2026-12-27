@@ -43,6 +43,8 @@ export interface UseTasksOptions {
   setBulkMode: Dispatch<SetStateAction<boolean>>;
   selectedTasks: Set<string>;
   setSelectedTasks: Dispatch<SetStateAction<Set<string>>>;
+  /** Kućne virtualne smene: toggle ide u House store, ne u task CRUD/Firestore. */
+  onToggleHouseTask?: (task: Task) => void;
 }
 
 export function useTasks({
@@ -64,8 +66,14 @@ export function useTasks({
   setBulkMode,
   selectedTasks,
   setSelectedTasks,
+  onToggleHouseTask,
 }: UseTasksOptions) {
   const handleToggleComplete = (task: Task) => {
+    if (task.houseTaskId) {
+      onToggleHouseTask?.(task);
+      return;
+    }
+
     const isNowCompleted = !task.completed;
     let updatedTask: Task;
 
@@ -217,17 +225,19 @@ export function useTasks({
     });
   };
 
+  const selectableFiltered = filteredTasks.filter(t => !t.houseTaskId);
+
   const handleSelectAll = () => {
-    if (selectedTasks.size === filteredTasks.length) {
+    if (selectedTasks.size === selectableFiltered.length) {
       setSelectedTasks(new Set());
     } else {
-      setSelectedTasks(new Set(filteredTasks.map(t => t.id)));
+      setSelectedTasks(new Set(selectableFiltered.map(t => t.id)));
     }
   };
 
   const handleBulkComplete = () => {
     selectedTasks.forEach(id => {
-      const task = tasks.find(t => t.id === id);
+      const task = filteredTasks.find(t => t.id === id) ?? tasks.find(t => t.id === id);
       if (task && !task.completed) handleToggleComplete(task);
     });
     setSelectedTasks(new Set());
@@ -235,7 +245,11 @@ export function useTasks({
   };
 
   const handleBulkDelete = () => {
-    selectedTasks.forEach(id => handleDeleteTask(id));
+    selectedTasks.forEach(id => {
+      // Virtualne kućne smene ne brišu se iz tasks — samo preskoči.
+      if (filteredTasks.some(t => t.id === id && t.houseTaskId)) return;
+      handleDeleteTask(id);
+    });
     setSelectedTasks(new Set());
     setBulkMode(false);
   };

@@ -114,6 +114,10 @@ export interface TasksViewProps {
   userGroups: Group[];
   selectedGroup: Group | null;
   setSelectedGroup: (group: Group | null) => void;
+  /** Prikaz kućnih smena u glavnoj listi (toggle "Kućne") */
+  showHouseTasks?: boolean;
+  onToggleHouseTasks?: () => void;
+  houseTaskCount?: number;
 }
 
 export function TasksView({
@@ -143,6 +147,9 @@ export function TasksView({
   userGroups,
   selectedGroup,
   setSelectedGroup,
+  showHouseTasks = true,
+  onToggleHouseTasks,
+  houseTaskCount = 0,
 }: TasksViewProps) {
   const {
     searchQuery, setSearchQuery,
@@ -335,6 +342,18 @@ export function TasksView({
                   <span className={`text-[10px] ${statusFilter === item.id ? 'opacity-70' : 'opacity-50'}`}>{item.count}</span>
                 </button>
               ))}
+
+              {onToggleHouseTasks && (
+                <button
+                  onClick={() => { haptic.lightTap(); onToggleHouseTasks(); }}
+                  title={showHouseTasks ? 'Sakrij kućne smene iz liste' : 'Prikaži kućne smene u listi'}
+                  className={`chip ${isLight ? 'chip-light' : 'chip-dark'} ${showHouseTasks ? 'active' : 'opacity-60'}`}
+                >
+                  <Home className="w-3 h-3" />
+                  Kućne
+                  <span className={`text-[10px] ${showHouseTasks ? 'opacity-70' : 'opacity-50'}`}>{houseTaskCount}</span>
+                </button>
+              )}
 
               <div className="w-px h-4 bg-gray-200 dark:bg-white/10 mx-1" />
 

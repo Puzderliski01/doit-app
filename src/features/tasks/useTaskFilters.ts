@@ -5,7 +5,7 @@
  * izdvojeni iz App.tsx:
  *  - state: searchQuery, statusFilter, priorityFilter, categoryFilter, sortBy,
  *    sortOrder, recurringBanner, bulkMode, selectedTasks, groupBy, showShortcuts
- *  - mergedTasks (lični + group taskovi kad je uključeno), homeTasks (za brojače),
+ *  - mergedTasks (lični + group taskovi + kućne smene kad je uključeno), homeTasks (za brojače),
  *    filteredTasks (search/priority/category/status + sort), groupedTasks,
  *    categoriesMap, pendingCount/overdueCount/todayCount
  */
@@ -28,6 +28,8 @@ export interface UseTaskFiltersOptions {
   userGroups: Group[];
   userProfile: UserProfile;
   categories: Category[];
+  /** Virtualni kućni zadaci (današnje smene) — prikazuju se kad `showHouseTasksInList !== false`. */
+  houseTasks?: Task[];
 }
 
 function groupTaskToTask(gt: GroupTask, userGroups: Group[]): Task {
@@ -65,6 +67,7 @@ export function useTaskFilters({
   userGroups,
   userProfile,
   categories,
+  houseTasks = [],
 }: UseTaskFiltersOptions) {
   // Filters and Search State
   const [searchQuery, setSearchQuery] = useState('');
@@ -81,19 +84,25 @@ export function useTaskFilters({
   const [groupBy, setGroupBy] = useState<'date' | 'priority' | 'category' | 'none'>('date');
   const [showShortcuts, setShowShortcuts] = useState(false);
 
-  // Merge group tasks into personal tasks when the user has the setting enabled
+  // Merge group tasks + virtual house shifts when the matching setting is enabled
   const mergedTasks = useMemo(() => {
-    const showInList = userProfile.showGroupTasksInList !== false;
-    if (!showInList || allGroupTasks.length === 0) return tasks;
-    return [...tasks, ...allGroupTasks.map(gt => groupTaskToTask(gt, userGroups))];
-  }, [tasks, allGroupTasks, userProfile.showGroupTasksInList, userGroups]);
+    const showGroups = userProfile.showGroupTasksInList !== false;
+    const showHouse = userProfile.showHouseTasksInList !== false;
+    const groupTasks = showGroups ? allGroupTasks.map(gt => groupTaskToTask(gt, userGroups)) : [];
+    const house = showHouse ? houseTasks : [];
+    if (groupTasks.length === 0 && house.length === 0) return tasks;
+    return [...tasks, ...groupTasks, ...house];
+  }, [tasks, allGroupTasks, userProfile.showGroupTasksInList, userProfile.showHouseTasksInList, userGroups, houseTasks]);
 
-  // Home tasks: merged for home screen when enabled
+  // Home tasks: merged for home screen when enabled (house shifts follow the list toggle)
   const homeTasks = useMemo(() => {
-    const showOnHome = userProfile.showGroupTasksOnHome !== false;
-    if (!showOnHome || allGroupTasks.length === 0) return tasks;
-    return [...tasks, ...allGroupTasks.map(gt => groupTaskToTask(gt, userGroups))];
-  }, [tasks, allGroupTasks, userProfile.showGroupTasksOnHome, userGroups]);
+    const showGroups = userProfile.showGroupTasksOnHome !== false;
+    const showHouse = userProfile.showHouseTasksInList !== false;
+    const groupTasks = showGroups ? allGroupTasks.map(gt => groupTaskToTask(gt, userGroups)) : [];
+    const house = showHouse ? houseTasks : [];
+    if (groupTasks.length === 0 && house.length === 0) return tasks;
+    return [...tasks, ...groupTasks, ...house];
+  }, [tasks, allGroupTasks, userProfile.showGroupTasksOnHome, userProfile.showHouseTasksInList, userGroups, houseTasks]);
 
   // Filtered & Sorted Tasks
   const filteredTasks = useMemo(() => {
@@ -170,5 +179,6 @@ export function useTaskFilters({
     pendingCount,
     overdueCount,
     todayCount,
+    houseTaskCount: houseTasks.length,
   };
 }

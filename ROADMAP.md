@@ -30,7 +30,7 @@
 
 DoIT moduli su sada ostrva. Vrednost dolazi iz spajanja.
 
-- **Zadaci ↔ Kuća** — kućni zadatak se pojavljuje i na glavnom Tasks timeline-u (toggle "prikaži kućne")
+- ~~**Zadaci ↔ Kuća**~~ ✅ (27.12.2026) — kućne smene se pojavljuju u glavnoj listi kao virtualni zadaci (`src/house/taskBridge.ts`: `houseTasksForDay`, `isHouseTask`, `houseTaskId`; `house:<taskId>:<key>`), badge „Kuća" u `TaskCard` (bez edit/delete/priority/star akcija, swipe-delete onemogućen), čekiranje rutuje u `completeShift`/`uncompleteShift` preko `useTasks.onToggleHouseTask`, bulk complete radi za kućne a bulk delete ih preskače, chip „Kućne" u `TasksView` (profil `showHouseTasksInList`, default `true`). Testovi: `tests/house-task-bridge.test.ts` (+10) → **176/176**; `tsc --noEmit` ✅ · `npm run build` ✅ (12.19s) · browser smoke ✅ (toggle, checkbox → shift done/open, reload perzistencija, bez console grešaka).
 - **Zadaci ↔ Fitnes** — "Usisavanje" donosi XP; kućni bodovi i fitnes XP u jedinstvenom profilu
 - **Ishrana ↔ Lista** — meal plan automatski generiše stavke liste za kupovinu ("za ponedeljak treba: jaja, spanać...")
 - **Kalendar** — svi izvori (lični zadaci, smene kuće, workout-i) na jednoj vremenskoj liniji
