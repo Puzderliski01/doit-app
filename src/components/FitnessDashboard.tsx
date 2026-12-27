@@ -65,16 +65,20 @@ import {
   Heart,
   Hash,
   Trash2,
+  Home,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { haptic } from '../utils/haptics';
+import { EMPTY_HOUSE_XP_SUMMARY, unifiedProfile, withHouseXP, type HouseXPSummary } from '../house/xpBridge';
 
 interface FitnessDashboardProps {
   theme: 'dark' | 'light';
   stats: FitnessStats;
   userProfile: UserProfile;
   entries: FitnessEntry[];
+  /** Kućni XP/bodovi — ulaze u ukupan XP i rang (Faza 2: Zadaci ↔ Fitnes) */
+  houseSummary?: HouseXPSummary;
   onOpenLogModal: () => void;
   onSelectExercise: (exerciseId: string) => void;
   onDeleteEntry?: (entryId: string) => void;
@@ -102,6 +106,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
   stats,
   userProfile,
   entries,
+  houseSummary = EMPTY_HOUSE_XP_SUMMARY,
   onOpenLogModal,
   onSelectExercise,
   onDeleteEntry,
@@ -120,8 +125,11 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
     ...stats,
     muscleRanks: stats.muscleRanks || {} as Record<MuscleGroup, { xp: number; rank: Rank }>,
   };
-  const rankInfo = getRankInfo(safeStats.rank);
-  const progress = getProgressToNextRank(safeStats.xp);
+  // Jedinstveni profil: XP iz treninga + XP iz kućnih smena (Faza 2: Zadaci ↔ Fitnes)
+  const unified = unifiedProfile(safeStats, houseSummary);
+  const effectiveStats = withHouseXP(safeStats, houseSummary.xp);
+  const rankInfo = getRankInfo(unified.rank);
+  const progress = unified.progress;
   const muscleStats = getMuscleGroupStats(safeStats);
   const weeklyData = getWeeklyVolumeData(safeStats);
 
@@ -141,7 +149,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
 
   // Computed data for new features
   const heatmapData = getWorkoutHeatmapData(entries);
-  const unlockedAchievements = getUnlockedAchievements(safeStats);
+  const unlockedAchievements = getUnlockedAchievements(effectiveStats);
   const lockedAchievements = ACHIEVEMENTS.filter(a => !unlockedAchievements.find(u => u.id === a.id));
   const muscleBalance = getMuscleBalanceScore(safeStats);
   const bestTimes = getBestTimeToTrain(entries);
@@ -188,8 +196,13 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
               <Medal className="w-3.5 h-3.5 shrink-0" style={{ color: rankInfo.color }} />
             </div>
             <p className={`text-sm mt-0.5 ${isLight ? 'text-stone-600' : 'text-white/70'}`}>
-              {stats.xp} XP Total
+              {unified.totalXP} XP Total
             </p>
+            {unified.houseXP > 0 && (
+              <p className={`text-[11px] mt-0.5 ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
+                ⚡ {unified.workoutXP} trening · 🏠 +{unified.houseXP} kuća
+              </p>
+            )}
             {progress.nextRank && (
               <div className="mt-2">
                 <div className={`h-1.5 rounded-full overflow-hidden liquid-glass-subtle`}>
@@ -247,6 +260,52 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
       {/* Tab Content */}
       {activeTab === 'overview' && (
         <div className="space-y-4">
+          {/* Unified Profile: trening + kuća (Faza 2: Zadaci ↔ Fitnes) */}
+          <div className={`rounded-2xl p-4 border liquid-glass-card`}>
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <Home className="w-4 h-4 text-[#7f9c78]" />
+                <h3 className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                  Unified Profile
+                </h3>
+              </div>
+              {unified.houseXP > 0 && (
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#7f9c78]/10 text-[#7f9c78]">
+                  🏠 +{unified.houseXP} XP
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <p className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                  {unified.totalXP}
+                </p>
+                <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Total XP</p>
+                <p className={`text-[9px] mt-0.5 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                  ⚡ {unified.workoutXP} gym · 🏠 {unified.houseXP} home
+                </p>
+              </div>
+              <div>
+                <p className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                  {unified.monthPoints}
+                </p>
+                <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>House points</p>
+                <p className={`text-[9px] mt-0.5 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                  {unified.monthShifts} {unified.monthShifts === 1 ? 'shift' : 'shifts'} this month
+                </p>
+              </div>
+              <div>
+                <p className={`text-lg font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                  {unified.shifts}
+                </p>
+                <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Shifts done</p>
+                <p className={`text-[9px] mt-0.5 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                  +{unified.houseXP} XP total
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* Weekly Goal Ring + Today's Focus */}
           <div className="grid grid-cols-2 gap-3">
             {/* Weekly Goal */}
@@ -1124,9 +1183,9 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
               </h3>
             </div>
             <div className="space-y-1.5">
-              {RANKS.filter(r => r.minXP <= stats.xp + 5000).slice(-8).map((rank, i) => {
-                const isCurrent = rank.rank === safeStats.rank;
-                const isAchieved = stats.xp >= rank.minXP;
+              {RANKS.filter(r => r.minXP <= effectiveStats.xp + 5000).slice(-8).map((rank, i) => {
+                const isCurrent = rank.rank === effectiveStats.rank;
+                const isAchieved = effectiveStats.xp >= rank.minXP;
                 return (
                   <div
                     key={rank.rank}

@@ -1135,6 +1135,9 @@ const KucaTab = ({
             Ovog meseca još niko nije skupio bodove — prvi zadatak je +10.
           </p>
         )}
+        <p className={`mt-2 text-center text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+          Svaka završena smena = 10 bodova + 10 fitnes XP (ukupno u Fitnes profilu).
+        </p>
       </HouseCard>
 
       <div className="space-y-2 pt-2 text-center">

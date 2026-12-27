@@ -8,7 +8,8 @@ import {
   Music, Focus, Repeat, Hash, Smile, Frown, Meh, ThumbsUp, Heart, X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MUSCLE_GROUP_LABELS, MUSCLE_GROUP_ICONS, MUSCLE_GROUP_COLORS, getRankInfo } from '../utils/fitness';
+import { MUSCLE_GROUP_LABELS, MUSCLE_GROUP_ICONS, MUSCLE_GROUP_COLORS, getRankInfo, calculateRank } from '../utils/fitness';
+import { unifiedProfile, EMPTY_HOUSE_XP_SUMMARY, type HouseXPSummary } from '../house/xpBridge';
 import { isOverdue as checkOverdue, isDueToday, isDueThisWeek } from '../utils/dateHelpers';
 
 interface HomeScreenProps {
@@ -18,6 +19,8 @@ interface HomeScreenProps {
   fitnessEntries: FitnessEntry[];
   totalWorkoutsLogged: number;
   userProfile: UserProfile;
+  /** Kućni XP/bodovi — ulaze u ukupan XP i rang (Faza 2: Zadaci ↔ Fitnes) */
+  houseSummary?: HouseXPSummary;
   onSelectWorkout: (id: string) => void;
   onNavigateToView: (view: string, filter?: FilterStatus) => void;
   onNewTask: () => void;
@@ -84,6 +87,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   fitnessEntries,
   totalWorkoutsLogged,
   userProfile,
+  houseSummary = EMPTY_HOUSE_XP_SUMMARY,
   onSelectWorkout,
   onNavigateToView,
   onNewTask,
@@ -282,9 +286,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
 
           {userProfile.fitnessStats && (() => {
-            const rankInfo = getRankInfo(userProfile.fitnessStats.rank);
+            // Ukupan XP = trening + kuća; rang se računa iz zbira (unifiedProfile).
+            const unified = unifiedProfile(userProfile.fitnessStats, houseSummary);
+            const rankInfo = getRankInfo(calculateRank(unified.totalXP));
             return rankInfo ? (
-              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full shrink-0 border ${isLight ? 'bg-white border-black/5' : 'bg-white/[0.03] border-white/[0.06]'}`}>
+              <div
+                title={`${unified.totalXP} XP (${unified.workoutXP} trening + ${unified.houseXP} kuća)`}
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-full shrink-0 border ${isLight ? 'bg-white border-black/5' : 'bg-white/[0.03] border-white/[0.06]'}`}
+              >
                 <span className="text-sm">{rankInfo.icon}</span>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.1em]" style={{ color: rankInfo.color }}>{rankInfo.rank}</span>
               </div>

@@ -11,6 +11,7 @@ import type { DailyNutritionTarget, Exercise, FitnessEntry, MealEntry, UserProfi
 import { t } from '../../i18n';
 import { haptic } from '../../utils/haptics';
 import { ALL_EXERCISES } from '../../utils/fitness';
+import type { HouseXPSummary } from '../../house/xpBridge';
 
 const FitnessDashboard = lazy(() => import('../../components/FitnessDashboard').then(m => ({ default: m.FitnessDashboard })));
 const TrainerDashboard = lazy(() => import('../../components/TrainerDashboard').then(m => ({ default: m.TrainerDashboard })));
@@ -38,6 +39,7 @@ export interface FitnessViewProps {
   onAddMealEntry: (entry: Omit<MealEntry, 'id' | 'createdAt'>) => void;
   onDeleteMealEntry: (id: string) => void;
   onUpdateTarget: (target: DailyNutritionTarget) => void;
+  houseSummary?: HouseXPSummary;
 }
 
 export function FitnessView({
@@ -57,6 +59,7 @@ export function FitnessView({
   onAddMealEntry,
   onDeleteMealEntry,
   onUpdateTarget,
+  houseSummary,
 }: FitnessViewProps) {
   return (
     <div className="space-y-5">
@@ -97,6 +100,7 @@ export function FitnessView({
               stats={userProfile.fitnessStats}
               userProfile={userProfile}
               entries={fitnessEntries}
+              houseSummary={houseSummary}
               onOpenLogModal={onOpenLogModal}
               onSelectExercise={onSelectExercise}
               onDeleteEntry={onDeleteEntry}

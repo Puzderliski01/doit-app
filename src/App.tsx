@@ -47,6 +47,7 @@ import { getLocalAuthSession } from './firebase';
 
 import { useHouse } from './house/store';
 import { houseTasksForDay } from './house/taskBridge';
+import { HOUSE_SHIFT_XP, houseXPSummary } from './house/xpBridge';
 
 export default function App() {
   // Authentication State (currentUser/authLoading/authReady dolaze iz useAuthSession)
@@ -295,11 +296,21 @@ export default function App() {
 
   // Kućne smene danas kao virtualni zadaci u glavnoj listi (Faza 2: Zadaci ↔ Kuća)
   const houseTasks = useMemo(() => houseTasksForDay(houseState), [houseState]);
+  // Kućni XP/bodovi za jedinstveni profil (Faza 2: Zadaci ↔ Fitnes)
+  const houseSummary = useMemo(() => houseXPSummary(houseState), [houseState]);
   const handleToggleHouseTask = useCallback((task: Task) => {
     if (!task.houseTaskId || !task.houseShiftKey) return;
-    if (task.completed) uncompleteShift(task.houseTaskId, task.houseShiftKey);
-    else completeShift(task.houseTaskId, task.houseShiftKey);
-  }, [completeShift, uncompleteShift]);
+    if (task.completed) {
+      uncompleteShift(task.houseTaskId, task.houseShiftKey);
+    } else {
+      completeShift(task.houseTaskId, task.houseShiftKey);
+      triggerAppNotification({
+        type: 'achievement',
+        title: '🏠 Kućna smena završena',
+        message: `+${HOUSE_SHIFT_XP} XP · ${task.title}`,
+      });
+    }
+  }, [completeShift, uncompleteShift, triggerAppNotification]);
 
   // Task filteri, pretraga, bulk/shortcuts stanje i izvedeni memo-i (useTaskFilters)
   const taskFilters = useTaskFilters({
@@ -480,6 +491,7 @@ export default function App() {
       breakdownTaskTitle={breakdownTaskTitle}
       breakdownTaskDesc={breakdownTaskDesc}
       fitnessNav={fitnessNav}
+      houseSummary={houseSummary}
     />
   );
 }

@@ -34,6 +34,7 @@ import type { useAppNotifications } from '../notifications/useAppNotifications';
 import type { useFitness } from '../fitness/useFitness';
 import type { useNutrition } from '../nutrition/useNutrition';
 import type { useSettings } from '../settings/useSettings';
+import type { HouseXPSummary } from '../../house/xpBridge';
 
 const StudyView = lazy(() => import('../study/StudyView').then(m => ({ default: m.StudyView })));
 const TasksView = lazy(() => import('../tasks/TasksView').then(m => ({ default: m.TasksView })));
@@ -107,6 +108,7 @@ export interface AppWorkspaceProps {
   setUserProfile: Dispatch<SetStateAction<UserProfile>>;
   setCategories: Dispatch<SetStateAction<Category[]>>;
   setUserEmail: Dispatch<SetStateAction<string>>;
+  houseSummary: HouseXPSummary;
 }
 
 export function AppWorkspace({
@@ -170,6 +172,7 @@ export function AppWorkspace({
   setUserProfile,
   setCategories,
   setUserEmail,
+  houseSummary,
 }: AppWorkspaceProps) {
   const {
     searchQuery, setSearchQuery,
@@ -233,6 +236,7 @@ export function AppWorkspace({
             fitnessEntries={fitnessEntries}
             totalWorkoutsLogged={fitnessEntries.length}
             userProfile={userProfile}
+            houseSummary={houseSummary}
             onSelectWorkout={(id) => {
               setSelectedWorkoutId(id);
               setShowWorkoutDetail(true);
@@ -452,6 +456,7 @@ export function AppWorkspace({
             fitnessEntries={fitnessEntries}
             mealEntries={mealEntries}
             nutritionTarget={nutritionTarget}
+            houseSummary={houseSummary}
             subView={fitnessSubView}
             setSubView={setFitnessSubView}
             onOpenLogModal={() => setIsExerciseLogModalOpen(true)}
@@ -493,6 +498,7 @@ export function AppWorkspace({
             <Leaderboard
               theme={theme}
               userProfile={userProfile}
+              houseSummary={houseSummary}
             />
           </Suspense>
         </div>

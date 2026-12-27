@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { UserProfile } from '../types';
 import { getRankInfo, RANKS, getProgressToNextRank } from '../utils/fitness';
+import { EMPTY_HOUSE_XP_SUMMARY, withHouseXP, type HouseXPSummary } from '../house/xpBridge';
 import { fetchPublicLeaderboard, LeaderboardUser } from '../firebase';
 import { Trophy, Zap, Target, TrendingUp, Users, Eye, EyeOff, Crown } from 'lucide-react';
 import { haptic } from '../utils/haptics';
@@ -12,6 +13,8 @@ interface LeaderboardProps {
   currentUserUid?: string;
   isGuest?: boolean;
   userPhotoURL?: string | null;
+  /** Kućni XP/bodovi — ulaze u ukupan XP i rang (Faza 2: Zadaci ↔ Fitnes) */
+  houseSummary?: HouseXPSummary;
 }
 
 export const Leaderboard: React.FC<LeaderboardProps> = ({
@@ -21,9 +24,14 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
   currentUserUid,
   isGuest,
   userPhotoURL,
+  houseSummary = EMPTY_HOUSE_XP_SUMMARY,
 }) => {
   const isLight = theme === 'light';
-  const stats = userProfile.fitnessStats;
+  // Ukupan XP = trening + kuća (izvedeno, ne upisuje se u profil)
+  const stats = useMemo(
+    () => withHouseXP(userProfile.fitnessStats, houseSummary.xp),
+    [userProfile.fitnessStats, houseSummary.xp],
+  );
   const rankInfo = getRankInfo(stats.rank);
   const progress = getProgressToNextRank(stats.xp);
   const currentRankIndex = RANKS.findIndex((r) => r.rank === stats.rank);
@@ -134,6 +142,11 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
           <p className={`text-[10px] mt-1.5 ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
             {progress.current} / {progress.needed} XP
           </p>
+          {houseSummary.xp > 0 && (
+            <p className={`text-[10px] mt-0.5 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
+              🏠 +{houseSummary.xp} XP iz kuće · ukupno {stats.xp} XP ({houseSummary.shifts} smena)
+            </p>
+          )}
         </div>
       </div>
 

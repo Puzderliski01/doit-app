@@ -35,6 +35,7 @@ import type { useFitness } from '../fitness/useFitness';
 import type { FitnessScreenNav } from '../fitness/useFitnessScreenNav';
 import type { useNutrition } from '../nutrition/useNutrition';
 import type { useSettings } from '../settings/useSettings';
+import type { HouseXPSummary } from '../../house/xpBridge';
 
 type TaskSubView = 'list' | 'matrix' | 'groups' | 'kanban' | 'calendar' | 'house';
 type FitnessSubView = 'dashboard' | 'trainer' | 'nutrition';
@@ -93,6 +94,7 @@ export interface AppShellProps {
   breakdownTaskTitle: string;
   breakdownTaskDesc: string;
   fitnessNav: FitnessScreenNav;
+  houseSummary: HouseXPSummary;
 }
 
 export function AppShell({
@@ -149,6 +151,7 @@ export function AppShell({
   breakdownTaskTitle,
   breakdownTaskDesc,
   fitnessNav,
+  houseSummary,
 }: AppShellProps) {
   const { theme, isLight, toggleTheme } = settings;
   const { recurringBanner, setRecurringBanner } = taskFilters;
@@ -281,6 +284,7 @@ export function AppShell({
           setUserProfile={setUserProfile}
           setCategories={setCategories}
           setUserEmail={setUserEmail}
+          houseSummary={houseSummary}
         />
       </main>
 
