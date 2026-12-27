@@ -165,6 +165,7 @@ export default function App() {
     s: houseState,
     completeShift,
     uncompleteShift,
+    addListItems,
     setIdentity: setHouseIdentity,
   } = useHouse();
   useEffect(() => {
@@ -311,6 +312,19 @@ export default function App() {
       });
     }
   }, [completeShift, uncompleteShift, triggerAppNotification]);
+
+  // Ishrana ↔ Lista (Faza 2): stavke iz nedeljnog plana / AI plana idu u kućnu listu
+  const handleAddShoppingItems = useCallback((names: string[]) => {
+    if (names.length === 0) return;
+    addListItems(names);
+    triggerAppNotification({
+      type: 'house',
+      title: '🛒 Dodato u listu za kupovinu',
+      message: `${names.length} ${names.length === 1 ? 'stavka' : names.length < 5 ? 'stavke' : 'stavki'}: ${names.join(', ')}`,
+      actionLabel: 'Otvori Kuću',
+      actionType: 'open_house',
+    });
+  }, [addListItems, triggerAppNotification]);
 
   // Task filteri, pretraga, bulk/shortcuts stanje i izvedeni memo-i (useTaskFilters)
   const taskFilters = useTaskFilters({
@@ -492,6 +506,8 @@ export default function App() {
       breakdownTaskDesc={breakdownTaskDesc}
       fitnessNav={fitnessNav}
       houseSummary={houseSummary}
+      houseList={houseState.list}
+      onAddShoppingItems={handleAddShoppingItems}
     />
   );
 }

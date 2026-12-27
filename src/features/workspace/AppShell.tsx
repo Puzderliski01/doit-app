@@ -36,6 +36,7 @@ import type { FitnessScreenNav } from '../fitness/useFitnessScreenNav';
 import type { useNutrition } from '../nutrition/useNutrition';
 import type { useSettings } from '../settings/useSettings';
 import type { HouseXPSummary } from '../../house/xpBridge';
+import type { ShoppingListItem } from '../../house/types';
 
 type TaskSubView = 'list' | 'matrix' | 'groups' | 'kanban' | 'calendar' | 'house';
 type FitnessSubView = 'dashboard' | 'trainer' | 'nutrition';
@@ -95,6 +96,9 @@ export interface AppShellProps {
   breakdownTaskDesc: string;
   fitnessNav: FitnessScreenNav;
   houseSummary: HouseXPSummary;
+  /** Kućna lista za kupovinu — dedupe pri dodavanju iz plana ishrane (Faza 2: Ishrana ↔ Lista) */
+  houseList: ShoppingListItem[];
+  onAddShoppingItems: (names: string[]) => void;
 }
 
 export function AppShell({
@@ -152,6 +156,8 @@ export function AppShell({
   breakdownTaskDesc,
   fitnessNav,
   houseSummary,
+  houseList,
+  onAddShoppingItems,
 }: AppShellProps) {
   const { theme, isLight, toggleTheme } = settings;
   const { recurringBanner, setRecurringBanner } = taskFilters;
@@ -285,6 +291,8 @@ export function AppShell({
           setCategories={setCategories}
           setUserEmail={setUserEmail}
           houseSummary={houseSummary}
+          houseList={houseList}
+          onAddShoppingItems={onAddShoppingItems}
         />
       </main>
 

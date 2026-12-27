@@ -35,6 +35,7 @@ import type { useFitness } from '../fitness/useFitness';
 import type { useNutrition } from '../nutrition/useNutrition';
 import type { useSettings } from '../settings/useSettings';
 import type { HouseXPSummary } from '../../house/xpBridge';
+import type { ShoppingListItem } from '../../house/types';
 
 const StudyView = lazy(() => import('../study/StudyView').then(m => ({ default: m.StudyView })));
 const TasksView = lazy(() => import('../tasks/TasksView').then(m => ({ default: m.TasksView })));
@@ -109,6 +110,8 @@ export interface AppWorkspaceProps {
   setCategories: Dispatch<SetStateAction<Category[]>>;
   setUserEmail: Dispatch<SetStateAction<string>>;
   houseSummary: HouseXPSummary;
+  houseList: ShoppingListItem[];
+  onAddShoppingItems: (names: string[]) => void;
 }
 
 export function AppWorkspace({
@@ -173,6 +176,8 @@ export function AppWorkspace({
   setCategories,
   setUserEmail,
   houseSummary,
+  houseList,
+  onAddShoppingItems,
 }: AppWorkspaceProps) {
   const {
     searchQuery, setSearchQuery,
@@ -217,7 +222,9 @@ export function AppWorkspace({
   const {
     mealEntries,
     nutritionTarget,
+    weekPlan,
     setNutritionTarget,
+    setWeekPlan,
     addMealEntry,
     deleteMealEntry,
   } = nutrition;
@@ -456,6 +463,8 @@ export function AppWorkspace({
             fitnessEntries={fitnessEntries}
             mealEntries={mealEntries}
             nutritionTarget={nutritionTarget}
+            weekPlan={weekPlan}
+            shoppingList={houseList}
             houseSummary={houseSummary}
             subView={fitnessSubView}
             setSubView={setFitnessSubView}
@@ -467,6 +476,8 @@ export function AppWorkspace({
             onAddMealEntry={addMealEntry}
             onDeleteMealEntry={deleteMealEntry}
             onUpdateTarget={setNutritionTarget}
+            onUpdateWeekPlan={setWeekPlan}
+            onAddShoppingItems={onAddShoppingItems}
           />
         </Suspense>
       )}
@@ -479,9 +490,13 @@ export function AppWorkspace({
             isLight={isLight}
             entries={mealEntries}
             dailyTarget={nutritionTarget}
+            weekPlan={weekPlan}
+            shoppingList={houseList}
             onAddEntry={addMealEntry}
             onDeleteEntry={deleteMealEntry}
             onUpdateTarget={setNutritionTarget}
+            onUpdateWeekPlan={setWeekPlan}
+            onAddShoppingItems={onAddShoppingItems}
           />
         </Suspense>
       )}

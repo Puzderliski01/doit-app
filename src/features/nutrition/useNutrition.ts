@@ -1,19 +1,24 @@
 /**
  * DoIT — Features/Nutrition (hook)
  *
- * Nutrition sloj izdvojen iz App.tsx: obroci (mealEntries) + dnevni target
- * (calories/protein/carbs/fat). Perzistencija ide u IndexedDB preko
- * `core/localData` (`doit_meal_entries` / `doit_nutrition_target`), uz
+ * Nutrition sloj izdvojen iz App.tsx: obroci (mealEntries), dnevni target
+ * (calories/protein/carbs/fat) i nedeljni plan ishrane (weekPlan → kućna lista
+ * za kupovinu, Faza 2). Perzistencija ide u IndexedDB preko `core/localData`
+ * (`doit_meal_entries` / `doit_nutrition_target` / `doit_meal_week_plan`), uz
  * automatsku migraciju starih localStorage vrednosti.
  */
 import { useEffect, useRef, useState } from 'react';
 import type { DailyNutritionTarget, MealEntry } from '../../types';
+import type { WeekPlan } from '../../house/shoppingBridge';
+import { normalizeWeekPlan } from '../../house/shoppingBridge';
 import { eventBus } from '../../core/eventBus';
 import {
   loadMealEntries,
   loadNutritionTarget,
+  loadWeekPlan,
   saveMealEntries,
   saveNutritionTarget,
+  saveWeekPlan,
 } from '../../core/localData';
 
 export const DEFAULT_NUTRITION_TARGET: DailyNutritionTarget = {
@@ -26,19 +31,21 @@ export const DEFAULT_NUTRITION_TARGET: DailyNutritionTarget = {
 export function useNutrition() {
   const [mealEntries, setMealEntries] = useState<MealEntry[]>([]);
   const [nutritionTarget, setNutritionTarget] = useState<DailyNutritionTarget>(DEFAULT_NUTRITION_TARGET);
+  const [weekPlan, setWeekPlan] = useState<WeekPlan>({});
   const hydratedRef = useRef(false);
 
-  const applyLoaded = (meals: MealEntry[], target: DailyNutritionTarget | null) => {
+  const applyLoaded = (meals: MealEntry[], target: DailyNutritionTarget | null, plan: WeekPlan | null) => {
     setMealEntries(meals);
     setNutritionTarget(target ?? DEFAULT_NUTRITION_TARGET);
+    setWeekPlan(normalizeWeekPlan(plan ?? {}));
   };
 
   useEffect(() => {
     let alive = true;
     const load = () => {
-      void Promise.all([loadMealEntries(), loadNutritionTarget()]).then(([meals, target]) => {
+      void Promise.all([loadMealEntries(), loadNutritionTarget(), loadWeekPlan()]).then(([meals, target, plan]) => {
         if (!alive) return;
-        applyLoaded(meals, target);
+        applyLoaded(meals, target, plan);
         hydratedRef.current = true;
       });
     };
@@ -63,6 +70,11 @@ export function useNutrition() {
     void saveNutritionTarget(nutritionTarget);
   }, [nutritionTarget]);
 
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    void saveWeekPlan(weekPlan);
+  }, [weekPlan]);
+
   const addMealEntry = (entry: Omit<MealEntry, 'id' | 'createdAt'>) => {
     setMealEntries(prev => [...prev, {
       ...entry,
@@ -78,7 +90,9 @@ export function useNutrition() {
   return {
     mealEntries,
     nutritionTarget,
+    weekPlan,
     setNutritionTarget,
+    setWeekPlan,
     addMealEntry,
     deleteMealEntry,
   };

@@ -1,5 +1,6 @@
 /**
- * DoIT — lokalni podaci u IndexedDB: fitnes unosi, obroci i nutritivni cilj.
+ * DoIT — lokalni podaci u IndexedDB: fitnes unosi, obroci, nutritivni cilj
+ * i nedeljni plan ishrane.
  *
  * Ključevi su isti kao ranije u localStorage-u (`doit_fitness_entries[_uid]`,
  * `doit_meal_entries`, `doit_nutrition_target`) da backup format ostane
@@ -9,6 +10,7 @@
  * `utils/storage.ts` API ostaje nepromenjen (stare metode i dalje rade).
  */
 import type { DailyNutritionTarget, FitnessEntry, MealEntry } from '../types';
+import type { WeekPlan } from '../house/shoppingBridge';
 import { kvDelete, kvGet, kvSet } from './idb';
 import { STORAGE_KEYS } from './storage';
 
@@ -19,6 +21,7 @@ export function fitnessDataKey(userId?: string | null): string {
 
 export const MEAL_ENTRIES_KEY = STORAGE_KEYS.MEAL_ENTRIES;
 export const NUTRITION_TARGET_KEY = STORAGE_KEYS.NUTRITION_TARGET;
+export const WEEK_PLAN_KEY = STORAGE_KEYS.WEEK_PLAN;
 
 /** Da li ključ pripada kolekcijama koje žive u IndexedDB (fitness/ishrana). */
 export function isIdbDataKey(key: string): boolean {
@@ -26,7 +29,8 @@ export function isIdbDataKey(key: string): boolean {
     key === STORAGE_KEYS.FITNESS_ENTRIES ||
     key.startsWith(`${STORAGE_KEYS.FITNESS_ENTRIES}_`) ||
     key === MEAL_ENTRIES_KEY ||
-    key === NUTRITION_TARGET_KEY
+    key === NUTRITION_TARGET_KEY ||
+    key === WEEK_PLAN_KEY
   );
 }
 
@@ -111,12 +115,26 @@ export async function saveNutritionTarget(target: DailyNutritionTarget): Promise
   if (ok) removeLegacyKey(NUTRITION_TARGET_KEY);
 }
 
+export async function loadWeekPlan(): Promise<WeekPlan | null> {
+  return readWithLegacyMigration<WeekPlan>(
+    WEEK_PLAN_KEY,
+    (value): value is WeekPlan => !!value && typeof value === 'object' && !Array.isArray(value),
+  );
+}
+
+export async function saveWeekPlan(plan: WeekPlan): Promise<void> {
+  const ok = await kvSet(WEEK_PLAN_KEY, plan);
+  if (ok) removeLegacyKey(WEEK_PLAN_KEY);
+}
+
 /** Briše lokalne fitnes/ishranu (trenutni korisnik + gost) iz IDB-a i legacy localStorage-a. */
 export async function clearLocalData(userId?: string | null): Promise<void> {
   await deleteFitnessEntries(userId);
   await deleteFitnessEntries(null);
   await kvDelete(MEAL_ENTRIES_KEY);
   await kvDelete(NUTRITION_TARGET_KEY);
+  await kvDelete(WEEK_PLAN_KEY);
   removeLegacyKey(MEAL_ENTRIES_KEY);
   removeLegacyKey(NUTRITION_TARGET_KEY);
+  removeLegacyKey(WEEK_PLAN_KEY);
 }

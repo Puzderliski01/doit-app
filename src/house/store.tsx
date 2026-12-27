@@ -33,6 +33,7 @@ import {
 } from './dates';
 import { seedHouseState } from './seed';
 import { SHOPPING_STATUS_TTL_MS } from './notify';
+import { shoppingBaseName } from './shoppingBridge';
 import {
   createCloudHouse,
   findCloudHousesForUser,
@@ -76,6 +77,8 @@ type HouseCtx = {
   addAvailability: (input: { from: string; to: string; reason: string | null }) => void;
   removeAvailability: (id: string) => void;
   addListItem: (name: string) => void;
+  /** Batch unos (npr. iz nedeljnog plana ishrane) — jedan update + jedan cloud push. */
+  addListItems: (names: string[]) => void;
   buyItem: (id: string) => void;
   returnItem: (id: string) => void;
   toggleInShopping: () => void;
@@ -561,6 +564,40 @@ export function HouseProvider({ children }: { children: ReactNode }) {
           { id: uid(), name: name.trim(), status: 'needed', addedBy: p.currentUserId, boughtBy: null, boughtAt: null },
         ],
       })),
+    addListItems: (names) => {
+      const clean = names.map((n) => n.trim()).filter(Boolean);
+      if (clean.length === 0) return;
+      update((p) => {
+        // Ponovna provera u trenutku upisa — cloud sync je mogao dodati stavku u međuvremenu.
+        const needed = new Set(
+          p.list
+            .filter((it) => it.status === 'needed')
+            .map((it) => shoppingBaseName(it.name).toLowerCase()),
+        );
+        const fresh: string[] = [];
+        for (const name of clean) {
+          const key = shoppingBaseName(name).toLowerCase();
+          if (needed.has(key)) continue;
+          needed.add(key);
+          fresh.push(name);
+        }
+        if (fresh.length === 0) return p;
+        return {
+          ...p,
+          list: [
+            ...p.list,
+            ...fresh.map((name) => ({
+              id: uid(),
+              name,
+              status: 'needed' as const,
+              addedBy: p.currentUserId,
+              boughtBy: null,
+              boughtAt: null,
+            })),
+          ],
+        };
+      });
+    },
     buyItem: (id) =>
       update((p) => ({
         ...p,

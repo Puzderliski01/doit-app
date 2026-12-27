@@ -30,6 +30,7 @@ export const STORAGE_KEYS = {
   FITNESS_ENTRIES: `${KEY_PREFIX}_fitness_entries`,
   MEAL_ENTRIES: `${KEY_PREFIX}_meal_entries`,
   NUTRITION_TARGET: `${KEY_PREFIX}_nutrition_target`,
+  WEEK_PLAN: `${KEY_PREFIX}_meal_week_plan`,
   SOUND: `${KEY_PREFIX}_sound_enabled`,
   HAPTICS: `${KEY_PREFIX}_haptic_enabled`,
   QUICK_NOTES: `${KEY_PREFIX}-quick-notes`,

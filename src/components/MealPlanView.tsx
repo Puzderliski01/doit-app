@@ -1,8 +1,27 @@
 import React, { useState, useMemo } from 'react';
 import { MealEntry, FoodItem, DailyNutritionTarget, MealType } from '../types';
-import { Apple, Plus, Trash2, Sparkles, ChevronDown, ChevronUp, Utensils, Coffee, Sun, Moon } from 'lucide-react';
+import { Apple, Plus, Trash2, Sparkles, ChevronDown, ChevronUp, Utensils, Coffee, Sun, Moon, ShoppingCart, X } from 'lucide-react';
 import { haptic } from '../utils/haptics';
 import { aiGenerateMealPlan, isAIConfigured, GeneratedMealPlan } from '../utils/ai';
+import { DAN, DAN_KRATKO } from '../house/dates';
+import type { ShoppingListItem } from '../house/types';
+import {
+  DAY_INDEXES,
+  currentDayIndex,
+  dayPreviewLines,
+  makeCustomPlannedFood,
+  nextShoppingListNames,
+  planFoodsForDay,
+  planItemCount,
+  planShoppingItems,
+  shoppingNamesForAIPlan,
+  toggleFoodOnDay,
+  type PlannedFood,
+  type WeekPlan,
+} from '../house/shoppingBridge';
+
+const EMPTY_WEEK_PLAN: WeekPlan = {};
+const EMPTY_SHOPPING_LIST: ShoppingListItem[] = [];
 
 interface MealPlanProps {
   theme: 'dark' | 'light';
@@ -11,6 +30,12 @@ interface MealPlanProps {
   onAddEntry: (entry: Omit<MealEntry, 'id' | 'createdAt'>) => void;
   onDeleteEntry: (id: string) => void;
   onUpdateTarget: (target: DailyNutritionTarget) => void;
+  /** Nedeljni plan ishrane (Faza 2: Ishrana ↔ Lista) */
+  weekPlan?: WeekPlan;
+  onUpdateWeekPlan?: (plan: WeekPlan) => void;
+  /** Kućna lista za kupovinu — dedupe pri dodavanju */
+  shoppingList?: ShoppingListItem[];
+  onAddShoppingItems?: (names: string[]) => void;
 }
 
 const MEAL_TYPES: { type: MealType; label: string; icon: React.ReactNode; color: string }[] = [
@@ -45,6 +70,10 @@ export const MealPlanView: React.FC<MealPlanProps> = ({
   onAddEntry,
   onDeleteEntry,
   onUpdateTarget,
+  weekPlan = EMPTY_WEEK_PLAN,
+  onUpdateWeekPlan,
+  shoppingList = EMPTY_SHOPPING_LIST,
+  onAddShoppingItems,
 }) => {
   const isLight = theme === 'light';
   const [showAdd, setShowAdd] = useState(false);
@@ -58,9 +87,23 @@ export const MealPlanView: React.FC<MealPlanProps> = ({
   const [aiLoading, setAiLoading] = useState(false);
   const [aiPlan, setAiPlan] = useState<GeneratedMealPlan | null>(null);
   const [tempTarget, setTempTarget] = useState({ ...dailyTarget });
+  // Nedeljni plan ishrane → kućna lista za kupovinu (Faza 2: Ishrana ↔ Lista)
+  const [selectedDay, setSelectedDay] = useState(() => currentDayIndex());
+  const [customFood, setCustomFood] = useState('');
+  const [planAddedInfo, setPlanAddedInfo] = useState<string | null>(null);
+  const [aiAddedInfo, setAiAddedInfo] = useState<string | null>(null);
 
   const today = new Date().toISOString().split('T')[0];
   const todayEntries = useMemo(() => entries.filter((e) => e.date === today), [entries, today]);
+  const selectedDayFoods = useMemo(() => planFoodsForDay(weekPlan, selectedDay), [weekPlan, selectedDay]);
+  const planTotalItems = useMemo(() => planItemCount(weekPlan), [weekPlan]);
+  const planShoppingCount = useMemo(() => planShoppingItems(weekPlan).length, [weekPlan]);
+  const planPreviews = useMemo(() => dayPreviewLines(weekPlan), [weekPlan]);
+  const pendingShopping = useMemo(() => nextShoppingListNames(weekPlan, shoppingList), [weekPlan, shoppingList]);
+  const aiPendingShopping = useMemo(
+    () => (aiPlan ? shoppingNamesForAIPlan(aiPlan, shoppingList) : []),
+    [aiPlan, shoppingList],
+  );
 
   const totals = useMemo(() => {
     const t = { calories: 0, protein: 0, carbs: 0, fat: 0 };
@@ -95,6 +138,7 @@ export const MealPlanView: React.FC<MealPlanProps> = ({
   const handleGenerateAI = async () => {
     if (!isAIConfigured()) return;
     setAiLoading(true);
+    setAiAddedInfo(null);
     try {
       const plan = await aiGenerateMealPlan(dailyTarget, 'maintain', [], '');
       setAiPlan(plan);
@@ -102,6 +146,40 @@ export const MealPlanView: React.FC<MealPlanProps> = ({
       console.warn('AI meal plan error:', err);
     }
     setAiLoading(false);
+  };
+
+  const handleTogglePlanFood = (food: PlannedFood) => {
+    if (!onUpdateWeekPlan) return;
+    haptic.lightTap();
+    setPlanAddedInfo(null);
+    onUpdateWeekPlan(toggleFoodOnDay(weekPlan, selectedDay, food));
+  };
+
+  const handleAddCustomPlanFood = () => {
+    const food = makeCustomPlannedFood(customFood);
+    if (!food || !onUpdateWeekPlan) return;
+    haptic.lightTap();
+    setPlanAddedInfo(null);
+    if (!selectedDayFoods.some((f) => f.name.trim().toLowerCase() === food.name.toLowerCase())) {
+      onUpdateWeekPlan(toggleFoodOnDay(weekPlan, selectedDay, food));
+    }
+    setCustomFood('');
+  };
+
+  const handleAddPlanToShopping = () => {
+    if (!onAddShoppingItems || pendingShopping.length === 0) return;
+    haptic.mediumClick();
+    onAddShoppingItems(pendingShopping);
+    setPlanAddedInfo(
+      `Dodato ${pendingShopping.length} ${pendingShopping.length === 1 ? 'stavka' : pendingShopping.length < 5 ? 'stavke' : 'stavki'} u kućnu listu.`,
+    );
+  };
+
+  const handleAddAIToShopping = () => {
+    if (!onAddShoppingItems || aiPendingShopping.length === 0) return;
+    haptic.mediumClick();
+    onAddShoppingItems(aiPendingShopping);
+    setAiAddedInfo(`Dodato ${aiPendingShopping.length} ${aiPendingShopping.length === 1 ? 'stavka' : aiPendingShopping.length < 5 ? 'stavke' : 'stavki'} u kućnu listu.`);
   };
 
   const handleApplyAIPlan = (plan: GeneratedMealPlan) => {
@@ -218,6 +296,166 @@ export const MealPlanView: React.FC<MealPlanProps> = ({
         )}
       </div>
 
+      {/* Weekly Meal Plan → House shopping list (Faza 2: Ishrana ↔ Lista) */}
+      <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+        <div className="flex items-center justify-between mb-3">
+          <div>
+            <h3 className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>Nedeljni plan ishrane</h3>
+            <p className={`text-[10px] mt-0.5 ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
+              {planTotalItems > 0
+                ? `${planTotalItems} ${planTotalItems === 1 ? 'namirnica' : planTotalItems < 5 ? 'namirnice' : 'namirnica'} u planu · ${planShoppingCount} za kupovinu`
+                : 'Izaberi namirnice po danima — stavke za kupovinu se prave same.'}
+            </p>
+          </div>
+          <ShoppingCart className="w-4 h-4 text-[#7f9c78] shrink-0" />
+        </div>
+
+        {/* Dani */}
+        <div className="grid grid-cols-7 gap-1.5 mb-3">
+          {DAY_INDEXES.map((day) => {
+            const count = planFoodsForDay(weekPlan, day).length;
+            const active = day === selectedDay;
+            return (
+              <button
+                key={day}
+                type="button"
+                onClick={() => { haptic.lightTap(); setSelectedDay(day); }}
+                className={`relative py-2 rounded-xl text-[10px] font-bold uppercase tracking-wide border transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#7f9c78] text-white border-[#7f9c78]'
+                    : isLight
+                      ? 'bg-stone-50 border-stone-200 text-stone-500 hover:bg-stone-100'
+                      : 'bg-white/[0.03] border-white/10 text-white/50 hover:bg-white/[0.06]'
+                }`}
+              >
+                {DAN_KRATKO[day]}
+                {count > 0 && (
+                  <span
+                    className={`absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full text-[8px] leading-none flex items-center justify-center font-bold ${
+                      active ? 'bg-white text-[#5d7a57]' : 'bg-[#7f9c78] text-white'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Izabrani dan */}
+        <p className={`text-[10px] font-semibold uppercase tracking-widest mb-2 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
+          {DAN[selectedDay]}
+        </p>
+        {selectedDayFoods.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {selectedDayFoods.map((food) => (
+              <button
+                key={food.name}
+                type="button"
+                onClick={() => handleTogglePlanFood(food)}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all cursor-pointer ${
+                  isLight
+                    ? 'bg-[#7f9c78]/10 border-[#7f9c78]/30 text-[#4f6b4a]'
+                    : 'bg-[#7f9c78]/15 border-[#7f9c78]/30 text-[#b9d3b3]'
+                }`}
+              >
+                {food.name} <X className="w-3 h-3 opacity-60" />
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className={`text-[11px] mb-3 ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+            Još ništa nije planirano za ovaj dan.
+          </p>
+        )}
+
+        {/* Dodaj namirnicu za izabrani dan */}
+        <div className="flex gap-2 mb-2">
+          <input
+            type="text"
+            value={customFood}
+            onChange={(e) => setCustomFood(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddCustomPlanFood(); } }}
+            placeholder="Dodaj namirnicu (npr. Jaja, Spanać)..."
+            className={`flex-1 px-3 py-2 rounded-xl border text-xs ${isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'}`}
+          />
+          <button
+            type="button"
+            onClick={handleAddCustomPlanFood}
+            disabled={!customFood.trim() || !onUpdateWeekPlan}
+            className="btn-primary px-3 disabled:opacity-40"
+            aria-label="Dodaj namirnicu"
+          >
+            <Plus className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {COMMON_FOODS.map((food) => {
+            const active = selectedDayFoods.some((f) => f.name.trim().toLowerCase() === food.name.toLowerCase());
+            return (
+              <button
+                key={food.id}
+                type="button"
+                onClick={() => handleTogglePlanFood({ id: food.id, name: food.name })}
+                disabled={!onUpdateWeekPlan}
+                className={`px-2 py-1 rounded-lg text-[10px] font-medium border transition-all cursor-pointer ${
+                  active
+                    ? isLight
+                      ? 'bg-[#7f9c78] border-[#7f9c78] text-white'
+                      : 'bg-[#7f9c78]/80 border-[#7f9c78] text-white'
+                    : isLight
+                      ? 'bg-white border-stone-200 text-stone-500 hover:border-[#7f9c78]/60'
+                      : 'bg-white/[0.03] border-white/10 text-white/50 hover:border-[#7f9c78]/60'
+                }`}
+              >
+                {active ? '✓ ' : '+ '}{food.name}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Automatski pregled po danima */}
+        {planPreviews.length > 0 && (
+          <div className={`rounded-xl p-3 mb-3 ${isLight ? 'bg-stone-50' : 'bg-white/[0.03]'}`}>
+            <p className={`text-[10px] font-semibold uppercase tracking-widest mb-1.5 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+              Za kupovinu po danima
+            </p>
+            <ul className="space-y-1">
+              {planPreviews.map((p) => (
+                <li key={p.day} className={`text-[11px] ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
+                  <span className="font-semibold">Za {p.label} treba:</span> {p.names.join(', ')}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Push u kućnu listu */}
+        <button
+          type="button"
+          onClick={handleAddPlanToShopping}
+          disabled={pendingShopping.length === 0 || !onAddShoppingItems}
+          className={`w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+            pendingShopping.length > 0 && onAddShoppingItems
+              ? 'bg-[#7f9c78] text-white hover:bg-[#8dab86] cursor-pointer'
+              : isLight
+                ? 'bg-stone-100 text-stone-400 cursor-default'
+                : 'bg-white/5 text-white/30 cursor-default'
+          }`}
+        >
+          <ShoppingCart className="w-3.5 h-3.5" />
+          {pendingShopping.length > 0
+            ? `Dodaj u listu za kupovinu (${pendingShopping.length})`
+            : planTotalItems > 0
+              ? 'Sve sa plana je već na kućnoj listi'
+              : 'Dodaj u listu za kupovinu'}
+        </button>
+        {planAddedInfo && (
+          <p className="mt-2 text-[11px] font-medium text-[#7f9c78] text-center">{planAddedInfo}</p>
+        )}
+      </div>
+
       {/* AI Meal Plan Generator */}
       {showAIGenerate && (
         <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-[#7d7296]/25' : 'border-[#7d7296]/20'}`}>
@@ -254,6 +492,18 @@ export const MealPlanView: React.FC<MealPlanProps> = ({
                 <button onClick={() => handleApplyAIPlan(aiPlan)} className="flex-1 py-2.5 rounded-xl bg-[#7d7296] text-white text-xs font-bold cursor-pointer">Apply Plan</button>
                 <button onClick={() => setAiPlan(null)} className={`px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'}`}>Discard</button>
               </div>
+              {onAddShoppingItems && aiPendingShopping.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleAddAIToShopping}
+                  className="w-full py-2.5 rounded-xl border border-[#7f9c78]/50 text-[#7f9c78] text-xs font-bold cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <ShoppingCart className="w-3.5 h-3.5" /> Dodaj sastojke u listu za kupovinu ({aiPendingShopping.length})
+                </button>
+              )}
+              {aiAddedInfo && (
+                <p className="text-[11px] font-medium text-[#7f9c78] text-center">{aiAddedInfo}</p>
+              )}
             </div>
           ) : (
             <div>

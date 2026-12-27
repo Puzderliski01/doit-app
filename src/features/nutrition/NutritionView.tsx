@@ -1,12 +1,15 @@
 /**
  * DoIT — Features/Nutrition (view)
  *
- * Nutrition view (legacy `meal` ruta): Meal Plan sa unosom obroka i dnevnim targetom.
- * Pravi nutrition tab živi u FitnessView (Fitness → Nutrition); ovaj view pokriva
- * `#/meal` rutu i deli isti `useNutrition` sloj.
+ * Nutrition view (legacy `meal` ruta): Meal Plan sa unosom obroka, dnevnim targetom
+ * i nedeljnim planom (→ kućna lista za kupovinu). Pravi nutrition tab živi u
+ * FitnessView (Fitness → Nutrition); ovaj view pokriva `#/meal` rutu i deli isti
+ * `useNutrition` sloj.
  */
 import React, { lazy, Suspense } from 'react';
 import type { DailyNutritionTarget, MealEntry } from '../../types';
+import type { WeekPlan } from '../../house/shoppingBridge';
+import type { ShoppingListItem } from '../../house/types';
 
 const MealPlanView = lazy(() => import('../../components/MealPlanView').then(m => ({ default: m.MealPlanView })));
 
@@ -15,9 +18,15 @@ export interface NutritionViewProps {
   isLight: boolean;
   entries: MealEntry[];
   dailyTarget: DailyNutritionTarget;
+  weekPlan: WeekPlan;
+  shoppingList: ShoppingListItem[];
   onAddEntry: (entry: Omit<MealEntry, 'id' | 'createdAt'>) => void;
   onDeleteEntry: (id: string) => void;
   onUpdateTarget: (target: DailyNutritionTarget) => void;
+  /** Nedeljni plan ishrane (Faza 2: Ishrana ↔ Lista) */
+  onUpdateWeekPlan: (plan: WeekPlan) => void;
+  /** Dodaje stavke u kućnu listu za kupovinu */
+  onAddShoppingItems: (names: string[]) => void;
 }
 
 export function NutritionView({
@@ -25,9 +34,13 @@ export function NutritionView({
   isLight,
   entries,
   dailyTarget,
+  weekPlan,
+  shoppingList,
   onAddEntry,
   onDeleteEntry,
   onUpdateTarget,
+  onUpdateWeekPlan,
+  onAddShoppingItems,
 }: NutritionViewProps) {
   return (
     <div className="space-y-5">
@@ -41,9 +54,13 @@ export function NutritionView({
           theme={theme}
           entries={entries}
           dailyTarget={dailyTarget}
+          weekPlan={weekPlan}
+          shoppingList={shoppingList}
           onAddEntry={onAddEntry}
           onDeleteEntry={onDeleteEntry}
           onUpdateTarget={onUpdateTarget}
+          onUpdateWeekPlan={onUpdateWeekPlan}
+          onAddShoppingItems={onAddShoppingItems}
         />
       </Suspense>
     </div>

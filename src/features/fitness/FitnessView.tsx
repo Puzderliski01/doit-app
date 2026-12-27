@@ -12,6 +12,8 @@ import { t } from '../../i18n';
 import { haptic } from '../../utils/haptics';
 import { ALL_EXERCISES } from '../../utils/fitness';
 import type { HouseXPSummary } from '../../house/xpBridge';
+import type { WeekPlan } from '../../house/shoppingBridge';
+import type { ShoppingListItem } from '../../house/types';
 
 const FitnessDashboard = lazy(() => import('../../components/FitnessDashboard').then(m => ({ default: m.FitnessDashboard })));
 const TrainerDashboard = lazy(() => import('../../components/TrainerDashboard').then(m => ({ default: m.TrainerDashboard })));
@@ -39,6 +41,11 @@ export interface FitnessViewProps {
   onAddMealEntry: (entry: Omit<MealEntry, 'id' | 'createdAt'>) => void;
   onDeleteMealEntry: (id: string) => void;
   onUpdateTarget: (target: DailyNutritionTarget) => void;
+  /** Nedeljni plan ishrane → kućna lista za kupovinu (Faza 2: Ishrana ↔ Lista) */
+  weekPlan: WeekPlan;
+  onUpdateWeekPlan: (plan: WeekPlan) => void;
+  shoppingList: ShoppingListItem[];
+  onAddShoppingItems: (names: string[]) => void;
   houseSummary?: HouseXPSummary;
 }
 
@@ -59,6 +66,10 @@ export function FitnessView({
   onAddMealEntry,
   onDeleteMealEntry,
   onUpdateTarget,
+  weekPlan,
+  onUpdateWeekPlan,
+  shoppingList,
+  onAddShoppingItems,
   houseSummary,
 }: FitnessViewProps) {
   return (
@@ -136,9 +147,13 @@ export function FitnessView({
             theme={theme}
             entries={mealEntries}
             dailyTarget={nutritionTarget}
+            weekPlan={weekPlan}
+            shoppingList={shoppingList}
             onAddEntry={onAddMealEntry}
             onDeleteEntry={onDeleteMealEntry}
             onUpdateTarget={onUpdateTarget}
+            onUpdateWeekPlan={onUpdateWeekPlan}
+            onAddShoppingItems={onAddShoppingItems}
           />
         </Suspense>
       )}

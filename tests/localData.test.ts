@@ -12,15 +12,18 @@ import {
 import {
   MEAL_ENTRIES_KEY,
   NUTRITION_TARGET_KEY,
+  WEEK_PLAN_KEY,
   clearLocalData,
   fitnessDataKey,
   isIdbDataKey,
   loadFitnessEntries,
   loadMealEntries,
   loadNutritionTarget,
+  loadWeekPlan,
   saveFitnessEntries,
   saveMealEntries,
   saveNutritionTarget,
+  saveWeekPlan,
 } from '../src/core/localData.ts';
 import {
   BACKUP_FORMAT,
@@ -139,6 +142,19 @@ describe('core/localData — ishrana', () => {
     assert.deepEqual(await loadFitnessEntries('u1'), []);
     assert.deepEqual(await loadMealEntries(), []);
     assert.equal(await loadNutritionTarget(), null);
+  });
+
+  test('nedeljni plan ishrane roundtrip + clearLocalData ga briše', async () => {
+    const plan = {
+      0: [{ id: 'f4', name: 'Egg (whole)' }],
+      2: [{ id: 'custom:spanać', name: 'Spanać' }],
+    };
+    await saveWeekPlan(plan);
+    assert.deepEqual(await loadWeekPlan(), plan);
+    assert.equal(isIdbDataKey(WEEK_PLAN_KEY), true);
+
+    await clearLocalData('u1');
+    assert.equal(await loadWeekPlan(), null);
   });
 });
 
