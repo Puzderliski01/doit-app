@@ -15,4 +15,10 @@
     <string name="widget_shopping_done">Završi kupovinu</string>
     <string name="widget_shopping_status_default">Lista za kupovinu</string>
     <string name="widget_shopping_status_mine">Ti si u kupovini</string>
+
+    <!-- App shortcuts (dugi pritisak na ikonicu, Faza 3, tacka 3) -->
+    <string name="shortcut_new_task_short">Novi zadatak</string>
+    <string name="shortcut_new_task_long">Novi zadatak — DoIT</string>
+    <string name="shortcut_list_short">Lista</string>
+    <string name="shortcut_list_long">Lista za kupovinu</string>
 </resources>

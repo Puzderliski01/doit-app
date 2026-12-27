@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static app shortcuts (Faza 3, tacka 3): dugi pritisak na ikonicu DoIT-a. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="new_task"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_new_task"
+        android:shortcutShortLabel="@string/shortcut_new_task_short"
+        android:shortcutLongLabel="@string/shortcut_new_task_long">
+        <intent
+            android:action="doit.app.shortcut.ACTION_NEW_TASK"
+            android:targetPackage="doit.app"
+            android:targetClass="doit.app.MainActivity">
+            <extra
+                android:name="doitShortcutAction"
+                android:value="new_task" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_list"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_list"
+        android:shortcutShortLabel="@string/shortcut_list_short"
+        android:shortcutLongLabel="@string/shortcut_list_long">
+        <intent
+            android:action="doit.app.shortcut.ACTION_OPEN_LIST"
+            android:targetPackage="doit.app"
+            android:targetClass="doit.app.MainActivity">
+            <extra
+                android:name="doitShortcutAction"
+                android:value="open_list" />
+        </intent>
+    </shortcut>
+</shortcuts>

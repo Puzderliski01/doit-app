@@ -3,7 +3,7 @@
  * Danas · Zadaci · Lista · Kuća — portano iz Project BetterMe (Naša kuća),
  * prilagođeno DoIT dizajn sistemu (dark/light tema, champagne akcenat).
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Copy, Crown, Download, House, ListChecks, Plus, RotateCcw, ShoppingBag, ShoppingCart, X } from 'lucide-react';
 import {
   DAN,
@@ -25,6 +25,7 @@ import { defaultReportMonth, monthLabel, monthlyExpenseReport, reportMonths } fr
 import { exportHouseExpensesPDF } from '../utils/pdfExport';
 import type { HouseMember, HouseRepeat } from './types';
 import { haptic } from '../utils/haptics';
+import { consumePendingHouseTab, onHouseTabRequest, type HouseTabId } from './tabRequest';
 
 interface HouseViewProps {
   theme: 'dark' | 'light';
@@ -97,11 +98,13 @@ const HousePill = ({
 
 /* ===== Glavni pogled ===== */
 
-type HouseTab = 'danas' | 'zadaci' | 'lista' | 'kuca';
+type HouseTab = HouseTabId;
 
 export const HouseView: React.FC<HouseViewProps> = ({ theme }) => {
   const isLight = theme === 'light';
-  const [tab, setTab] = useState<HouseTab>('danas');
+  // Spoljni zahtev (Android shortcut „Lista za kupovinu") stiže pre mounta ili dok je view otvoren.
+  const [tab, setTab] = useState<HouseTab>(() => consumePendingHouseTab() ?? 'danas');
+  useEffect(() => onHouseTabRequest(setTab), []);
   const {
     s,
     me,

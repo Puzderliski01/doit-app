@@ -22,6 +22,8 @@ import { useAppNotifications } from './features/notifications/useAppNotification
 import { useHouseNotifications } from './features/notifications/useHouseNotifications';
 import { useNativeReminders } from './features/notifications/useNativeReminders';
 import { useNativeWidget } from './features/widget/useNativeWidget';
+import { useNativeQuickActions } from './features/quickactions/useNativeQuickActions';
+import { requestHouseTab } from './house/tabRequest';
 import { useSettings } from './features/settings/useSettings';
 import { eventBus } from './core/eventBus';
 import { useTasks } from './features/tasks/useTasks';
@@ -301,6 +303,19 @@ export default function App() {
       } else {
         setCurrentView('tasks');
       }
+    },
+  });
+
+  // Android app shortcuts (dugi pritisak na ikonicu): novi zadatak / lista za kupovinu
+  useNativeQuickActions({
+    onNewTask: () => {
+      setEditingTask(null);
+      setIsTaskModalOpen(true);
+    },
+    onOpenShoppingList: () => {
+      requestHouseTab('lista');
+      setTaskSubView('house');
+      setCurrentView('tasks');
     },
   });
 

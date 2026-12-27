@@ -14,11 +14,13 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Plugin mora da se registruje pre super.onCreate (BridgeActivity.load()).
+        // Pluginovi moraju da se registruju pre super.onCreate (BridgeActivity.load()).
         registerPlugin(DoitWidgetPlugin.class);
+        registerPlugin(DoitShortcutsPlugin.class);
         super.onCreate(savedInstanceState);
-        // Ako je app pokrenut tapom na red u widgetu (hladan start).
+        // Hladan start iz widgeta ili app shortcut-a.
         DoitWidgetPlugin.handleIntent(this, getIntent());
+        DoitShortcutsPlugin.handleIntent(this, getIntent());
         setupFullscreen();
     }
 
@@ -26,8 +28,9 @@ public class MainActivity extends BridgeActivity {
     public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        // Tap na red u widgetu dok je app već u životu (singleTask).
+        // Tap na red u widgetu / shortcut dok je app već u životu (singleTask).
         DoitWidgetPlugin.handleIntent(this, intent);
+        DoitShortcutsPlugin.handleIntent(this, intent);
     }
 
     @Override
