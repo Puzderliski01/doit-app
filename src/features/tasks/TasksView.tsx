@@ -26,6 +26,7 @@ import { t } from '../../i18n';
 import { haptic } from '../../utils/haptics';
 import { TaskCard } from '../../components/TaskCard';
 import { QuickAddBar } from '../../components/QuickAddBar';
+import { useHouse } from '../../house/store';
 
 const KanbanBoard = lazy(() => import('../../components/KanbanBoard').then(m => ({ default: m.KanbanBoard })));
 const FullCalendar = lazy(() => import('../../components/FullCalendar').then(m => ({ default: m.FullCalendar })));
@@ -177,6 +178,13 @@ export function TasksView({
     onNewTask,
     onOpenAuthModal,
   } = actions;
+
+  // Kuća je grupa tipa 'house' — Groups tab je povezuje sa cloud kućom.
+  const { houseId, createHouse, joinHouse, leaveHouse } = useHouse();
+  const openHouse = () => {
+    setSelectedGroup(null);
+    setSubView('house');
+  };
 
   return (
     <div className="space-y-5">
@@ -730,6 +738,7 @@ export function TasksView({
               group={selectedGroup}
               currentUser={currentUser as AuthUser}
               onBack={() => setSelectedGroup(null)}
+              onOpenHouse={openHouse}
             />
           ) : (
             <GroupsManager
@@ -737,6 +746,11 @@ export function TasksView({
               currentUser={currentUser as AuthUser}
               groups={userGroups}
               onSelectGroup={setSelectedGroup}
+              onOpenHouse={openHouse}
+              onCreateHouse={createHouse}
+              onJoinHouse={joinHouse}
+              onLeaveHouse={leaveHouse}
+              hasHouse={!!houseId}
             />
           )}
         </Suspense>

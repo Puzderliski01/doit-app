@@ -1,16 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Group, GroupTask, AuthUser, Priority } from '../types';
 import { subscribeToGroupTasks, addGroupTask, updateGroupTask, deleteGroupTask, addGroupTaskComment } from '../firebase';
-import { ArrowLeft, Plus, Check, Clock, MessageCircle, Send, Trash2, Crown, ChevronDown, ChevronUp, X, AlertCircle, Pencil } from 'lucide-react';
+import { ArrowLeft, Plus, Check, Clock, MessageCircle, Send, Trash2, Crown, ChevronDown, ChevronUp, X, AlertCircle, Pencil, Home } from 'lucide-react';
 import { haptic } from '../utils/haptics';
 import { formatDeadlineRelative, isOverdue } from '../utils/dateHelpers';
 import { t } from '../i18n';
+import { useHouse } from '../house/store';
+import { fmtDate, today } from '../house/dates';
+import { houseGroupMatchesHouse, isHouseGroup } from '../groups/houseGroup';
 
 interface GroupTasksViewProps {
   theme: 'dark' | 'light';
   group: Group;
   currentUser: AuthUser;
   onBack: () => void;
+  /** Kuća (type: 'house') → prebaci na tab Kuća */
+  onOpenHouse?: () => void;
 }
 
 export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
@@ -18,8 +23,22 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
   group,
   currentUser,
   onBack,
+  onOpenHouse,
 }) => {
   const isLight = theme === 'light';
+  const isHouse = isHouseGroup(group);
+  const {
+    houseId: activeHouseId,
+    assignmentsFor,
+    completeShift,
+    uncompleteShift,
+    memberById,
+  } = useHouse();
+  const showRotation = isHouse && houseGroupMatchesHouse(group, activeHouseId);
+  const rotation = useMemo(
+    () => (showRotation ? assignmentsFor(today()) : []),
+    [showRotation, assignmentsFor],
+  );
   const [tasks, setTasks] = useState<GroupTask[]>([]);
   const [showAddTask, setShowAddTask] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState('');
@@ -151,13 +170,28 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
           {group.name[0]?.toUpperCase()}
         </div>
         <div className="flex-1 min-w-0">
-          <h1 className={`text-lg font-bold truncate ${isLight ? 'text-stone-900' : 'text-white'}`}>
-            {group.name}
-          </h1>
+          <div className="flex items-center gap-1.5 min-w-0">
+            <h1 className={`text-lg font-bold truncate ${isLight ? 'text-stone-900' : 'text-white'}`}>
+              {group.name}
+            </h1>
+            {isHouse && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#7f9c78]/15 text-[#7f9c78] text-[9px] font-bold uppercase tracking-wider shrink-0">
+                <Home className="w-2.5 h-2.5" /> Kuća
+              </span>
+            )}
+          </div>
           <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
             {group.members.length} member{group.members.length !== 1 ? 's' : ''}
           </p>
         </div>
+        {isHouse && onOpenHouse && (
+          <button
+            onClick={() => { haptic.lightTap(); onOpenHouse(); }}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#7f9c78]/15 text-[#7f9c78] text-xs font-bold cursor-pointer"
+          >
+            <Home className="w-3.5 h-3.5" /> Kuća
+          </button>
+        )}
         <button
           onClick={() => { haptic.lightTap(); setShowAddTask(!showAddTask); }}
           className={`p-2 rounded-xl ${showAddTask ? 'bg-[#c67a2e] text-white' : isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'}`}
@@ -165,6 +199,84 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
           {showAddTask ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
         </button>
       </div>
+
+      {/* House rotation — kuća kao grupa: rotacija iz Kuće + GroupTask zadaci */}
+      {showRotation && (
+        <div className={`rounded-2xl p-4 border liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <p className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-stone-600' : 'text-white/70'}`}>
+                Rotacija — danas
+              </p>
+              <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>{fmtDate(today())}</p>
+            </div>
+            {onOpenHouse && (
+              <button
+                onClick={() => { haptic.lightTap(); onOpenHouse(); }}
+                className="text-[10px] font-semibold text-[#7f9c78] cursor-pointer"
+              >
+                Sva rotacija →
+              </button>
+            )}
+          </div>
+          {rotation.length === 0 ? (
+            <p className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
+              Nema kućnih zadataka za danas.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {rotation.map((a) => {
+                const assignee = a.assigneeId ? memberById(a.assigneeId) : undefined;
+                const done = a.status === 'done';
+                const skipped = a.status === 'skipped';
+                return (
+                  <div
+                    key={`${a.task.id}|${a.key}`}
+                    className={`flex items-center gap-3 px-3 py-2 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/5'}`}
+                  >
+                    <button
+                      onClick={() => {
+                        if (skipped) return;
+                        haptic.lightTap();
+                        if (done) uncompleteShift(a.task.id, a.key);
+                        else completeShift(a.task.id, a.key);
+                      }}
+                      disabled={skipped}
+                      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
+                        done
+                          ? 'bg-[#7f9c78] border-[#7f9c78] cursor-pointer'
+                          : skipped
+                            ? isLight ? 'border-stone-200 opacity-40' : 'border-white/10 opacity-40'
+                            : isLight ? 'border-stone-300 cursor-pointer' : 'border-white/30 cursor-pointer'
+                      }`}
+                    >
+                      {done && <Check className="w-3 h-3 text-white" />}
+                    </button>
+                    <div className="flex-1 min-w-0">
+                      <p className={`text-sm font-semibold truncate ${
+                        done
+                          ? isLight ? 'text-stone-400 line-through' : 'text-white/30 line-through'
+                          : isLight ? 'text-stone-800' : 'text-white/90'
+                      }`}>
+                        {a.task.name}
+                      </p>
+                      <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
+                        {a.task.time ? `${a.task.time} · ` : ''}
+                        {assignee
+                          ? `${assignee.emoji} ${assignee.name}`
+                          : skipped
+                            ? 'preskočeno (pasus)'
+                            : 'nema kome'}
+                      </p>
+                    </div>
+                    {done && <span className="text-[10px] font-semibold text-[#7f9c78]">urađeno</span>}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Filter Bar */}
       <div className={`flex gap-1 p-1 rounded-2xl border ${isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/5 border-white/10'}`}>

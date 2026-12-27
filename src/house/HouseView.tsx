@@ -4,7 +4,7 @@
  * prilagođeno DoIT dizajn sistemu (dark/light tema, champagne akcenat).
  */
 import React, { useState } from 'react';
-import { Check, Copy, Crown, House, ListChecks, Plus, RotateCcw, ShoppingBag, ShoppingCart, X } from 'lucide-react';
+import { Check, Copy, Crown, Download, House, ListChecks, Plus, RotateCcw, ShoppingBag, ShoppingCart, X } from 'lucide-react';
 import {
   DAN,
   DAN_KRATKO,
@@ -20,6 +20,8 @@ import {
   weekStart,
 } from './dates';
 import { monthlyScores, myActivePasus, pairwiseDebts, useHouse } from './store';
+import { defaultReportMonth, monthLabel, monthlyExpenseReport, reportMonths } from './report';
+import { exportHouseExpensesPDF } from '../utils/pdfExport';
 import type { HouseMember, HouseRepeat } from './types';
 import { haptic } from '../utils/haptics';
 
@@ -709,9 +711,13 @@ const KucaTab = ({
   const [platio, setPlatio] = useState(me.id);
   const [novaKucaIme, setNovaKucaIme] = useState('');
   const [joinKod, setJoinKod] = useState('');
+  const [izvestajMesec, setIzvestajMesec] = useState(() => defaultReportMonth(s));
 
   const debts = pairwiseDebts(s);
   const scores = monthlyScores(s);
+  const mesecOpcije = reportMonths(s);
+  const mesec = mesecOpcije.includes(izvestajMesec) ? izvestajMesec : defaultReportMonth(s);
+  const izvestaj = monthlyExpenseReport(s, mesec);
   const jaDugujem = [...debts.entries()].filter(([k]) => k.startsWith(`${me.id}|`)).reduce((a, [, v]) => a + v, 0);
   const meniDuguju = [...debts.entries()].filter(([k]) => k.endsWith(`|${me.id}`)).reduce((a, [, v]) => a + v, 0);
   const rankirani = [...s.members].sort((a, b) => (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0));
@@ -963,6 +969,140 @@ const KucaTab = ({
             );
           })}
         </ul>
+      </HouseCard>
+
+      {/* Mesečni izveštaj troškova */}
+      <HouseCard
+        title="Izveštaj troškova"
+        isLight={isLight}
+        action={
+          <button
+            onClick={() => {
+              exportHouseExpensesPDF(s, mesec);
+              haptic.lightTap();
+            }}
+            className="btn-secondary px-2.5 py-1 text-xs"
+          >
+            <Download size={13} /> PDF
+          </button>
+        }
+      >
+        <div className="space-y-3">
+          <select
+            className={inputCls}
+            value={mesec}
+            onChange={(e) => setIzvestajMesec(e.target.value)}
+            aria-label="Mesec izveštaja"
+          >
+            {mesecOpcije.map((mk) => (
+              <option key={mk} value={mk}>
+                {monthLabel(mk)}
+              </option>
+            ))}
+          </select>
+
+          <div
+            className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm ${
+              isLight ? 'bg-stone-50' : 'bg-white/[0.03]'
+            }`}
+          >
+            <span className={isLight ? 'text-stone-500' : 'text-white/50'}>Ukupno troškova</span>
+            <span className={`font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>{fmtDinars(izvestaj.total)}</span>
+          </div>
+
+          <ul className="space-y-2">
+            {izvestaj.rows.map((row) => {
+              const m = memberById(row.memberId);
+              return (
+                <li
+                  key={row.memberId}
+                  className={`flex items-center gap-3 rounded-xl border p-2.5 ${
+                    isLight ? 'border-black/5 bg-stone-50/50' : 'border-white/5 bg-white/[0.02]'
+                  }`}
+                >
+                  {m && <HouseAvatar member={m} size={28} isLight={isLight} />}
+                  <span className="min-w-0 flex-1">
+                    <span className={`block truncate text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                      {row.name}
+                    </span>
+                    <span className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                      platio {fmtDinars(row.paid)} · deo {fmtDinars(row.share)}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span
+                      className={`block text-sm font-semibold ${
+                        row.balance > 0
+                          ? isLight ? 'text-[#5f7c58]' : 'text-[#7f9c78]'
+                          : row.balance < 0
+                            ? isLight ? 'text-[#a83a2e]' : 'text-[#c24b3e]'
+                            : isLight ? 'text-stone-400' : 'text-white/30'
+                      }`}
+                    >
+                      {row.balance === 0
+                        ? '0 RSD'
+                        : `${row.balance > 0 ? '+' : '-'}${fmtDinars(Math.abs(row.balance))}`}
+                    </span>
+                    <span className={`block text-[11px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                      {row.balance > 0 ? 'potražuje' : row.balance < 0 ? 'duguje' : 'na nuli'}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+
+          {izvestaj.expenses.length > 0 ? (
+            <ul className={`divide-y ${isLight ? 'divide-black/5' : 'divide-white/5'}`}>
+              {izvestaj.expenses.map((e) => {
+                const p = memberById(e.paidBy);
+                return (
+                  <li key={e.id} className="flex items-center gap-2.5 py-2 text-sm">
+                    {p && <HouseAvatar member={p} size={24} isLight={isLight} />}
+                    <span className="min-w-0 flex-1">
+                      <span className={`block truncate font-medium ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                        {e.description}
+                      </span>
+                      <span className={`text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                        platio {p?.name} · {fmtShort(new Date(e.createdAt + 'T00:00'))}
+                      </span>
+                    </span>
+                    <span className={`font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>{fmtDinars(e.amount)}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <HouseEmpty isLight={isLight}>Nema troškova u {monthLabel(mesec)}</HouseEmpty>
+          )}
+
+          {izvestaj.settlements.length > 0 && (
+            <div className={`border-t pt-2 ${isLight ? 'border-black/5' : 'border-white/5'}`}>
+              <p className={`mb-1 text-xs font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                Raskusuravanja
+              </p>
+              <ul className="space-y-1">
+                {izvestaj.settlements.map((st) => {
+                  const from = memberById(st.fromId);
+                  const to = memberById(st.toId);
+                  return (
+                    <li
+                      key={st.id}
+                      className={`flex items-center justify-between text-xs ${isLight ? 'text-stone-500' : 'text-white/40'}`}
+                    >
+                      <span>
+                        {from?.name} → {to?.name} · {fmtShort(new Date(st.createdAt + 'T00:00'))}
+                      </span>
+                      <span className={`font-semibold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
+                        {fmtDinars(st.amount)}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
       </HouseCard>
 
       {/* Bodovi */}

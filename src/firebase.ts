@@ -33,6 +33,8 @@ import {
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 import { Task, Category, AppNotification, AuthUser, FitnessEntry, UserProfile, Group, GroupTask, GroupMember, GroupTaskComment } from './types';
+import { groupMemberToHouseMember } from './groups/houseGroup';
+import type { HouseMember } from './house/types';
 
 // Initialize Firebase App
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
@@ -635,6 +637,7 @@ export async function createGroup(name: string, description: string, user: AuthU
     memberUids: [user.uid],
     createdAt: new Date().toISOString(),
     color: '#f97316',
+    type: 'group',
   };
   await setDoc(groupRef, group);
   return group;
@@ -659,6 +662,23 @@ export async function joinGroup(joinCode: string, user: AuthUser): Promise<Group
     members: [...groupData.members, newMember],
     memberUids: [...(groupData.memberUids || []), user.uid],
   });
+  // Kuća je izvor istine: ako je kod od kuće, član mora ući i u houses/{houseId}.
+  if (groupData.type === 'house' && groupData.houseId) {
+    const houseRef = doc(db, 'houses', groupData.houseId);
+    const houseSnap = await getDoc(houseRef);
+    if (houseSnap.exists()) {
+      const houseData = houseSnap.data() as { members?: HouseMember[] };
+      const houseMembers = houseData.members || [];
+      if (!houseMembers.some((m) => m.id === user.uid)) {
+        const nextMembers = [...houseMembers, groupMemberToHouseMember(newMember)];
+        await updateDoc(houseRef, {
+          members: nextMembers,
+          memberUids: nextMembers.map((m) => m.id),
+          updatedAt: new Date().toISOString(),
+        });
+      }
+    }
+  }
   return { ...groupData, members: [...groupData.members, newMember] };
 }
 
@@ -667,9 +687,30 @@ export async function leaveGroup(groupId: string, userId: string): Promise<void>
   const snap = await getDoc(groupRef);
   if (!snap.exists()) return;
   const group = snap.data() as Group;
+  const remainingMembers = group.members.filter((m) => m.uid !== userId);
+  const remainingUids = (group.memberUids || []).filter((uid) => uid !== userId);
+  // Kuća: član mora izaći i iz houses/{houseId} (poslednji briše i kuću i grupu).
+  if (group.type === 'house' && group.houseId) {
+    const houseRef = doc(db, 'houses', group.houseId);
+    const houseSnap = await getDoc(houseRef);
+    if (houseSnap.exists()) {
+      const houseData = houseSnap.data() as { members?: HouseMember[] };
+      const houseMembers = (houseData.members || []).filter((m) => m.id !== userId);
+      if (houseMembers.length === 0) {
+        await deleteDoc(houseRef);
+        await deleteGroup(groupId);
+        return;
+      }
+      await updateDoc(houseRef, {
+        members: houseMembers,
+        memberUids: houseMembers.map((m) => m.id),
+        updatedAt: new Date().toISOString(),
+      });
+    }
+  }
   await updateDoc(groupRef, {
-    members: group.members.filter((m) => m.uid !== userId),
-    memberUids: (group.memberUids || []).filter((uid) => uid !== userId),
+    members: remainingMembers,
+    memberUids: remainingUids,
   });
 }
 
@@ -782,8 +823,14 @@ export function subscribeToGroupTasks(groupId: string, onUpdate: (tasks: GroupTa
 }
 
 export async function refreshGroupJoinCode(groupId: string): Promise<string> {
+  const ref = doc(db, 'groups', groupId);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return '';
+  const data = snap.data() as Group;
+  // Kod kuće se ne menja ovde — živi u houses/{houseId} i ogleda se u grupi.
+  if (data.type === 'house') return data.joinCode;
   const newCode = generateJoinCode();
-  await updateDoc(doc(db, 'groups', groupId), { joinCode: newCode });
+  await updateDoc(ref, { joinCode: newCode });
   return newCode;
 }
 

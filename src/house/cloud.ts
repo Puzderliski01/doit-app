@@ -18,8 +18,16 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import { db } from '../firebase';
+import type { Group } from '../types';
+import {
+  buildHouseGroupDoc,
+  emojiForUid,
+  houseGroupNeedsSync,
+  houseStateToGroupInput,
+} from '../groups/houseGroup';
 import type { HouseMember, HouseState } from './types';
 
 export interface HouseIdentity {
@@ -36,20 +44,11 @@ type HouseDoc = HouseState & {
   updatedAt: string;
 };
 
-const EMOJI_POOL = ['🦩', '🐻', '🐱', '🦊', '🦉', '🐸', '🦁', '🐼', '🐧', '🐨', '🐯', '🐰'];
-
-/** deterministički emoji iz uid-a — svaki član dobija svoj */
-function emojiFor(uid: string): string {
-  let h = 0;
-  for (let i = 0; i < uid.length; i++) h = (h * 31 + uid.charCodeAt(i)) >>> 0;
-  return EMOJI_POOL[h % EMOJI_POOL.length];
-}
-
 export function memberFromIdentity(identity: HouseIdentity, role: HouseMember['role']): HouseMember {
   return {
     id: identity.uid,
     name: identity.displayName || identity.email?.split('@')[0] || 'Korisnik',
-    emoji: emojiFor(identity.uid),
+    emoji: emojiForUid(identity.uid),
     role,
   };
 }
@@ -77,6 +76,43 @@ function fromDoc(id: string, data: HouseDoc): { houseId: string; state: HouseSta
   return { houseId: id, state: state as HouseState };
 }
 
+/* ===== Ogledalo kuće u groups/{houseId} (type: 'house') ===== */
+
+async function readHouseGroup(houseId: string): Promise<Group | undefined> {
+  const snap = await getDoc(doc(db, 'groups', houseId));
+  if (!snap.exists()) return undefined;
+  return { ...(snap.data() as Group), id: snap.id };
+}
+
+/**
+ * Uskladi `groups/{houseId}` sa stanjem kuće. Piše samo ako dokument ne
+ * postoji ili se razlikuje (ime, kod, članovi). Kuća ostaje izvor istine;
+ * ogledalo je izvedeno i greške se loguju kod pozivaoca.
+ */
+export async function syncHouseGroupDoc(houseId: string, state: HouseState): Promise<boolean> {
+  const existing = await readHouseGroup(houseId);
+  const desired = buildHouseGroupDoc(houseStateToGroupInput(houseId, state, { existing }));
+  if (!houseGroupNeedsSync(existing, desired)) return false;
+  await setDoc(doc(db, 'groups', houseId), desired);
+  return true;
+}
+
+async function deleteHouseGroupDoc(houseId: string): Promise<void> {
+  const tasksSnap = await getDocs(collection(db, 'groups', houseId, 'tasks'));
+  const batch = writeBatch(db);
+  tasksSnap.forEach((d) => batch.delete(d.ref));
+  batch.delete(doc(db, 'groups', houseId));
+  await batch.commit();
+}
+
+async function mirrorHouseGroup(houseId: string, state: HouseState): Promise<void> {
+  try {
+    await syncHouseGroupDoc(houseId, state);
+  } catch (err) {
+    console.warn('[House] Group mirror sync failed:', err);
+  }
+}
+
 /** Napravi novu kuću u cloudu — kreator je jedini član (host). */
 export async function createCloudHouse(
   name: string,
@@ -99,6 +135,7 @@ export async function createCloudHouse(
     settlements: [],
   };
   await setDoc(ref, toDoc(state));
+  await mirrorHouseGroup(ref.id, state);
   return { houseId: ref.id, state };
 }
 
@@ -115,7 +152,10 @@ export async function joinCloudHouse(
   const { houseId, state } = fromDoc(d.id, d.data() as HouseDoc);
 
   const existing = state.members.find((m) => m.id === identity.uid);
-  if (existing) return { houseId, state: { ...state, currentUserId: identity.uid } };
+  if (existing) {
+    await mirrorHouseGroup(houseId, state);
+    return { houseId, state: { ...state, currentUserId: identity.uid } };
+  }
 
   const members = [...state.members, memberFromIdentity(identity, 'member')];
   const next: HouseState = { ...state, members, currentUserId: identity.uid };
@@ -124,6 +164,7 @@ export async function joinCloudHouse(
     memberUids: members.map((m) => m.id),
     updatedAt: new Date().toISOString(),
   });
+  await mirrorHouseGroup(houseId, next);
   return { houseId, state: next };
 }
 
@@ -136,6 +177,11 @@ export async function leaveCloudHouse(houseId: string, uid: string): Promise<voi
   const members = state.members.filter((m) => m.id !== uid);
   if (members.length === 0) {
     await deleteDoc(ref);
+    try {
+      await deleteHouseGroupDoc(houseId);
+    } catch (err) {
+      console.warn('[House] Group mirror delete failed:', err);
+    }
     return;
   }
   await updateDoc(ref, {
@@ -143,13 +189,19 @@ export async function leaveCloudHouse(houseId: string, uid: string): Promise<voi
     memberUids: members.map((m) => m.id),
     updatedAt: new Date().toISOString(),
   });
+  await mirrorHouseGroup(houseId, { ...state, members });
 }
 
 /** Otkrij kući kojima korisnik pripada (npr. login na drugom uređaju). */
 export async function findCloudHousesForUser(uid: string): Promise<{ houseId: string; state: HouseState }[]> {
   const q = query(collection(db, 'houses'), where('memberUids', 'array-contains', uid));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => fromDoc(d.id, d.data() as HouseDoc));
+  const houses = snap.docs.map((d) => fromDoc(d.id, d.data() as HouseDoc));
+  // Stare kuće (pre ogledala u groups) dobiju group dokument čim ih član otvori.
+  for (const h of houses) {
+    void mirrorHouseGroup(h.houseId, h.state);
+  }
+  return houses;
 }
 
 /**
@@ -190,4 +242,5 @@ export async function pushHouseState(houseId: string, state: HouseState): Promis
     createdAt = undefined;
   }
   await setDoc(ref, toDoc(state, createdAt));
+  await mirrorHouseGroup(houseId, state);
 }

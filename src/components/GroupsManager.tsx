@@ -1,15 +1,26 @@
 import React, { useState } from 'react';
 import { Group, AuthUser } from '../types';
 import { createGroup, joinGroup, leaveGroup, deleteGroup, refreshGroupJoinCode } from '../firebase';
-import { Users, Plus, LogOut, Copy, RefreshCw, Trash2, Crown, UserPlus, X, Check, ChevronRight } from 'lucide-react';
+import { Users, Plus, LogOut, Copy, RefreshCw, Trash2, Crown, UserPlus, X, Check, ChevronRight, Home } from 'lucide-react';
 import { haptic } from '../utils/haptics';
 import { t } from '../i18n';
+import { isHouseGroup } from '../groups/houseGroup';
 
 interface GroupsManagerProps {
   theme: 'dark' | 'light';
   currentUser: AuthUser;
   groups: Group[];
   onSelectGroup: (group: Group) => void;
+  /** Kuća (type: 'house') → prebaci na tab Kuća */
+  onOpenHouse?: (group: Group) => void;
+  /** Napravi cloud kuću (kuća + ogledalo u groups) */
+  onCreateHouse?: (name: string) => Promise<boolean>;
+  /** Pokušaj pridruživanja kući po kodu (pre fallback-a na običnu grupu) */
+  onJoinHouse?: (code: string) => Promise<'joined' | 'not-found' | 'error'>;
+  /** Napusti kuću (briše i ogledalo u groups) */
+  onLeaveHouse?: () => Promise<void>;
+  /** Korisnik već ima cloud kuću — ne nudi pravljenje druge */
+  hasHouse?: boolean;
 }
 
 export const GroupsManager: React.FC<GroupsManagerProps> = ({
@@ -17,12 +28,18 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
   currentUser,
   groups,
   onSelectGroup,
+  onOpenHouse,
+  onCreateHouse,
+  onJoinHouse,
+  onLeaveHouse,
+  hasHouse,
 }) => {
   const isLight = theme === 'light';
   const [showCreate, setShowCreate] = useState(false);
   const [showJoin, setShowJoin] = useState(false);
   const [newGroupName, setNewGroupName] = useState('');
   const [newGroupDesc, setNewGroupDesc] = useState('');
+  const [createType, setCreateType] = useState<'group' | 'house'>('group');
   const [joinCode, setJoinCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
@@ -33,9 +50,19 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
     setLoading(true);
     setError('');
     try {
-      await createGroup(newGroupName.trim(), newGroupDesc.trim(), currentUser);
+      if (createType === 'house' && onCreateHouse) {
+        const ok = await onCreateHouse(newGroupName.trim());
+        if (!ok) {
+          setError('Kreiranje kuće nije uspelo — proveri vezu i pokušaj ponovo.');
+          setLoading(false);
+          return;
+        }
+      } else {
+        await createGroup(newGroupName.trim(), newGroupDesc.trim(), currentUser);
+      }
       setNewGroupName('');
       setNewGroupDesc('');
+      setCreateType('group');
       setShowCreate(false);
     } catch {
       setError('Failed to create group');
@@ -47,8 +74,23 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
     if (!joinCode.trim()) return;
     setLoading(true);
     setError('');
+    const code = joinCode.trim().toUpperCase();
     try {
-      const result = await joinGroup(joinCode.trim().toUpperCase(), currentUser);
+      if (onJoinHouse) {
+        const houseResult = await onJoinHouse(code);
+        if (houseResult === 'joined') {
+          setJoinCode('');
+          setShowJoin(false);
+          setLoading(false);
+          return;
+        }
+        if (houseResult === 'error') {
+          setError('Failed to join group');
+          setLoading(false);
+          return;
+        }
+      }
+      const result = await joinGroup(code, currentUser);
       if (result) {
         setJoinCode('');
         setShowJoin(false);
@@ -156,24 +198,59 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
           <p className={`text-xs font-semibold mb-3 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
             {t('groups.createGroup')}
           </p>
+          {onCreateHouse && (
+            <div className="flex gap-2 mb-3">
+              {(['group', 'house'] as const).map((type) => {
+                const active = createType === type;
+                const disabled = type === 'house' && !!hasHouse;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => { setCreateType(type); setError(''); }}
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                      active
+                        ? type === 'house'
+                          ? 'bg-[#7f9c78] text-white border-[#7f9c78]'
+                          : 'bg-[#c67a2e] text-white border-[#c67a2e]'
+                        : isLight
+                          ? 'border-stone-200 text-stone-600'
+                          : 'border-white/10 text-white/60'
+                    } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
+                  >
+                    {type === 'house' ? <Home className="w-3.5 h-3.5" /> : <Users className="w-3.5 h-3.5" />}
+                    {type === 'house' ? 'Kuća' : 'Grupa'}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {onCreateHouse && createType === 'house' && hasHouse && (
+            <p className={`text-[11px] mb-2 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
+              Već imaš kuću — napusti je u tabu Kuća da bi napravio/la novu.
+            </p>
+          )}
           <input
             type="text"
             value={newGroupName}
             onChange={(e) => setNewGroupName(e.target.value)}
-            placeholder={t('groups.groupName')}
-            className={`w-full px-4 py-3 rounded-xl border text-sm mb-2 ${
+            placeholder={createType === 'house' ? 'Ime kuće (npr. Stan na Vračaru)' : t('groups.groupName')}
+            className={`w-full px-4 py-3 rounded-xl border text-sm ${createType === 'house' ? 'mb-3' : 'mb-2'} ${
               isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
             }`}
           />
-          <input
-            type="text"
-            value={newGroupDesc}
-            onChange={(e) => setNewGroupDesc(e.target.value)}
-            placeholder={t('groups.description')}
-            className={`w-full px-4 py-3 rounded-xl border text-sm mb-3 ${
-              isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
-            }`}
-          />
+          {createType === 'group' && (
+            <input
+              type="text"
+              value={newGroupDesc}
+              onChange={(e) => setNewGroupDesc(e.target.value)}
+              placeholder={t('groups.description')}
+              className={`w-full px-4 py-3 rounded-xl border text-sm mb-3 ${
+                isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
+              }`}
+            />
+          )}
           <div className="flex gap-2">
             <button
               onClick={() => setShowCreate(false)}
@@ -185,10 +262,10 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             </button>
             <button
               onClick={handleCreate}
-              disabled={loading || !newGroupName.trim()}
+              disabled={loading || !newGroupName.trim() || (createType === 'house' && !!hasHouse)}
               className="flex-1 px-4 py-2.5 rounded-xl bg-[#c67a2e] text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
             >
-              {loading ? '...' : t('groups.createGroup')}
+              {loading ? '...' : createType === 'house' ? 'Napravi kuću' : t('groups.createGroup')}
             </button>
           </div>
           {error && <p className="text-xs text-[#c24b3e] mt-2">{error}</p>}
@@ -210,6 +287,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
         <div className="space-y-3">
           {groups.map((group) => {
             const isAdmin = group.members.find((m) => m.uid === currentUser.uid)?.role === 'admin';
+            const house = isHouseGroup(group);
             return (
               <div
                 key={group.id}
@@ -228,13 +306,20 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold text-white shrink-0"
                     style={{ background: group.color || '#f97316' }}
                   >
-                    {group.name[0]?.toUpperCase()}
+                    {house ? <Home className="w-5 h-5" /> : group.name[0]?.toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className={`text-sm font-bold truncate ${isLight ? 'text-stone-900' : 'text-white'}`}>
-                      {group.name}
-                    </p>
-                    <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <p className={`text-sm font-bold truncate ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                        {group.name}
+                      </p>
+                      {house && (
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#7f9c78]/15 text-[#7f9c78] text-[9px] font-bold uppercase tracking-wider shrink-0">
+                          <Home className="w-2.5 h-2.5" /> Kuća
+                        </span>
+                      )}
+                    </div>
+                    <p className={`text-[10px] truncate ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                       {group.members.length} member{group.members.length !== 1 ? 's' : ''} · {group.description || 'No description'}
                     </p>
                   </div>
@@ -247,7 +332,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                     <span className={`text-[10px] font-semibold uppercase tracking-wider ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                       {t('groups.joinCodeLabel')}
                     </span>
-                    {isAdmin && (
+                    {isAdmin && !house && (
                       <button
                         onClick={() => handleRefreshCode(group.id)}
                         className={`text-[10px] flex items-center gap-1 cursor-pointer ${isLight ? 'text-stone-400 hover:text-stone-600' : 'text-white/40 hover:text-white/60'}`}
@@ -284,7 +369,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                           <img src={m.photoURL} alt="" className="w-4 h-4 rounded-full object-cover" referrerPolicy="no-referrer" />
                         ) : (
                           <span className="w-4 h-4 rounded-full bg-stone-300 dark:bg-white/20 flex items-center justify-center text-[8px]">
-                            {m.displayName[0]?.toUpperCase()}
+                            {m.emoji || m.displayName[0]?.toUpperCase()}
                           </span>
                         )}
                         {m.displayName}
@@ -295,13 +380,42 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
 
                   {/* Actions */}
                   <div className="flex gap-2 mt-3">
-                    <button
-                      onClick={() => onSelectGroup(group)}
-                      className="flex-1 py-2 rounded-xl bg-[#c67a2e] text-white text-xs font-bold cursor-pointer"
-                    >
-                      {t('groups.openTasks')}
-                    </button>
-                    {isAdmin ? (
+                    {house && onOpenHouse ? (
+                      <button
+                        onClick={() => { haptic.lightTap(); onOpenHouse(group); }}
+                        className="flex-1 py-2 rounded-xl bg-[#7f9c78] text-white text-xs font-bold cursor-pointer"
+                      >
+                        Otvori kuću
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => onSelectGroup(group)}
+                        className="flex-1 py-2 rounded-xl bg-[#c67a2e] text-white text-xs font-bold cursor-pointer"
+                      >
+                        {t('groups.openTasks')}
+                      </button>
+                    )}
+                    {house && onOpenHouse && (
+                      <button
+                        onClick={() => { haptic.lightTap(); onSelectGroup(group); }}
+                        className="px-3 py-2 rounded-xl bg-[#7f9c78]/10 text-[#7f9c78] text-xs font-bold cursor-pointer"
+                      >
+                        Zadaci
+                      </button>
+                    )}
+                    {house ? (
+                      <button
+                        onClick={() => {
+                          haptic.deleteAction();
+                          if (onLeaveHouse) onLeaveHouse();
+                          else handleLeave(group.id);
+                        }}
+                        className="p-2 rounded-xl bg-[#c24b3e]/10 text-[#c24b3e] cursor-pointer"
+                        title="Napusti kuću"
+                      >
+                        <LogOut className="w-4 h-4" />
+                      </button>
+                    ) : isAdmin ? (
                       <button
                         onClick={() => handleDelete(group.id)}
                         className="p-2 rounded-xl bg-[#c24b3e]/10 text-[#c24b3e] cursor-pointer"

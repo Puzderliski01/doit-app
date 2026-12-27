@@ -40,6 +40,7 @@ import {
   leaveCloudHouse,
   pushHouseState,
   subscribeHouseDoc,
+  syncHouseGroupDoc,
   type HouseIdentity,
 } from './cloud';
 import type { HouseAvailability, HouseMember, HouseRepeat, HouseShift, HouseState, HouseTask } from './types';
@@ -287,6 +288,7 @@ export function HouseProvider({ children }: { children: ReactNode }) {
       return undefined;
     }
     setSyncStatus('connecting');
+    let mirrorEnsured = false;
     const unsub = subscribeHouseDoc(
       houseId,
       (remote) => {
@@ -299,6 +301,13 @@ export function HouseProvider({ children }: { children: ReactNode }) {
         setS(next);
         persistState(activeUid, next);
         setSyncStatus('live');
+        // Stare kuće (pre groups ogledala) ga dobiju na prvom snapshotu.
+        if (!mirrorEnsured) {
+          mirrorEnsured = true;
+          syncHouseGroupDoc(houseId, next).catch((err) => {
+            console.warn('[House] Group mirror ensure failed:', err);
+          });
+        }
       },
       (err) => {
         if (err.message === 'house-deleted') {

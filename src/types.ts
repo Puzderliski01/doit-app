@@ -318,6 +318,8 @@ export interface TrainerSuggestion {
 }
 
 // Group Types
+export type GroupType = 'group' | 'house';
+
 export interface GroupMember {
   uid: string;
   displayName: string;
@@ -325,6 +327,8 @@ export interface GroupMember {
   photoURL?: string;
   role: 'admin' | 'member';
   joinedAt: string;
+  /** emoji iz kuće (za type: 'house' ogledalo) */
+  emoji?: string;
 }
 
 export interface Group {
@@ -337,6 +341,10 @@ export interface Group {
   memberUids?: string[];
   createdAt: string;
   color?: string;
+  /** 'house' = ogledalo cloud kuće (groups/{houseId}) */
+  type?: GroupType;
+  /** houses/{id} za type: 'house' */
+  houseId?: string;
 }
 
 export interface GroupTask extends Task {

@@ -1,13 +1,8 @@
 import jsPDF from 'jspdf';
-import 'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
 import { Task, Category, FitnessEntry, UserProfile } from '../types';
-
-// Extend jsPDF with autotable types
-declare module 'jspdf' {
-  interface jsPDF {
-    autoTable: (options: any) => jsPDF;
-  }
-}
+import { monthlyExpenseReport } from '../house/report';
+import type { HouseState } from '../house/types';
 
 const PRIORITY_LABELS: Record<string, string> = {
   urgent: 'URGENT',
@@ -94,7 +89,7 @@ export function exportTasksPDF(tasks: Task[], categories: Category[]): void {
         ];
       });
 
-    doc.autoTable({
+    autoTable(doc, {
       startY: 56,
       head: [['Task', 'Priority', 'Category', 'Due', 'Status', 'Subtasks']],
       body: pendingData,
@@ -136,7 +131,7 @@ export function exportTasksPDF(tasks: Task[], categories: Category[]): void {
       ];
     });
 
-    doc.autoTable({
+    autoTable(doc, {
       startY: actualStart + 4,
       head: [['Task', 'Priority', 'Category', 'Completed', 'Subtasks']],
       body: completedData,
@@ -235,7 +230,7 @@ export function exportFitnessPDF(
         entry.mood || '-',
       ]);
 
-    doc.autoTable({
+    autoTable(doc, {
       startY: tableStartY + 4,
       head: [['Date', 'Exercise', 'Muscle Group', 'Sets', 'Volume', 'Duration', 'Mood']],
       body: tableData,
@@ -269,4 +264,179 @@ export function exportFitnessPDF(
   }
 
   doc.save(`doit-fitness-${new Date().toISOString().split('T')[0]}.pdf`);
+}
+
+/* ===== Kuća — mesečni izveštaj troškova ===== */
+
+/** Standardni PDF fontovi (Helvetica) nemaju č/ć/đ — transliteruj + skini emoji. */
+function toPdfText(input: string): string {
+  return input
+    .replace(/[–—]/g, '-')
+    .replace(/[čć]/g, 'c')
+    .replace(/[ČĆ]/g, 'C')
+    .replace(/đ/g, 'dj')
+    .replace(/Đ/g, 'Dj')
+    .replace(/š/g, 's')
+    .replace(/Š/g, 'S')
+    .replace(/ž/g, 'z')
+    .replace(/Ž/g, 'Z')
+    .replace(/[^\x20-\x7E]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** 4860 → "4.860" (deterministički, bez Intl nbsp-a) */
+function formatRsd(n: number): string {
+  const sign = n < 0 ? '-' : '';
+  const abs = Math.abs(Math.round(n)).toString();
+  return `${sign}${abs.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+}
+
+/** "2026-12-27" → "27.12.2026." */
+function formatReportDate(d: string): string {
+  const [y, m, day] = d.slice(0, 10).split('-');
+  return y && m && day ? `${day}.${m}.${y}.` : d;
+}
+
+export function exportHouseExpensesPDF(s: HouseState, monthKey: string): void {
+  const report = monthlyExpenseReport(s, monthKey);
+  const doc = new jsPDF();
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const memberName = (id: string) => toPdfText(s.members.find((m) => m.id === id)?.name ?? '-');
+  const money = (n: number) => `${formatRsd(n)} RSD`;
+
+  // Header
+  doc.setFontSize(20);
+  doc.setTextColor(26, 35, 50);
+  doc.text('DoIT House - Expense Report', pageWidth / 2, 20, { align: 'center' });
+
+  doc.setFontSize(10);
+  doc.setTextColor(138, 150, 168);
+  const generated = new Date().toLocaleDateString('en-GB');
+  doc.text(`${report.label}  |  Generated ${generated}`, pageWidth / 2, 28, { align: 'center' });
+
+  doc.setFontSize(10);
+  doc.setTextColor(60, 70, 88);
+  doc.text(
+    `Total: ${money(report.total)}  |  Members: ${report.memberCount}  |  Expenses: ${report.expenses.length}  |  Settled: ${money(report.settlementTotal)}`,
+    pageWidth / 2,
+    36,
+    { align: 'center' },
+  );
+
+  doc.setDrawColor(238, 242, 246);
+  doc.line(14, 40, pageWidth - 14, 40);
+
+  // Per-member table
+  doc.setFontSize(14);
+  doc.setTextColor(26, 35, 50);
+  doc.text('Per member', 14, 50);
+
+  const memberRows = report.rows.map((r) => [
+    toPdfText(r.name),
+    formatRsd(r.paid),
+    formatRsd(r.share),
+    r.balance > 0 ? `+${formatRsd(r.balance)}` : formatRsd(r.balance),
+    r.balance > 0 ? 'is owed' : r.balance < 0 ? 'owes' : 'settled',
+  ]);
+
+  autoTable(doc, {
+    startY: 54,
+    head: [['Member', 'Paid (RSD)', 'Share (RSD)', 'Balance (RSD)', 'Status']],
+    body: memberRows,
+    styles: { fontSize: 9, cellPadding: 3 },
+    headStyles: { fillColor: [198, 166, 103], textColor: 255 },
+    alternateRowStyles: { fillColor: [250, 247, 240] },
+    columnStyles: {
+      1: { halign: 'right' },
+      2: { halign: 'right' },
+      3: { halign: 'right' },
+      4: { halign: 'center' },
+    },
+  });
+
+  // Expenses table
+  let lastY: number = (doc as any).lastAutoTable?.finalY ?? 54;
+  if (lastY > pageHeight - 45) {
+    doc.addPage();
+    lastY = 10;
+  }
+  doc.setFontSize(14);
+  doc.setTextColor(26, 35, 50);
+  doc.text('Expenses', 14, lastY + 12);
+
+  if (report.expenses.length === 0) {
+    doc.setFontSize(10);
+    doc.setTextColor(120, 130, 145);
+    doc.text('No expenses in this month.', 14, lastY + 20);
+    lastY += 20;
+  } else {
+    const expenseRows = report.expenses.map((e) => [
+      formatReportDate(e.createdAt),
+      toPdfText(e.description).slice(0, 60),
+      memberName(e.paidBy),
+      formatRsd(e.amount),
+    ]);
+    autoTable(doc, {
+      startY: lastY + 16,
+      head: [['Date', 'Description', 'Paid by', 'Amount (RSD)']],
+      body: expenseRows,
+      styles: { fontSize: 9, cellPadding: 3 },
+      headStyles: { fillColor: [61, 165, 120], textColor: 255 },
+      alternateRowStyles: { fillColor: [240, 250, 245] },
+      columnStyles: {
+        0: { cellWidth: 26 },
+        2: { cellWidth: 38 },
+        3: { cellWidth: 30, halign: 'right' },
+      },
+    });
+    lastY = (doc as any).lastAutoTable?.finalY ?? lastY + 16;
+  }
+
+  // Settlements (samo ako ih ima u mesecu)
+  if (report.settlements.length > 0) {
+    if (lastY > pageHeight - 50) {
+      doc.addPage();
+      lastY = 10;
+    }
+    doc.setFontSize(14);
+    doc.setTextColor(26, 35, 50);
+    doc.text('Settlements', 14, lastY + 12);
+
+    const settlementRows = report.settlements.map((st) => [
+      formatReportDate(st.createdAt),
+      memberName(st.fromId),
+      memberName(st.toId),
+      formatRsd(st.amount),
+    ]);
+    autoTable(doc, {
+      startY: lastY + 16,
+      head: [['Date', 'From', 'To', 'Amount (RSD)']],
+      body: settlementRows,
+      styles: { fontSize: 9, cellPadding: 3 },
+      headStyles: { fillColor: [138, 150, 168], textColor: 255 },
+      alternateRowStyles: { fillColor: [245, 248, 252] },
+      columnStyles: {
+        0: { cellWidth: 26 },
+        3: { cellWidth: 30, halign: 'right' },
+      },
+    });
+  }
+
+  // Footer
+  const pageCount = doc.getNumberOfPages();
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setFontSize(8);
+    doc.setTextColor(176, 188, 200);
+    doc.text(
+      `DoIT House - Expense Report - Page ${i} of ${pageCount}`,
+      pageWidth / 2,
+      pageHeight - 10,
+      { align: 'center' },
+    );
+  }
+
+  doc.save(`doit-kuca-troskovi-${monthKey}.pdf`);
 }
