@@ -21,6 +21,7 @@ import { startBackgroundPoller, stopBackgroundPoller } from './utils/backgroundN
 import { useAppNotifications } from './features/notifications/useAppNotifications';
 import { useHouseNotifications } from './features/notifications/useHouseNotifications';
 import { useNativeReminders } from './features/notifications/useNativeReminders';
+import { useNativeWidget } from './features/widget/useNativeWidget';
 import { useSettings } from './features/settings/useSettings';
 import { eventBus } from './core/eventBus';
 import { useTasks } from './features/tasks/useTasks';
@@ -285,6 +286,22 @@ export default function App() {
       }
     },
     onOpenHouse: () => setCurrentView('house'),
+  });
+
+  // Android home screen widget: današnji zadaci + „u kupovini sam" dugme
+  useNativeWidget({
+    tasks,
+    onOpenTask: (taskId) => {
+      const target = tasks.find((t) => t.id === taskId);
+      if (target) {
+        setEditingTask(target);
+        setIsTaskModalOpen(true);
+      } else if (taskId.startsWith('house:')) {
+        setCurrentView('house');
+      } else {
+        setCurrentView('tasks');
+      }
+    },
   });
 
   // Firestore sync: subscriptions, migracije, polling, localStorage cache

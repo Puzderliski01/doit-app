@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DoIT</string>
+    <string name="title_activity_main">DoIT</string>
+    <string name="package_name">doit.app</string>
+    <string name="custom_url_scheme">doit.app</string>
+
+    <!-- Home screen widget (Faza 3, tacka 2) -->
+    <string name="widget_name">DoIT — današnji zadaci</string>
+    <string name="widget_description">Današnji zadaci i dugme „U kupovini sam“</string>
+    <string name="widget_brand">DoIT</string>
+    <string name="widget_empty">Nema zadataka za danas</string>
+    <string name="widget_not_synced">Otvori DoIT da učitam zadatke</string>
+    <string name="widget_shopping_idle">U kupovini sam</string>
+    <string name="widget_shopping_done">Završi kupovinu</string>
+    <string name="widget_shopping_status_default">Lista za kupovinu</string>
+    <string name="widget_shopping_status_mine">Ti si u kupovini</string>
+</resources>
