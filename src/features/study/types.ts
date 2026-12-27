@@ -65,6 +65,8 @@ export interface PomodoroState {
   phase: PomodoroPhase;
   /** ISO timestamp kada je faza počela (preživljava reload) */
   phaseStartedAt: string | null;
+  /** Preostale sekunde zamrznute na pauzi; null kad faza nije pauzirana. */
+  pausedRemainingSeconds: number | null;
   /** završeni fokus ciklusi u ovom "sdanjem" nizu */
   completedCycles: number;
   running: boolean;
@@ -107,6 +109,7 @@ export const DEFAULT_STUDY_STATE: StudyState = {
   pomodoroState: {
     phase: 'focus',
     phaseStartedAt: null,
+    pausedRemainingSeconds: null,
     completedCycles: 0,
     running: false,
   },

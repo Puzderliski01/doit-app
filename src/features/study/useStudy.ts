@@ -18,6 +18,7 @@ import { DEFAULT_STUDY_STATE, type StudyState } from './types';
 
 export function useStudy(userId?: string | null) {
   const [state, setState] = useState<StudyState>(() => studyStore.load(userId ?? null));
+  const stateRef = useRef(state);
   const actions = useMemo(() => createStudyActions(studyStore), []);
   const userIdRef = useRef(userId ?? null);
   const loadedForRef = useRef<string | null>(userId ?? null);
@@ -28,15 +29,21 @@ export function useStudy(userId?: string | null) {
     userIdRef.current = nextId;
     if (loadedForRef.current === nextId) return;
     loadedForRef.current = nextId;
-    setState(studyStore.load(nextId));
+    const loaded = studyStore.load(nextId);
+    stateRef.current = loaded;
+    setState(loaded);
   }, [userId]);
 
   const update = useCallback((updater: (prev: StudyState) => StudyState) => {
-    setState((prev) => {
-      const next = updater(prev);
-      studyStore.save(next, userIdRef.current);
-      return next;
-    });
+    // Akcije emituju eventBus događaje (npr. study:session-completed), a React
+    // ne dozvoljava setState drugih komponenti dok traje render. Zato se novo
+    // stanje računa sinhrono iz ref-a, van setState updatera.
+    const prev = stateRef.current;
+    const next = updater(prev);
+    if (next === prev) return;
+    stateRef.current = next;
+    setState(next);
+    studyStore.save(next, userIdRef.current);
   }, []);
 
   const today = toLocalDateKey();
@@ -65,8 +72,10 @@ export function useStudy(userId?: string | null) {
   );
 
   const reset = useCallback(() => {
-    setState({ ...DEFAULT_STUDY_STATE });
-    studyStore.save(DEFAULT_STUDY_STATE, userIdRef.current);
+    const fresh: StudyState = { ...DEFAULT_STUDY_STATE };
+    stateRef.current = fresh;
+    setState(fresh);
+    studyStore.save(fresh, userIdRef.current);
   }, []);
 
   return {
@@ -95,9 +104,9 @@ export function useStudy(userId?: string | null) {
         update((prev) => actions.setTargets(prev, targets, userIdRef.current)),
       setPomodoro: (pomodoro: Parameters<typeof actions.setPomodoro>[1]) =>
         update((prev) => actions.setPomodoro(prev, pomodoro, userIdRef.current)),
-      startPomodoro: () => update((prev) => actions.startPomodoro(prev, userIdRef.current)),
-      pausePomodoro: () => update((prev) => actions.pausePomodoro(prev, userIdRef.current)),
-      skipPomodoro: () => update((prev) => actions.skipPomodoro(prev, userIdRef.current)),
+      startPomodoro: (now?: Date) => update((prev) => actions.startPomodoro(prev, userIdRef.current, now)),
+      pausePomodoro: (now?: Date) => update((prev) => actions.pausePomodoro(prev, userIdRef.current, now)),
+      skipPomodoro: (now?: Date) => update((prev) => actions.skipPomodoro(prev, userIdRef.current, now)),
       finishPomodoroPhase: () => update((prev) => actions.finishPomodoroPhase(prev, userIdRef.current)),
     },
   };

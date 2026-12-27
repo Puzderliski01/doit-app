@@ -292,6 +292,8 @@ export const StudyView: React.FC<StudyViewProps> = ({ theme, userId }) => {
     const remaining = Math.max(0, pomodoroRemaining);
     const elapsed = Math.max(0, totalSeconds - remaining);
     const percent = totalSeconds > 0 ? (elapsed / totalSeconds) * 100 : 0;
+    // Trajanje faza se ne menja dok je faza u toku (aktivna ili pauzirana).
+    const phaseInProgress = p.running || p.phaseStartedAt !== null || p.pausedRemainingSeconds !== null;
 
     return (
       <div className="space-y-4">
@@ -323,7 +325,9 @@ export const StudyView: React.FC<StudyViewProps> = ({ theme, userId }) => {
               <button
                 onClick={() => {
                   haptic.lightTap();
-                  actions.pausePomodoro();
+                  const current = new Date();
+                  setNow(current);
+                  actions.pausePomodoro(current);
                 }}
                 className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold ${
                   isLight ? 'bg-stone-100 text-stone-700' : 'bg-white/5 text-white/70'
@@ -335,17 +339,22 @@ export const StudyView: React.FC<StudyViewProps> = ({ theme, userId }) => {
               <button
                 onClick={() => {
                   haptic.mediumClick();
-                  actions.startPomodoro();
+                  const current = new Date();
+                  setNow(current);
+                  actions.startPomodoro(current);
                 }}
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#c6a667] py-3 text-sm font-bold text-[#14120e] active:scale-[0.98]"
               >
-                <Play className="w-4 h-4" /> {p.phaseStartedAt ? 'Nastavi' : 'Pokreni fokus'}
+                <Play className="w-4 h-4" />{' '}
+                {p.phaseStartedAt ? 'Nastavi' : p.phase === 'focus' ? 'Pokreni fokus' : 'Pokreni pauzu'}
               </button>
             )}
             <button
               onClick={() => {
                 haptic.lightTap();
-                actions.skipPomodoro();
+                const current = new Date();
+                setNow(current);
+                actions.skipPomodoro(current);
               }}
               className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium ${
                 isLight ? 'bg-stone-100 text-stone-500' : 'bg-white/5 text-white/40'
@@ -375,7 +384,8 @@ export const StudyView: React.FC<StudyViewProps> = ({ theme, userId }) => {
                   type="number"
                   min={1}
                   max={key === 'cyclesBeforeLongBreak' ? 12 : 180}
-                  className={inputCls}
+                  className={`${inputCls} disabled:cursor-not-allowed disabled:opacity-50`}
+                  disabled={phaseInProgress}
                   value={state.pomodoro[key]}
                   onChange={(e) => actions.setPomodoro({ [key]: Number(e.target.value) })}
                 />

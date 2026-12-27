@@ -79,6 +79,7 @@ describe('hud — summarizeFocus', () => {
     pomodoroState: {
       phase: 'focus',
       phaseStartedAt: null,
+      pausedRemainingSeconds: null,
       completedCycles: 0,
       running: false,
     },
@@ -97,6 +98,7 @@ describe('hud — summarizeFocus', () => {
       pomodoroState: {
         phase: 'focus',
         phaseStartedAt: '2026-12-23T11:00:00Z',
+        pausedRemainingSeconds: null,
         completedCycles: 0,
         running: true,
       },

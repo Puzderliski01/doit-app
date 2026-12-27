@@ -198,10 +198,100 @@ describe('study — pomodoro faze', () => {
     assert.equal(state.completedCycles, 1);
     assert.equal(state.running, false);
     assert.equal(state.phaseStartedAt, null);
+    assert.equal(state.pausedRemainingSeconds, null);
 
     const brk = completePhase({ ...DEFAULT_STUDY_STATE.pomodoroState, phase: 'shortBreak' as const });
     assert.equal(brk.wasFocus, false);
     assert.equal(brk.state.completedCycles, 0);
+  });
+
+  test('phaseRemainingSeconds ne prelazi ukupno trajanje kad je now u prošlosti', () => {
+    // Regresija: stale `now` iz mount-a je davao 25:25 odmah posle starta.
+    const started = new Date(2026, 11, 25, 22, 0, 25);
+    const state = {
+      ...DEFAULT_STUDY_STATE.pomodoroState,
+      phaseStartedAt: started.toISOString(),
+      running: true,
+    };
+    const staleNow = new Date(2026, 11, 25, 22, 0, 0);
+    assert.equal(phaseRemainingSeconds(state, DEFAULT_STUDY_STATE.pomodoro, staleNow), 25 * 60);
+  });
+
+  test('pauza zamrzava preostalo vreme, a nastavak ide od tog trenutka', () => {
+    const { restore } = useMemoryLocalStorage();
+    try {
+      const store = createStudyStore();
+      const actions = createStudyActions(store);
+      const t0 = new Date(2026, 11, 25, 22, 0, 0);
+      const t13 = new Date(2026, 11, 25, 22, 0, 13);
+      const tLater = new Date(2026, 11, 25, 22, 30, 0);
+
+      let state: StudyState = { ...DEFAULT_STUDY_STATE };
+      state = actions.startPomodoro(state, null, t0);
+      assert.equal(phaseRemainingSeconds(state.pomodoroState, state.pomodoro, t0), 25 * 60);
+      assert.equal(phaseRemainingSeconds(state.pomodoroState, state.pomodoro, t13), 25 * 60 - 13);
+
+      state = actions.pausePomodoro(state, null, t13);
+      assert.equal(state.pomodoroState.running, false);
+      assert.equal(state.pomodoroState.pausedRemainingSeconds, 25 * 60 - 13);
+
+      // dok je pauza, vreme stoji bez obzira na now i reload
+      assert.equal(phaseRemainingSeconds(state.pomodoroState, state.pomodoro, tLater), 25 * 60 - 13);
+      const reloaded = store.load(null);
+      assert.equal(phaseRemainingSeconds(reloaded.pomodoroState, reloaded.pomodoro, tLater), 25 * 60 - 13);
+
+      // nastavak posle pola sata: i dalje 24:47, ne resetuje se na 25:00
+      state = actions.startPomodoro(reloaded, null, tLater);
+      assert.equal(state.pomodoroState.running, true);
+      assert.equal(phaseRemainingSeconds(state.pomodoroState, state.pomodoro, tLater), 25 * 60 - 13);
+      assert.equal(
+        phaseRemainingSeconds(state.pomodoroState, state.pomodoro, new Date(tLater.getTime() + 1000)),
+        25 * 60 - 14
+      );
+    } finally {
+      restore();
+    }
+  });
+
+  test('startPomodoro dok faza već teče ne resetuje phaseStartedAt', () => {
+    const { restore } = useMemoryLocalStorage();
+    try {
+      const store = createStudyStore();
+      const actions = createStudyActions(store);
+      const t0 = new Date(2026, 11, 25, 22, 0, 0);
+      const t5 = new Date(2026, 11, 25, 22, 0, 5);
+
+      const state = actions.startPomodoro({ ...DEFAULT_STUDY_STATE }, null, t0);
+      const startedAt = state.pomodoroState.phaseStartedAt;
+      const same = actions.startPomodoro(state, null, t5);
+      assert.equal(same, state);
+      assert.equal(same.pomodoroState.phaseStartedAt, startedAt);
+      assert.equal(phaseRemainingSeconds(same.pomodoroState, same.pomodoro, t5), 25 * 60 - 5);
+    } finally {
+      restore();
+    }
+  });
+
+  test('skipPomodoro prelazi na sledeću fazu od punog trajanja i čisti pauzu', () => {
+    const { restore } = useMemoryLocalStorage();
+    try {
+      const store = createStudyStore();
+      const actions = createStudyActions(store);
+      const t0 = new Date(2026, 11, 25, 22, 0, 0);
+      const t13 = new Date(2026, 11, 25, 22, 0, 13);
+
+      let state: StudyState = { ...DEFAULT_STUDY_STATE };
+      state = actions.startPomodoro(state, null, t0);
+      state = actions.pausePomodoro(state, null, t13);
+      state = actions.skipPomodoro(state, null, t13);
+
+      assert.equal(state.pomodoroState.phase, 'shortBreak');
+      assert.equal(state.pomodoroState.running, true);
+      assert.equal(state.pomodoroState.pausedRemainingSeconds, null);
+      assert.equal(phaseRemainingSeconds(state.pomodoroState, state.pomodoro, t13), 5 * 60);
+    } finally {
+      restore();
+    }
   });
 });
 

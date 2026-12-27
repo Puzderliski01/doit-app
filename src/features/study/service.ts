@@ -194,21 +194,37 @@ export function phaseMinutes(settings: PomodoroSettings, phase: PomodoroPhase): 
   return settings.longBreakMinutes;
 }
 
+export function phaseTotalSeconds(settings: PomodoroSettings, phase: PomodoroPhase): number {
+  return phaseMinutes(settings, phase) * 60;
+}
+
 /**
- * Koliko je preostalo u fazi (sekunde), računa se iz `phaseStartedAt`
- * pa je tačan i posle pozadine/restarta. Negativno = faza je istekla.
+ * Koliko je preostalo u fazi (sekunde).
+ *  - pauzirana faza: vraća zamrznuti `pausedRemainingSeconds` (ne teče dok je pauza);
+ *  - aktivna/nezapočeta: računa iz `phaseStartedAt`, pa je tačan i posle
+ *    pozadine/restarta. Rezultat se nikad ne penje iznad trajanja faze
+ *    (zaštita od stale `now` u prošlosti); negativan = faza je istekla.
  */
 export function phaseRemainingSeconds(
   state: PomodoroState,
   settings: PomodoroSettings,
   now: Date = new Date()
 ): number {
-  if (!state.phaseStartedAt) return phaseMinutes(settings, state.phase) * 60;
+  const totalSeconds = phaseTotalSeconds(settings, state.phase);
+
+  if (
+    !state.running &&
+    typeof state.pausedRemainingSeconds === 'number' &&
+    Number.isFinite(state.pausedRemainingSeconds)
+  ) {
+    return Math.min(totalSeconds, Math.max(0, Math.floor(state.pausedRemainingSeconds)));
+  }
+
+  if (!state.phaseStartedAt) return totalSeconds;
   const started = new Date(state.phaseStartedAt).getTime();
-  if (!Number.isFinite(started)) return phaseMinutes(settings, state.phase) * 60;
-  const totalSeconds = phaseMinutes(settings, state.phase) * 60;
+  if (!Number.isFinite(started)) return totalSeconds;
   const elapsed = Math.floor((now.getTime() - started) / 1000);
-  return totalSeconds - elapsed;
+  return Math.min(totalSeconds, totalSeconds - elapsed);
 }
 
 /** Sledeća faza posle završene (bilo da je istekla ili je korisnik preskočio). */
@@ -237,6 +253,7 @@ export function completePhase(state: PomodoroState): { state: PomodoroState; was
       completedCycles,
       phase: nextPhase(state),
       phaseStartedAt: null,
+      pausedRemainingSeconds: null,
       running: false,
     },
     wasFocus,
@@ -468,16 +485,51 @@ export function createStudyActions(store: StudyStore = studyStore) {
   }
 
   function startPomodoro(state: StudyState, userId?: string | null, now: Date = new Date()): StudyState {
+    const p = state.pomodoroState;
+    // Već teče: ne diraj phaseStartedAt (inače bi svaki klik resetovao fazu).
+    if (p.running) return state;
+
+    const total = phaseTotalSeconds(state.pomodoro, p.phase);
+    let remaining: number;
+    if (typeof p.pausedRemainingSeconds === 'number' && Number.isFinite(p.pausedRemainingSeconds)) {
+      remaining = Math.min(total, Math.max(0, Math.floor(p.pausedRemainingSeconds)));
+    } else if (p.phaseStartedAt) {
+      // Stariji zapis bez pausedRemainingSeconds: nastavi od trenutnog ostatka.
+      remaining = Math.min(total, Math.max(0, phaseRemainingSeconds(p, state.pomodoro, now)));
+    } else {
+      remaining = total;
+    }
+
+    // phaseStartedAt se pomera u prošlost za već protekao deo, pa je
+    // preostalo vreme odmah tačno (i posle reload-a / pauze).
+    const startedAt = new Date(now.getTime() - (total - remaining) * 1000);
     const next: StudyState = {
       ...state,
-      pomodoroState: { ...state.pomodoroState, phaseStartedAt: now.toISOString(), running: true },
+      pomodoroState: {
+        ...p,
+        phaseStartedAt: startedAt.toISOString(),
+        pausedRemainingSeconds: null,
+        running: true,
+      },
     };
     store.save(next, userId);
     return next;
   }
 
-  function pausePomodoro(state: StudyState, userId?: string | null): StudyState {
-    const next: StudyState = { ...state, pomodoroState: { ...state.pomodoroState, running: false } };
+  function pausePomodoro(state: StudyState, userId?: string | null, now: Date = new Date()): StudyState {
+    const p = state.pomodoroState;
+    if (!p.running) return state;
+
+    const total = phaseTotalSeconds(state.pomodoro, p.phase);
+    const remaining = Math.min(total, Math.max(0, phaseRemainingSeconds(p, state.pomodoro, now)));
+    const next: StudyState = {
+      ...state,
+      pomodoroState: {
+        ...p,
+        running: false,
+        pausedRemainingSeconds: remaining,
+      },
+    };
     store.save(next, userId);
     return next;
   }
@@ -486,7 +538,12 @@ export function createStudyActions(store: StudyStore = studyStore) {
     const { state: completed } = completePhase(state.pomodoroState);
     const next: StudyState = {
       ...state,
-      pomodoroState: { ...completed, phaseStartedAt: now.toISOString(), running: true },
+      pomodoroState: {
+        ...completed,
+        phaseStartedAt: now.toISOString(),
+        pausedRemainingSeconds: null,
+        running: true,
+      },
     };
     store.save(next, userId);
     return next;
