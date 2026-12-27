@@ -19,7 +19,7 @@ import {
   Users,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import type { AuthUser, Category, FilterStatus, Group, Priority, RecurringType, Task } from '../../types';
+import type { AuthUser, Category, FilterStatus, FitnessEntry, Group, Priority, RecurringType, Task } from '../../types';
 import type { User } from 'firebase/auth';
 import type { TaskGroup } from '../../utils/taskHelpers';
 import { t } from '../../i18n';
@@ -118,7 +118,11 @@ export interface TasksViewProps {
   showHouseTasks?: boolean;
   onToggleHouseTasks?: () => void;
   houseTaskCount?: number;
+  /** Fitnes zapisi za jedinstveni kalendar (Faza 2: Kalendar) */
+  workouts?: FitnessEntry[];
 }
+
+const EMPTY_WORKOUTS: FitnessEntry[] = [];
 
 export function TasksView({
   theme,
@@ -150,6 +154,7 @@ export function TasksView({
   showHouseTasks = true,
   onToggleHouseTasks,
   houseTaskCount = 0,
+  workouts = EMPTY_WORKOUTS,
 }: TasksViewProps) {
   const {
     searchQuery, setSearchQuery,
@@ -187,7 +192,7 @@ export function TasksView({
   } = actions;
 
   // Kuća je grupa tipa 'house' — Groups tab je povezuje sa cloud kućom.
-  const { houseId, createHouse, joinHouse, leaveHouse } = useHouse();
+  const { s: houseState, houseId, createHouse, joinHouse, leaveHouse, completeShift, uncompleteShift } = useHouse();
   const openHouse = () => {
     setSelectedGroup(null);
     setSubView('house');
@@ -697,6 +702,13 @@ export function TasksView({
             onToggleComplete={(id) => {
               const task = tasks.find(t => t.id === id);
               if (task) onToggleComplete(task);
+            }}
+            house={houseState}
+            workouts={workouts}
+            onToggleHouseShift={(taskId, key) => {
+              const shift = houseState.shifts.find(x => x.taskId === taskId && x.key === key);
+              if (shift?.status === 'done') uncompleteShift(taskId, key);
+              else completeShift(taskId, key);
             }}
           />
         </Suspense>

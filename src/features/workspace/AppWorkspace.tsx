@@ -326,6 +326,7 @@ export function AppWorkspace({
             showHouseTasks={userProfile.showHouseTasksInList !== false}
             onToggleHouseTasks={() => setUserProfile(prev => ({ ...prev, showHouseTasksInList: prev.showHouseTasksInList === false }))}
             houseTaskCount={houseTaskCount}
+            workouts={fitnessEntries}
           />
         </Suspense>
       )}
@@ -449,6 +450,7 @@ export function AppWorkspace({
             showHouseTasks={userProfile.showHouseTasksInList !== false}
             onToggleHouseTasks={() => setUserProfile(prev => ({ ...prev, showHouseTasksInList: prev.showHouseTasksInList === false }))}
             houseTaskCount={houseTaskCount}
+            workouts={fitnessEntries}
           />
         </Suspense>
       )}
