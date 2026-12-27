@@ -16,7 +16,8 @@ import {
   Flame,
   Wifi,
   CheckCheck,
-  RefreshCw
+  RefreshCw,
+  Home
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { haptic } from '../utils/haptics';
@@ -117,6 +118,8 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
         return <Flame className={`w-4 h-4 ${isLight ? 'text-orange-500' : 'text-orange-400'}`} />;
       case 'recurring':
         return <RefreshCw className={`w-4 h-4 ${isLight ? 'text-purple-500' : 'text-purple-400'}`} />;
+      case 'house':
+        return <Home className={`w-4 h-4 ${isLight ? 'text-amber-600' : 'text-[#c6a667]'}`} />;
       default:
         return <Bell className={`w-4 h-4 ${isLight ? 'text-stone-600' : 'text-white/80'}`} />;
     }
@@ -239,7 +242,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
               <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
                 <div className="flex items-center gap-2">
                   <span className={`text-xs ${isLight ? 'text-stone-500' : 'text-white/50'}`}>Filter:</span>
-                  {(['all', 'deadline', 'overdue', 'subtask_complete', 'sync'] as const).map(filter => (
+                  {(['all', 'deadline', 'overdue', 'subtask_complete', 'sync', 'house'] as const).map(filter => (
                     <button
                       key={filter}
                       onClick={() => {

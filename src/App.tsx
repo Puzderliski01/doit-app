@@ -19,6 +19,7 @@ import { DEFAULT_USER_PROFILE, DEFAULT_FITNESS_STATS } from './utils/fitness';
 import { setLanguage } from './i18n';
 import { startBackgroundPoller, stopBackgroundPoller } from './utils/backgroundNotifier';
 import { useAppNotifications } from './features/notifications/useAppNotifications';
+import { useHouseNotifications } from './features/notifications/useHouseNotifications';
 import { useSettings } from './features/settings/useSettings';
 import { eventBus } from './core/eventBus';
 import { useTasks } from './features/tasks/useTasks';
@@ -258,6 +259,9 @@ export default function App() {
     handleToastAction,
     logReminderEmail,
   } = notifications;
+
+  // House događaji (tvoj red, pasus, "u marketu") → app notifikacije
+  useHouseNotifications(triggerAppNotification);
 
   // Firestore sync: subscriptions, migracije, polling, localStorage cache
   useFirestoreSync({

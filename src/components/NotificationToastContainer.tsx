@@ -11,7 +11,8 @@ import {
   Flame, 
   X,
   ArrowRight,
-  RefreshCw
+  RefreshCw,
+  Home
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { haptic } from '../utils/haptics';
@@ -49,6 +50,8 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
         return <Flame className="w-4 h-4 text-orange-400" />;
       case 'recurring':
         return <RefreshCw className="w-4 h-4 text-purple-400" />;
+      case 'house':
+        return <Home className="w-4 h-4 text-[#c6a667]" />;
       default:
         return <Bell className="w-4 h-4 text-white/80" />;
     }
@@ -69,6 +72,8 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
           return 'border-cyan-300 shadow-[0_4px_20px_rgba(6,182,212,0.15)] bg-cyan-50 text-cyan-900';
         case 'recurring':
           return 'border-purple-300 shadow-[0_4px_20px_rgba(168,85,247,0.15)] bg-purple-50 text-purple-900';
+        case 'house':
+          return 'border-[#c6a667]/40 shadow-[0_4px_20px_rgba(198,166,103,0.18)] bg-[#faf7f0] text-stone-900';
         default:
           return 'border-stone-200 shadow-lg bg-white text-stone-900';
       }
@@ -86,6 +91,8 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
         return 'border-cyan-500/40 shadow-[0_0_20px_rgba(6,182,212,0.2)] bg-[#08151a]/90 text-white';
       case 'recurring':
         return 'border-purple-500/40 shadow-[0_0_20px_rgba(168,85,247,0.2)] bg-[#12081a]/90 text-white';
+      case 'house':
+        return 'border-[#c6a667]/40 shadow-[0_0_20px_rgba(198,166,103,0.2)] bg-[#14110b]/90 text-white';
       default:
         return 'border-white/15 shadow-2xl bg-[#0e0e12]/90 text-white';
     }

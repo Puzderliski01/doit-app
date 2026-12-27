@@ -32,6 +32,7 @@ import {
   uid,
 } from './dates';
 import { seedHouseState } from './seed';
+import { SHOPPING_STATUS_TTL_MS } from './notify';
 import {
   createCloudHouse,
   findCloudHousesForUser,
@@ -46,9 +47,6 @@ import type { HouseAvailability, HouseMember, HouseRepeat, HouseShift, HouseStat
 const STORAGE_KEY_PREFIX = 'doit_house_v1';
 const META_KEY_PREFIX = 'doit_house_meta_v1';
 const BACKUP_KEY_PREFIX = 'doit_house_backup_v1';
-
-/** "u kupovini sam" traje 2 sata, pa se automatski oslobađa */
-const SHOPPING_STATUS_TTL_MS = 2 * 60 * 60 * 1000;
 
 /** debounce pre cloud upisa */
 const PUSH_DEBOUNCE_MS = 600;

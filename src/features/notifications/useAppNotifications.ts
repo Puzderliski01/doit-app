@@ -117,6 +117,8 @@ export function useAppNotifications({ currentUser, tasks, userEmail, onNavigate,
       onNavigate('matrix');
     } else if (notif.actionType === 'open_calendar') {
       onNavigate('calendar');
+    } else if (notif.actionType === 'open_house') {
+      onNavigate('house');
     } else if (notif.taskId) {
       const target = tasks.find(t => t.id === notif.taskId);
       if (target) onOpenTask(target);

@@ -106,7 +106,8 @@ export type NotificationType =
   | 'recurring' 
   | 'sync' 
   | 'urgent_priority'
-  | 'daily_briefing';
+  | 'daily_briefing'
+  | 'house';
 
 export interface AppNotification {
   id: string;
@@ -117,7 +118,7 @@ export interface AppNotification {
   read: boolean;
   taskId?: string;
   actionLabel?: string;
-  actionType?: 'view_task' | 'complete_task' | 'open_matrix' | 'open_calendar';
+  actionType?: 'view_task' | 'complete_task' | 'open_matrix' | 'open_calendar' | 'open_house';
 }
 
 export interface NotificationLog {

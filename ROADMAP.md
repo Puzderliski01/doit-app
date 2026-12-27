@@ -20,7 +20,7 @@
 
 1. ~~**Firestore kolekcija `houses`**~~ ✅ — ceo `HouseState` kao dokument, realtime `onSnapshot` (`src/house/cloud.ts` + `store.tsx`), debounce upis, LWW po dokumentu
 2. ~~**Pravi članovi**~~ ✅ — pozivni kod (6 znakova, bez zamenjivih), pridruživanje sa DoIT naloga, ime/emoji iz profila; kuća se otkriva po `memberUids` nakon login-a na drugom uređaju; "napusti kuću" (poslednji član briše dokument). E2E testirano: 2 naloga, realtime sync kroz server.
-3. **Notifikacije** (sledeće) — "tvoj red za iznošenje smeća", "Ana je na pasusu", "Marko je u marketu" (DoIT već ima notifikacioni sistem; kuća već ima realtime pretplatu kao okidač)
+3. ~~**Notifikacije**~~ ✅ (27.12.2026) — „tvoj red za iznošenje smeća", „Ana je na pasusu", „Marko je u marketu": `src/house/notify.ts` (čista logika + per-user dedupe), `useHouseNotifications` hook (state + 30s tick + visibilitychange), `NotificationType 'house'` + toast akcija `open_house` (vodi u Kuću), `Home` ikona + filter u Notification Center-u.
 4. **Sklapanje sa grupama** — "kuća" = grupa sa tipom `house`; postojeći `Group`/`GroupTask` infrastruktura + rotacija iz Kuće
 5. **Izveštaj troškova** — PDF export (već postoji PDF modul), mesečni pregled "ko je koliko platio"
 
