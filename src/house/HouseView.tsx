@@ -20,6 +20,7 @@ import {
   weekStart,
 } from './dates';
 import { monthlyScores, myActivePasus, pairwiseDebts, useHouse } from './store';
+import { houseAchievements } from './achievementBridge';
 import { defaultReportMonth, monthLabel, monthlyExpenseReport, reportMonths } from './report';
 import { exportHouseExpensesPDF } from '../utils/pdfExport';
 import type { HouseMember, HouseRepeat } from './types';
@@ -722,6 +723,8 @@ const KucaTab = ({
   const meniDuguju = [...debts.entries()].filter(([k]) => k.endsWith(`|${me.id}`)).reduce((a, [, v]) => a + v, 0);
   const rankirani = [...s.members].sort((a, b) => (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0));
   const sef = rankirani[0];
+  const dostignuca = houseAchievements(s);
+  const otkljucano = dostignuca.filter((a) => a.unlocked).length;
 
   const kopiraj = async () => {
     try {
@@ -1137,6 +1140,54 @@ const KucaTab = ({
         )}
         <p className={`mt-2 text-center text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
           Svaka završena smena = 10 bodova + 10 fitnes XP (ukupno u Fitnes profilu).
+        </p>
+      </HouseCard>
+
+      {/* Dostignuća kuće */}
+      <HouseCard title="Dostignuća kuće" isLight={isLight}>
+        <ul className="space-y-2">
+          {dostignuca.map((a) => (
+            <li
+              key={a.id}
+              className={`flex items-center gap-3 rounded-xl border p-3 ${
+                a.unlocked
+                  ? isLight
+                    ? 'border-[#c6a667]/30 bg-[#c6a667]/[0.06]'
+                    : 'border-[#c6a667]/20 bg-[#c6a667]/[0.06]'
+                  : isLight
+                    ? 'border-black/5 bg-stone-50/50'
+                    : 'border-white/5 bg-white/[0.02]'
+              }`}
+            >
+              <span className={`text-xl ${a.unlocked ? '' : 'grayscale opacity-40'}`}>{a.icon}</span>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                    {a.name}
+                  </span>
+                  {a.unlocked ? (
+                    <span className="text-xs font-bold text-[#c6a667]">✓</span>
+                  ) : (
+                    <span className={`shrink-0 text-[10px] font-medium ${isLight ? 'text-stone-400' : 'text-white/35'}`}>
+                      {a.progress}/{a.requirement}
+                    </span>
+                  )}
+                </div>
+                <p className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{a.description}</p>
+                {!a.unlocked && (
+                  <div className={`mt-1.5 h-1 overflow-hidden rounded-full ${isLight ? 'bg-stone-200/70' : 'bg-white/5'}`}>
+                    <div
+                      className="h-full rounded-full bg-[#7f9c78] transition-all duration-700"
+                      style={{ width: `${Math.min(100, (a.progress / a.requirement) * 100)}%` }}
+                    />
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className={`mt-2 text-center text-xs ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+          {otkljucano}/{dostignuca.length} otključano za tebe · isti katalog kao Fitnes → Awards.
         </p>
       </HouseCard>
 

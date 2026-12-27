@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import {
   FitnessStats,
   FitnessEntry,
+  Task,
   UserProfile,
   MuscleGroup,
   Rank,
@@ -18,13 +19,11 @@ import {
   MUSCLE_GROUP_ICONS,
   ALL_EXERCISES,
   getWorkoutHeatmapData,
-  getUnlockedAchievements,
   getMuscleBalanceScore,
   getBestTimeToTrain,
   getFatigueScore,
   getMonthlySummary,
   getExerciseSubstitutions,
-  ACHIEVEMENTS,
   RANKS,
   getWeeklyGoalProgress,
   getTodaysFocus,
@@ -71,6 +70,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { haptic } from '../utils/haptics';
 import { EMPTY_HOUSE_XP_SUMMARY, unifiedProfile, withHouseXP, type HouseXPSummary } from '../house/xpBridge';
+import { useHouse } from '../house/store';
+import {
+  ACHIEVEMENT_SOURCES,
+  ACHIEVEMENT_SOURCE_COLOR,
+  ACHIEVEMENT_SOURCE_LABEL,
+  evaluateUnifiedAchievements,
+  type AchievementSource,
+} from '../house/achievementBridge';
 
 interface FitnessDashboardProps {
   theme: 'dark' | 'light';
@@ -79,10 +86,14 @@ interface FitnessDashboardProps {
   entries: FitnessEntry[];
   /** Kućni XP/bodovi — ulaze u ukupan XP i rang (Faza 2: Zadaci ↔ Fitnes) */
   houseSummary?: HouseXPSummary;
+  /** Svi zadaci — ulaze u jedinstvene achievement-e (Faza 2: Jedinstveni achievement-i) */
+  tasks?: Task[];
   onOpenLogModal: () => void;
   onSelectExercise: (exerciseId: string) => void;
   onDeleteEntry?: (entryId: string) => void;
 }
+
+const EMPTY_TASKS: Task[] = [];
 
 type DashboardTab = 'overview' | 'progress' | 'achievements' | 'insights';
 
@@ -107,12 +118,15 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
   userProfile,
   entries,
   houseSummary = EMPTY_HOUSE_XP_SUMMARY,
+  tasks = EMPTY_TASKS,
   onOpenLogModal,
   onSelectExercise,
   onDeleteEntry,
 }) => {
   const isLight = theme === 'light';
+  const { s: houseState } = useHouse();
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
+  const [achievementSource, setAchievementSource] = useState<AchievementSource | 'all'>('all');
 
   const convertWeight = (weight: number, fromUnit: 'kg' | 'lbs'): number => {
     if (fromUnit === userProfile.weightUnit) return weight;
@@ -149,8 +163,17 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
 
   // Computed data for new features
   const heatmapData = getWorkoutHeatmapData(entries);
-  const unlockedAchievements = getUnlockedAchievements(effectiveStats);
-  const lockedAchievements = ACHIEVEMENTS.filter(a => !unlockedAchievements.find(u => u.id === a.id));
+  // Jedinstveni achievement-i: fitness + kuća + zadaci (Faza 2, tačka 5)
+  const achievementSummary = evaluateUnifiedAchievements({
+    stats: effectiveStats,
+    house: houseState,
+    tasks,
+  });
+  const achievementItems = achievementSource === 'all'
+    ? achievementSummary.items
+    : achievementSummary.items.filter(a => a.source === achievementSource);
+  const unlockedAchievements = achievementItems.filter(a => a.unlocked);
+  const lockedAchievements = achievementItems.filter(a => !a.unlocked);
   const muscleBalance = getMuscleBalanceScore(safeStats);
   const bestTimes = getBestTimeToTrain(entries);
   const fatigueScore = getFatigueScore(entries);
@@ -1114,7 +1137,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
 
       {activeTab === 'achievements' && (
         <div className="space-y-4">
-          {/* Achievement Progress */}
+          {/* Achievement Progress — jedinstveni katalog (Fitness + House + Tasks) */}
           <div className={`rounded-2xl p-4 border liquid-glass-card`}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
@@ -1126,20 +1149,47 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                 isLight ? 'bg-[#c6a667]/[0.06] text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'
               }`}>
-                {unlockedAchievements.length}/{ACHIEVEMENTS.length}
+                {achievementSummary.unlockedCount}/{achievementSummary.totalCount}
               </span>
             </div>
-            <div className={`h-2 rounded-full overflow-hidden mb-4 ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
+            <div className={`h-2 rounded-full overflow-hidden mb-3 ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>
               <div
                 className="h-full rounded-full bg-[#c6a667] transition-all duration-1000"
-                style={{ width: `${(unlockedAchievements.length / ACHIEVEMENTS.length) * 100}%` }}
+                style={{ width: `${(achievementSummary.unlockedCount / achievementSummary.totalCount) * 100}%` }}
               />
+            </div>
+
+            {/* Source filter chips */}
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {(['all', ...ACHIEVEMENT_SOURCES] as const).map(src => {
+                const active = achievementSource === src;
+                const label = src === 'all'
+                  ? `All · ${achievementSummary.unlockedCount}/${achievementSummary.totalCount}`
+                  : `${ACHIEVEMENT_SOURCE_LABEL[src]} · ${achievementSummary.bySource[src].unlocked}/${achievementSummary.bySource[src].total}`;
+                const color = src === 'all' ? '#c6a667' : ACHIEVEMENT_SOURCE_COLOR[src];
+                return (
+                  <button
+                    key={src}
+                    onClick={() => setAchievementSource(src)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold border transition-all ${
+                      active
+                        ? isLight ? 'bg-stone-900/[0.06] border-black/15 text-stone-900' : 'bg-white/[0.08] border-white/20 text-white'
+                        : isLight ? 'bg-white border-black/5 text-stone-500 hover:text-stone-700' : 'bg-white/[0.02] border-white/5 text-white/45 hover:text-white/70'
+                    }`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
+                    {label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Unlocked */}
             {unlockedAchievements.length > 0 && (
               <div className="mb-4">
-                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>UNLOCKED</p>
+                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+                  UNLOCKED · {unlockedAchievements.length}
+                </p>
                 <div className="grid grid-cols-3 gap-2">
                   {unlockedAchievements.map(a => (
                     <div key={a.id} className={`p-3 rounded-xl text-center ${
@@ -1148,6 +1198,13 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                       <span className="text-2xl">{a.icon}</span>
                       <p className={`text-[10px] font-semibold mt-1 leading-tight ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]/70'}`}>
                         {a.name}
+                      </p>
+                      <p className={`text-[9px] mt-0.5 ${isLight ? 'text-stone-400' : 'text-white/35'}`}>
+                        <span
+                          className="inline-block w-1.5 h-1.5 rounded-full mr-1"
+                          style={{ backgroundColor: ACHIEVEMENT_SOURCE_COLOR[a.source] }}
+                        />
+                        {ACHIEVEMENT_SOURCE_LABEL[a.source]}
                       </p>
                     </div>
                   ))}
@@ -1158,14 +1215,30 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
             {/* Locked */}
             {lockedAchievements.length > 0 && (
               <div>
-                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>LOCKED</p>
+                <p className={`text-[10px] font-medium mb-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+                  LOCKED · {lockedAchievements.length}
+                </p>
                 <div className="space-y-2">
-                  {lockedAchievements.slice(0, 8).map(a => (
+                  {lockedAchievements.map(a => (
                     <div key={a.id} className={`flex items-center gap-3 p-2.5 rounded-xl ${isLight ? 'bg-stone-50' : 'bg-white/[0.03]'}`}>
                       <span className="text-lg grayscale opacity-40">{a.icon}</span>
                       <div className="flex-1 min-w-0">
-                        <p className={`text-[11px] font-semibold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{a.name}</p>
+                        <div className="flex items-center justify-between gap-2">
+                          <p className={`text-[11px] font-semibold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{a.name}</p>
+                          <span className={`text-[10px] font-medium shrink-0 ${isLight ? 'text-stone-400' : 'text-white/35'}`}>
+                            {a.progress}/{a.requirement}
+                          </span>
+                        </div>
                         <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>{a.description}</p>
+                        <div className={`h-1 rounded-full mt-1.5 overflow-hidden ${isLight ? 'bg-stone-200/70' : 'bg-white/5'}`}>
+                          <div
+                            className="h-full rounded-full transition-all duration-700"
+                            style={{
+                              width: `${Math.min(100, (a.progress / a.requirement) * 100)}%`,
+                              backgroundColor: ACHIEVEMENT_SOURCE_COLOR[a.source],
+                            }}
+                          />
+                        </div>
                       </div>
                     </div>
                   ))}

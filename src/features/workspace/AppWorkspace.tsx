@@ -468,6 +468,7 @@ export function AppWorkspace({
             weekPlan={weekPlan}
             shoppingList={houseList}
             houseSummary={houseSummary}
+            tasks={tasks}
             subView={fitnessSubView}
             setSubView={setFitnessSubView}
             onOpenLogModal={() => setIsExerciseLogModalOpen(true)}

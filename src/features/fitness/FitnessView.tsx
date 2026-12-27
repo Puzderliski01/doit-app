@@ -7,7 +7,7 @@
  */
 import React, { lazy, Suspense } from 'react';
 import { Apple, Dumbbell, Sparkles } from 'lucide-react';
-import type { DailyNutritionTarget, Exercise, FitnessEntry, MealEntry, UserProfile } from '../../types';
+import type { DailyNutritionTarget, Exercise, FitnessEntry, MealEntry, Task, UserProfile } from '../../types';
 import { t } from '../../i18n';
 import { haptic } from '../../utils/haptics';
 import { ALL_EXERCISES } from '../../utils/fitness';
@@ -47,6 +47,8 @@ export interface FitnessViewProps {
   shoppingList: ShoppingListItem[];
   onAddShoppingItems: (names: string[]) => void;
   houseSummary?: HouseXPSummary;
+  /** Svi zadaci — ulaze u jedinstvene achievement-e (Faza 2: Jedinstveni achievement-i) */
+  tasks?: Task[];
 }
 
 export function FitnessView({
@@ -71,6 +73,7 @@ export function FitnessView({
   shoppingList,
   onAddShoppingItems,
   houseSummary,
+  tasks,
 }: FitnessViewProps) {
   return (
     <div className="space-y-5">
@@ -112,6 +115,7 @@ export function FitnessView({
               userProfile={userProfile}
               entries={fitnessEntries}
               houseSummary={houseSummary}
+              tasks={tasks}
               onOpenLogModal={onOpenLogModal}
               onSelectExercise={onSelectExercise}
               onDeleteEntry={onDeleteEntry}
