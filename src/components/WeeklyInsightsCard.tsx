@@ -10,6 +10,9 @@ import {
 } from '../features/ai/weeklyInsights';
 import { aiAnswerWeeklyInsights, isAIConfigured } from '../utils/ai';
 import { haptic } from '../utils/haptics';
+import { usePlan } from '../features/billing/usePlan';
+import { AI_PRO_NOTICE } from '../features/billing/plan';
+import { trackAction } from '../features/analytics/useAnalytics';
 
 interface WeeklyInsightsCardProps {
   theme: 'dark' | 'light';
@@ -27,6 +30,7 @@ interface ChatMessage {
 export const WeeklyInsightsCard: React.FC<WeeklyInsightsCardProps> = ({ theme, tasks, fitnessEntries = [] }) => {
   const isLight = theme === 'light';
   const { s } = useHouse();
+  const { isPro } = usePlan();
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(false);
@@ -54,11 +58,16 @@ export const WeeklyInsightsCard: React.FC<WeeklyInsightsCardProps> = ({ theme, t
     ]);
 
     if (!isAIConfigured()) return;
+    if (!isPro) {
+      setNotice(AI_PRO_NOTICE);
+      return;
+    }
     setLoading(true);
     try {
       const aiText = await aiAnswerWeeklyInsights(q, insights);
       setMessages((prev) => prev.map((m) => (m.id === botId ? { ...m, text: aiText, source: 'ai' } : m)));
       setNotice('AI odgovor');
+      trackAction('ai_used');
     } catch {
       setNotice('AI nije odgovorio — lokalni odgovor');
     } finally {

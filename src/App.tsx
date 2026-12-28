@@ -41,6 +41,9 @@ import { createStudyStore } from './features/study/service';
 import { useNutrition } from './features/nutrition/useNutrition';
 import { AppShell } from './features/workspace/AppShell';
 import { AuthLoadingScreen, LoginGate } from './features/auth/AuthScreens';
+import { LandingPage } from './components/LandingPage';
+import { WEB_APP_HASH, isLandingHash } from './features/platform/landing';
+import { trackAction, trackScreen } from './features/analytics/useAnalytics';
 import {
   ensureHistoryEntry,
   listenPopstate,
@@ -57,6 +60,14 @@ import { HOUSE_SHIFT_XP, houseXPSummary } from './house/xpBridge';
 export default function App() {
   // Authentication State (currentUser/authLoading/authReady dolaze iz useAuthSession)
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  // Faza 5 / 1: landing stranica na webu (`#/landing`) — pre auth gate-a
+  const [showLanding, setShowLanding] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && isLandingHash(window.location.hash);
+    } catch {
+      return false;
+    }
+  });
 
   // Persistence & Global State
   const [tasks, setTasks] = useState<Task[]>(() => {
@@ -93,8 +104,32 @@ export default function App() {
   // Persist current view + hash ruta (back interceptor za Android sistemsko dugme)
   useEffect(() => {
     localStorage.setItem('doit_current_view', currentView);
-    navigateView(currentView);
-  }, [currentView]);
+    // Dok je landing otvoren, ne prepisuj `#/landing` rutom glavnog view-a.
+    if (!showLanding && !isLandingHash(window.location.hash)) navigateView(currentView);
+  }, [currentView, showLanding]);
+
+  // Landing hash sync (direktan ulazak na `#/landing`, link iz LoginPage, back).
+  useEffect(() => {
+    const syncLanding = () => {
+      try {
+        setShowLanding(isLandingHash(window.location.hash));
+      } catch {
+        /* ignore */
+      }
+    };
+    window.addEventListener('hashchange', syncLanding);
+    window.addEventListener('popstate', syncLanding);
+    return () => {
+      window.removeEventListener('hashchange', syncLanding);
+      window.removeEventListener('popstate', syncLanding);
+    };
+  }, []);
+
+  // Faza 5 / 4: privatna analytics — posećeni ekrani (lokalno, uz opt-out).
+  useEffect(() => {
+    if (showLanding) trackScreen('landing');
+    else trackScreen(currentView);
+  }, [currentView, showLanding]);
 
   // Kuća = tasks view + house sub-tab (mapiranje iz legacy `#/house` hash-a ili localStorage)
   useEffect(() => {
@@ -156,6 +191,11 @@ export default function App() {
 
   // Auth: sesija uređaja + Firebase listener (currentUser, authLoading, authReady)
   const { currentUser, setCurrentUser, authLoading, authReady } = useAuthSession({ setUserEmail });
+
+  // Faza 5 / 4: login ekran se beleži kao poseta (lokalna analytics).
+  useEffect(() => {
+    if (!showLanding && !authLoading && !currentUser) trackScreen('login');
+  }, [showLanding, authLoading, currentUser]);
 
   // Start/stop background notification poller based on user login state
   useEffect(() => {
@@ -373,6 +413,7 @@ export default function App() {
       uncompleteShift(task.houseTaskId, task.houseShiftKey);
     } else {
       completeShift(task.houseTaskId, task.houseShiftKey);
+      trackAction('house_shift_done');
       triggerAppNotification({
         type: 'achievement',
         title: '🏠 Kućna smena završena',
@@ -385,6 +426,7 @@ export default function App() {
   const handleAddShoppingItems = useCallback((names: string[]) => {
     if (names.length === 0) return;
     addListItems(names);
+    trackAction('shopping_item_added');
     triggerAppNotification({
       type: 'house',
       title: '🛒 Dodato u listu za kupovinu',
@@ -506,6 +548,22 @@ export default function App() {
       unsubPomodoro();
     };
   }, [currentUser?.uid]);
+
+  // Faza 5 / 1: web landing („Preuzmi app" + „Otvori na webu") pre auth gate-a.
+  if (showLanding) {
+    return (
+      <LandingPage
+        onOpenWeb={() => {
+          try {
+            window.location.hash = WEB_APP_HASH;
+          } catch {
+            /* ignore */
+          }
+          setShowLanding(false);
+        }}
+      />
+    );
+  }
 
   // If restoring existing device session, show sleek obsidian loader
   if (authLoading && !currentUser) {

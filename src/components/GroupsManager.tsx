@@ -5,6 +5,8 @@ import { Users, Plus, LogOut, Copy, RefreshCw, Trash2, Crown, UserPlus, X, Check
 import { haptic } from '../utils/haptics';
 import { t } from '../i18n';
 import { isHouseGroup } from '../groups/houseGroup';
+import { usePlan } from '../features/billing/usePlan';
+import { canCreateGroup, canCreateHouse, planLimitMessage } from '../features/billing/plan';
 
 interface GroupsManagerProps {
   theme: 'dark' | 'light';
@@ -35,6 +37,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
   hasHouse,
 }) => {
   const isLight = theme === 'light';
+  const { tier } = usePlan();
   const [showCreate, setShowCreate] = useState(false);
   const [showJoin, setShowJoin] = useState(false);
   const [newGroupName, setNewGroupName] = useState('');
@@ -51,6 +54,11 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
     setError('');
     try {
       if (createType === 'house' && onCreateHouse) {
+        if (!canCreateHouse(hasHouse ? 1 : 0, tier)) {
+          setError(planLimitMessage('houses', tier));
+          setLoading(false);
+          return;
+        }
         const ok = await onCreateHouse(newGroupName.trim());
         if (!ok) {
           setError('Kreiranje kuće nije uspelo — proveri vezu i pokušaj ponovo.');
@@ -58,6 +66,12 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
           return;
         }
       } else {
+        const groupCount = groups.filter((g) => !isHouseGroup(g)).length;
+        if (!canCreateGroup(groupCount, tier)) {
+          setError(planLimitMessage('groups', tier));
+          setLoading(false);
+          return;
+        }
         await createGroup(newGroupName.trim(), newGroupDesc.trim(), currentUser);
       }
       setNewGroupName('');

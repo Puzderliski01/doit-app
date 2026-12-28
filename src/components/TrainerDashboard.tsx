@@ -10,6 +10,8 @@ import {
 } from '../utils/trainer';
 import { buildAdaptiveFitnessPlan } from '../features/ai/adaptiveFitness';
 import { aiExplainAdaptiveFitness, isAIConfigured } from '../utils/ai';
+import { usePlan } from '../features/billing/usePlan';
+import { trackAction } from '../features/analytics/useAnalytics';
 import { getRankInfo, RANKS, ALL_EXERCISES, MUSCLE_ENGAGEMENT, getProgressToNextRank } from '../utils/fitness';
 import {
   Dumbbell, Target, AlertTriangle, TrendingUp, Clock, CheckCircle2,
@@ -60,6 +62,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 }) => {
   const isLight = theme === 'light';
   const stats = userProfile.fitnessStats;
+  const { isPro } = usePlan();
 
   const [activeTab, setActiveTab] = useState<'overview' | 'plan' | 'weakpoints' | 'recovery'>('overview');
   const [showPlanBuilder, setShowPlanBuilder] = useState(false);
@@ -99,11 +102,12 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     setAdaptiveInfo({ summary: result.summary, reasons: result.reasons, deload: result.deload });
     setAdaptiveAiNote(null);
     setActiveTab('plan');
-    if (isAIConfigured()) {
+    if (isAIConfigured() && isPro) {
       setAdaptiveAiLoading(true);
       try {
         const note = await aiExplainAdaptiveFitness(result);
         setAdaptiveAiNote(note);
+        trackAction('ai_used');
       } catch {
         setAdaptiveAiNote(null);
       } finally {

@@ -7,11 +7,14 @@ import {
   Settings as SettingsIcon, Moon, Sun, Volume2, VolumeX, Vibrate, VibrateOff,
   Bell, BellOff, Mail, Download, Trash2, ChevronRight, User, Palette,
   Dumbbell, Cloud, CloudOff, Shield, Info, FileText, LogOut, Eye, EyeOff,
-  Smartphone, Globe, Database, RefreshCw, AlertTriangle, Check, Send, Upload, Users, Calendar
+  Smartphone, Globe, Database, RefreshCw, AlertTriangle, Check, Send, Upload, Users, Calendar,
+  Crown
 } from 'lucide-react';
 import { haptic } from '../utils/haptics';
 import { isNativeRemindersSupported } from '../utils/nativeNotifications';
 import { NativeReminderSettings } from './NativeReminderSettings';
+import { PlanCard } from './PlanCard';
+import { AnalyticsCard } from './AnalyticsCard';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface SettingsProps {
@@ -240,6 +243,14 @@ export const Settings: React.FC<SettingsProps> = ({
             {t('common.signIn')}
           </button>
         )}
+      </Section>
+
+      {/* Plan & Privatnost (Faza 5: freemium + privatna analytics) */}
+      <Section id="plan" title="Plan i privatnost" icon={<Crown className="w-4 h-4" />}>
+        <PlanCard theme={theme} />
+        <div className={`border-t pt-3 ${isLight ? 'border-black/[0.06]' : 'border-white/[0.06]'}`}>
+          <AnalyticsCard theme={theme} />
+        </div>
       </Section>
 
       {/* Appearance */}

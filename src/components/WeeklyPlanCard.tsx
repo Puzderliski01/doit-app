@@ -9,6 +9,9 @@ import {
 } from '../features/ai/weeklyPlan';
 import { aiGenerateWeeklyPlan, isAIConfigured } from '../utils/ai';
 import { haptic } from '../utils/haptics';
+import { usePlan } from '../features/billing/usePlan';
+import { AI_PRO_NOTICE } from '../features/billing/plan';
+import { trackAction } from '../features/analytics/useAnalytics';
 
 interface WeeklyPlanCardProps {
   theme: 'dark' | 'light';
@@ -26,6 +29,7 @@ const PRIORITY_DOT: Record<string, string> = {
 export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, onApplyUpdates }) => {
   const isLight = theme === 'light';
   const { s } = useHouse();
+  const { isPro } = usePlan();
   const [proposal, setProposal] = useState<WeeklyPlanProposal | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,15 +55,19 @@ export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, on
     setAppliedCount(null);
     const input = { tasks, house: s, now: new Date() };
     try {
-      if (isAIConfigured()) {
+      if (isAIConfigured() && isPro) {
         try {
           const aiProposal = await aiGenerateWeeklyPlan(input);
           setProposal(aiProposal);
           setNotice('AI predlog spreman');
+          trackAction('ai_used');
         } catch {
           setProposal(buildLocalWeeklyPlan(input));
           setNotice('AI nije odgovorio — lokalni predlog');
         }
+      } else if (isAIConfigured() && !isPro) {
+        setProposal(buildLocalWeeklyPlan(input));
+        setNotice(AI_PRO_NOTICE);
       } else {
         setProposal(buildLocalWeeklyPlan(input));
         setNotice('Lokalni predlog (AI ključ nije podešen)');

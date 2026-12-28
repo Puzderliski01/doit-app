@@ -27,6 +27,11 @@ import {
 } from '../firebase';
 import { AuthUser } from '../types';
 import { haptic } from '../utils/haptics';
+import {
+  APP_DOWNLOAD_URL,
+  LANDING_ACTION_LABELS,
+  LANDING_HASH,
+} from '../features/platform/landing';
 
 interface LoginPageProps {
   onAuthSuccess: (user: AuthUser) => void;
@@ -423,6 +428,29 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <ArrowRight className="w-3.5 h-3.5 text-white/40" />
           </button>
         </motion.div>
+
+        {/* Faza 5 / 1: web landing — Preuzmi app / otvori web varijantu */}
+        <div className="mt-4 flex items-center justify-center gap-4 text-[11px] text-white/35">
+          <button
+            type="button"
+            onClick={() => {
+              haptic.lightTap();
+              window.location.hash = LANDING_HASH;
+            }}
+            className="font-semibold text-white/45 hover:text-white/75 transition-colors cursor-pointer"
+          >
+            Šta je DoIT?
+          </button>
+          <span className="text-white/15">·</span>
+          <a
+            href={APP_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-white/45 hover:text-white/75 transition-colors"
+          >
+            {LANDING_ACTION_LABELS.download}
+          </a>
+        </div>
       </motion.div>
     </div>
   );
