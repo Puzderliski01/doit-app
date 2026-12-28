@@ -63,6 +63,8 @@ export interface AppWorkspaceProps {
   setSelectedGroup: Dispatch<SetStateAction<Group | null>>;
   canSyncToFirestore: boolean;
   lastSyncTime: string;
+  /** Broj promena u offline queue-u (Faza 3 / 4). */
+  pendingQueueCount?: number;
   taskFilters: ReturnType<typeof useTaskFilters>;
   taskActions: ReturnType<typeof useTasks>;
   notifications: ReturnType<typeof useAppNotifications>;
@@ -129,6 +131,7 @@ export function AppWorkspace({
   setSelectedGroup,
   canSyncToFirestore,
   lastSyncTime,
+  pendingQueueCount = 0,
   taskFilters,
   taskActions,
   notifications,
@@ -537,6 +540,7 @@ export function AppWorkspace({
               canSync={!!canSyncToFirestore}
               lastSyncTime={lastSyncTime}
               isLight={isLight}
+              pendingQueueCount={pendingQueueCount}
             />
             <Settings
               theme={theme}

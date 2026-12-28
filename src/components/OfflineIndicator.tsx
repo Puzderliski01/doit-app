@@ -5,27 +5,50 @@ import { motion, AnimatePresence } from 'motion/react';
 interface OfflineIndicatorProps {
   isOnline: boolean;
   theme: 'dark' | 'light';
+  /** Broj promena koje čekaju sync u offline queue-u. */
+  pendingCount?: number;
 }
 
-export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({ isOnline, theme }) => {
+export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({ isOnline, theme, pendingCount = 0 }) => {
   const isLight = theme === 'light';
+  const visible = !isOnline || pendingCount > 0;
+  const syncing = isOnline && pendingCount > 0;
+  const countLabel = `${pendingCount} queued ${pendingCount === 1 ? 'change' : 'changes'}`;
 
   return (
     <AnimatePresence>
-      {!isOnline && (
+      {visible && (
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           className="fixed top-[calc(var(--statusbar-total)_+_1rem)] left-1/2 -translate-x-1/2 z-50"
         >
-          <div className={`flex items-center gap-2 px-4 py-2.5 rounded-full border backdrop-blur-xl shadow-2xl ${
-            isLight
-              ? 'bg-amber-50 border-amber-200 text-amber-900'
-              : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-          }`}>
-            <WifiOff className="w-4 h-4 animate-pulse" />
-            <span className="text-xs font-semibold">Offline Mode • Changes will sync when reconnected</span>
+          <div
+            role="status"
+            aria-live="polite"
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-full border backdrop-blur-xl shadow-2xl ${
+              syncing
+                ? isLight
+                  ? 'bg-sky-50 border-sky-200 text-sky-900'
+                  : 'bg-sky-500/10 border-sky-500/30 text-sky-300'
+                : isLight
+                  ? 'bg-amber-50 border-amber-200 text-amber-900'
+                  : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+            }`}
+          >
+            {syncing ? (
+              <Wifi className="w-4 h-4 animate-pulse" />
+            ) : (
+              <WifiOff className="w-4 h-4 animate-pulse" />
+            )}
+            <span className="text-xs font-semibold">
+              {syncing
+                ? `Syncing ${countLabel}…`
+                : pendingCount > 0
+                  ? `Offline Mode • ${countLabel} • will sync when reconnected`
+                  : 'Offline Mode • Changes will sync when reconnected'}
+            </span>
           </div>
         </motion.div>
       )}

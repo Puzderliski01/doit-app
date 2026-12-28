@@ -20,6 +20,7 @@ import {
 } from '../../firebase';
 import { storage } from '../../utils/storage';
 import { haptic } from '../../utils/haptics';
+import { offlineQueueStorageKey } from '../sync/offlineQueue';
 import { exportTasksPDF, exportFitnessPDF } from '../../utils/pdfExport';
 import { syncAllTasks } from '../../utils/calendarSync';
 import {
@@ -245,6 +246,7 @@ export function useSettings({
     localStorage.removeItem('doit_fitness_entries');
     if (currentUser?.uid) {
       localStorage.removeItem(`doit_fitness_entries_${currentUser.uid}`);
+      localStorage.removeItem(offlineQueueStorageKey(currentUser.uid));
     }
     localStorage.removeItem('doit_notification_logs_v2');
     localStorage.removeItem('doit_user_email_v2');

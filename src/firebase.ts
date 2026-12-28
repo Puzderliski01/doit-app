@@ -486,6 +486,7 @@ export async function deleteUserFitnessEntryFromFirestore(userId: string, entryI
     await deleteDoc(entryRef);
   } catch (err) {
     console.warn('Firestore delete fitness entry note:', err);
+    throw err;
   }
 }
 
@@ -574,6 +575,7 @@ export async function saveUserProfileToFirestore(userId: string, profile: UserPr
     console.log('[Firestore] Profile saved OK');
   } catch (err) {
     console.warn('[Firestore] Save profile error:', err);
+    throw err;
   }
 }
 

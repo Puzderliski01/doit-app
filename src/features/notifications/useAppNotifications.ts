@@ -165,7 +165,7 @@ export function useAppNotifications({ currentUser, tasks, userEmail, onNavigate,
       triggerAppNotification({
         type: 'sync',
         title: '🌐 Online Connection Restored',
-        message: 'Synchronized offline queue with cloud database.',
+        message: 'Back online. Queued changes will sync automatically.',
       });
     };
     const handleOffline = () => {

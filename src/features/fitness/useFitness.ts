@@ -5,11 +5,11 @@
  * pending writes/delete tracking), onboarding (profil), odabir vežbe za ExerciseLogModal.
  * (LifeOS obrazac: service/hook sloj bez view-a.)
  */
-import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import type { AppNotification, AuthUser, Exercise, FitnessEntry, UserProfile, ViewMode } from '../../types';
 import type { User } from 'firebase/auth';
 import { ALL_EXERCISES, updateFitnessStats } from '../../utils/fitness';
-import { saveFitnessEntryToFirestore, deleteUserFitnessEntryFromFirestore } from '../../firebase';
+import type { OfflineQueueController } from '../sync/useOfflineQueue';
 
 type NotificationInput = Omit<AppNotification, 'id' | 'timestamp' | 'read'>;
 
@@ -28,8 +28,8 @@ export interface UseFitnessOptions {
   canSyncToFirestore: boolean;
   setFitnessEntries: Dispatch<SetStateAction<FitnessEntry[]>>;
   setUserProfile: Dispatch<SetStateAction<UserProfile>>;
-  pendingFitnessWritesRef: MutableRefObject<Map<string, FitnessEntry>>;
-  pendingFitnessDeletesRef: MutableRefObject<Set<string>>;
+  /** Offline-first red za Firestore upise (pending refs + retry). */
+  offlineQueue: OfflineQueueController;
   triggerAppNotification: (notif: NotificationInput) => void;
   setCurrentView: (view: ViewMode) => void;
   setIsFitnessOnboardingOpen: (open: boolean) => void;
@@ -42,8 +42,7 @@ export function useFitness({
   canSyncToFirestore,
   setFitnessEntries,
   setUserProfile,
-  pendingFitnessWritesRef,
-  pendingFitnessDeletesRef,
+  offlineQueue,
   triggerAppNotification,
   setCurrentView,
   setIsFitnessOnboardingOpen,
@@ -61,30 +60,16 @@ export function useFitness({
       title: '🏋️ Workout Logged!',
       message: `${entry.exerciseName}: ${entry.sets.filter(s => s.completed).length} sets, ${entry.totalVolume} ${entry.sets[0]?.weightUnit || 'kg'}`,
     });
-    // Sync to Firestore with pending writes tracking
+    // Sync to Firestore through the offline queue (pending overlay + retry)
     if (canSyncToFirestore) {
-      pendingFitnessWritesRef.current.set(entry.id, entry);
-      saveFitnessEntryToFirestore(currentUser!.uid, entry)
-        .then(() => { pendingFitnessWritesRef.current.delete(entry.id); })
-        .catch((err) => {
-          console.error('Failed to save fitness entry to cloud:', err);
-          pendingFitnessWritesRef.current.delete(entry.id);
-          triggerAppNotification({
-            type: 'sync',
-            title: '⚠️ Cloud Sync Failed',
-            message: 'Workout saved locally but failed to sync. Will retry.',
-          });
-        });
+      offlineQueue.saveFitness(currentUser!.uid, entry);
     }
   };
 
   const handleDeleteFitnessEntry = (entryId: string) => {
     setFitnessEntries(prev => prev.filter(e => e.id !== entryId));
     if (canSyncToFirestore) {
-      pendingFitnessDeletesRef.current.add(entryId);
-      deleteUserFitnessEntryFromFirestore(currentUser!.uid, entryId)
-        .then(() => { pendingFitnessDeletesRef.current.delete(entryId); })
-        .catch(console.error);
+      offlineQueue.deleteFitness(currentUser!.uid, entryId);
     }
   };
 

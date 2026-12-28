@@ -33,10 +33,8 @@ import {
   fetchUserCategories,
   fetchUserNotifications,
   fetchUserProfile,
-  saveUserTaskToFirestore,
-  saveFitnessEntryToFirestore,
-  saveUserProfileToFirestore,
 } from '../../firebase';
+import type { OfflineQueueController } from './useOfflineQueue';
 
 export interface UseFirestoreSyncOptions {
   authReady: boolean;
@@ -59,6 +57,8 @@ export interface UseFirestoreSyncOptions {
   pendingDeletesRef: MutableRefObject<Set<string>>;
   pendingFitnessWritesRef: MutableRefObject<Map<string, FitnessEntry>>;
   pendingFitnessDeletesRef: MutableRefObject<Set<string>>;
+  /** Offline-first red za upise (profil, migracije). */
+  offlineQueue: OfflineQueueController;
 }
 
 export function useFirestoreSync({
@@ -82,6 +82,7 @@ export function useFirestoreSync({
   pendingDeletesRef,
   pendingFitnessWritesRef,
   pendingFitnessDeletesRef,
+  offlineQueue,
 }: UseFirestoreSyncOptions) {
   // Fitness se čuva u IndexedDB (core/localData); save efekat čeka hidrataciju
   // da prazan početni state ne prepiše postojeće unose.
@@ -243,7 +244,7 @@ export function useFirestoreSync({
 
   // One-time migration: push local fitness data to Firestore on first login
   useEffect(() => {
-    if (!authReady || !currentUser?.uid || (currentUser as AuthUser).isGuest) return;
+    if (!authReady || !currentUser?.uid || (currentUser as AuthUser).isGuest || (currentUser as AuthUser).isLocal) return;
     const migratedKey = `doit_fitness_migrated_${currentUser.uid}`;
     if (localStorage.getItem(migratedKey)) return;
 
@@ -255,13 +256,13 @@ export function useFirestoreSync({
     const migrate = (localEntries: FitnessEntry[]) => {
       if (cancelled) return;
       if (localEntries.length > 0 || (localProfile && localProfile.fitnessStats?.xp > 0)) {
-        // Push local entries to Firestore
+        // Push local entries to Firestore through the offline queue
         localEntries.forEach((entry: FitnessEntry) => {
-          saveFitnessEntryToFirestore(uid, entry).catch(console.error);
+          offlineQueue.saveFitness(uid, entry);
         });
         // Push profile to Firestore
-        if (localProfile) {
-          saveUserProfileToFirestore(uid, localProfile).catch(console.error);
+        if (localProfile && typeof localProfile === 'object') {
+          offlineQueue.saveProfile(uid, localProfile);
         }
       }
       localStorage.setItem(migratedKey, '1');
@@ -282,7 +283,7 @@ export function useFirestoreSync({
     if (localTasks.length > 0) {
       console.log('[Migration] Pushing', localTasks.length, 'local tasks to Firestore');
       localTasks.forEach((task) => {
-        saveUserTaskToFirestore(currentUser.uid, task).catch(console.error);
+        offlineQueue.saveTask(currentUser!.uid, task);
       });
     }
     localStorage.setItem(migratedKey, '1');
@@ -349,11 +350,11 @@ export function useFirestoreSync({
     storage.saveUserEmail(userEmail);
   }, [userEmail]);
 
-  // Fitness persistence — localStorage + Firestore
+  // Fitness persistence — localStorage + Firestore (through the offline queue)
   useEffect(() => {
     localStorage.setItem('doit_user_profile', JSON.stringify(userProfile));
-    if (currentUser?.uid && !(currentUser as AuthUser).isGuest) {
-      saveUserProfileToFirestore(currentUser.uid, userProfile).catch(console.error);
+    if (currentUser?.uid && !(currentUser as AuthUser).isGuest && !(currentUser as AuthUser).isLocal) {
+      offlineQueue.saveProfile(currentUser.uid, userProfile);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userProfile, currentUser?.uid]);

@@ -14,9 +14,11 @@ interface SyncStatusProps {
   canSync: boolean;
   lastSyncTime: string;
   isLight: boolean;
+  /** Broj promena u offline queue-u koje čekaju cloud sync. */
+  pendingQueueCount?: number;
 }
 
-export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categories, userProfile, canSync, lastSyncTime, isLight }: SyncStatusProps) {
+export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categories, userProfile, canSync, lastSyncTime, isLight, pendingQueueCount = 0 }: SyncStatusProps) {
   const [isPushing, setIsPushing] = useState(false);
   const [pushResult, setPushResult] = useState<string | null>(null);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
@@ -158,6 +160,16 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
           <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Last Sync</span>
           <span className={`text-[11px] ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
             {lastSyncTime ? new Date(lastSyncTime).toLocaleTimeString() : 'Never'}
+          </span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Queued Changes</span>
+          <span className={`text-[11px] font-bold ${
+            pendingQueueCount > 0
+              ? 'text-amber-500'
+              : isLight ? 'text-stone-700' : 'text-white/70'
+          }`}>
+            {pendingQueueCount}
           </span>
         </div>
 

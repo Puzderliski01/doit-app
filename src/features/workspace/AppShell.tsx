@@ -55,6 +55,8 @@ export interface AppShellProps {
   setSelectedGroup: Dispatch<SetStateAction<Group | null>>;
   canSyncToFirestore: boolean;
   lastSyncTime: string;
+  /** Broj promena u offline queue-u (Faza 3 / 4). */
+  pendingQueueCount?: number;
   taskFilters: ReturnType<typeof useTaskFilters>;
   taskActions: ReturnType<typeof useTasks>;
   notifications: ReturnType<typeof useAppNotifications>;
@@ -115,6 +117,7 @@ export function AppShell({
   setSelectedGroup,
   canSyncToFirestore,
   lastSyncTime,
+  pendingQueueCount = 0,
   taskFilters,
   taskActions,
   notifications,
@@ -169,7 +172,7 @@ export function AppShell({
     }`}>
 
       {/* Offline Indicator */}
-      <OfflineIndicator isOnline={isOnline} theme={theme} />
+      <OfflineIndicator isOnline={isOnline} theme={theme} pendingCount={pendingQueueCount} />
 
       {/* Main Header Navigation */}
       <Navbar
@@ -261,6 +264,7 @@ export function AppShell({
           setSelectedGroup={setSelectedGroup}
           canSyncToFirestore={canSyncToFirestore}
           lastSyncTime={lastSyncTime}
+          pendingQueueCount={pendingQueueCount}
           taskFilters={taskFilters}
           taskActions={taskActions}
           notifications={notifications}

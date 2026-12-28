@@ -5,7 +5,7 @@
  * podzadaci, prioriteti, timeri, Kanban kolone i šabloni. View samo renderuje.
  * (LifeOS obrazac: service/hook sloj bez view-a.)
  */
-import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import type {
   AppNotification,
   AuthUser,
@@ -15,9 +15,9 @@ import type {
   Task,
 } from '../../types';
 import type { User } from 'firebase/auth';
-import { saveUserTaskToFirestore, deleteUserTaskFromFirestore } from '../../firebase';
 import { haptic } from '../../utils/haptics';
 import { calculateNextDueDate, getRecurringLabel } from '../../utils/recurring';
+import type { OfflineQueueController } from '../sync/useOfflineQueue';
 
 type NotificationInput = Omit<AppNotification, 'id' | 'timestamp' | 'read'>;
 
@@ -36,8 +36,8 @@ export interface UseTasksOptions {
   setRecurringBanner: (message: string | null) => void;
   /** Trenutno filtrirana lista (za „Select All" u bulk modu). */
   filteredTasks: Task[];
-  pendingWritesRef: MutableRefObject<Map<string, Task>>;
-  pendingDeletesRef: MutableRefObject<Set<string>>;
+  /** Offline-first red za Firestore upise (pending refs + retry). */
+  offlineQueue: OfflineQueueController;
   triggerAppNotification: (notif: NotificationInput) => void;
   bulkMode: boolean;
   setBulkMode: Dispatch<SetStateAction<boolean>>;
@@ -59,8 +59,7 @@ export function useTasks({
   setIsTaskModalOpen,
   setRecurringBanner,
   filteredTasks,
-  pendingWritesRef,
-  pendingDeletesRef,
+  offlineQueue,
   triggerAppNotification,
   bulkMode,
   setBulkMode,
@@ -120,10 +119,7 @@ export function useTasks({
 
     setTasks(prev => prev.map(t => t.id === task.id ? updatedTask : t));
     if (canSyncToFirestore) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 
@@ -133,10 +129,7 @@ export function useTasks({
       const updated: Task = { ...editingTask, ...taskData } as Task;
       setTasks(prev => prev.map(t => t.id === editingTask.id ? updated : t));
       if (canSyncToFirestore) {
-        pendingWritesRef.current.set(updated.id, updated);
-        saveUserTaskToFirestore(currentUser!.uid, updated)
-          .then(() => { pendingWritesRef.current.delete(updated.id); })
-          .catch(console.error);
+        offlineQueue.saveTask(currentUser!.uid, updated);
       }
     } else {
       // Create new
@@ -163,10 +156,7 @@ export function useTasks({
       setTasks(prev => [newTask, ...prev]);
 
       if (canSyncToFirestore) {
-        pendingWritesRef.current.set(newTask.id, newTask);
-        saveUserTaskToFirestore(currentUser!.uid, newTask)
-          .then(() => { pendingWritesRef.current.delete(newTask.id); })
-          .catch(console.error);
+        offlineQueue.saveTask(currentUser!.uid, newTask);
       }
 
       if (newTask.priority === 'urgent') {
@@ -185,12 +175,8 @@ export function useTasks({
 
   const handleDeleteTask = (taskId: string) => {
     setTasks(prev => prev.filter(t => t.id !== taskId));
-    pendingWritesRef.current.delete(taskId);
     if (canSyncToFirestore) {
-      pendingDeletesRef.current.add(taskId);
-      deleteUserTaskFromFirestore(currentUser!.uid, taskId)
-        .then(() => { pendingDeletesRef.current.delete(taskId); })
-        .catch(console.error);
+      offlineQueue.deleteTask(currentUser!.uid, taskId);
     }
   };
 
@@ -199,14 +185,8 @@ export function useTasks({
     if (completedIds.length === 0) return;
     haptic.deleteAction();
     setTasks(prev => prev.filter(t => !t.completed));
-    completedIds.forEach(id => pendingWritesRef.current.delete(id));
     if (canSyncToFirestore) {
-      completedIds.forEach(id => {
-        pendingDeletesRef.current.add(id);
-        deleteUserTaskFromFirestore(currentUser!.uid, id)
-          .then(() => { pendingDeletesRef.current.delete(id); })
-          .catch(console.error);
-      });
+      completedIds.forEach(id => offlineQueue.deleteTask(currentUser!.uid, id));
     }
   };
 
@@ -277,10 +257,7 @@ export function useTasks({
     };
     setTasks(prev => [duplicated, ...prev]);
     if (canSyncToFirestore) {
-      pendingWritesRef.current.set(duplicated.id, duplicated);
-      saveUserTaskToFirestore(currentUser!.uid, duplicated)
-        .then(() => { pendingWritesRef.current.delete(duplicated.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, duplicated);
     }
   };
 
@@ -299,10 +276,7 @@ export function useTasks({
       return t;
     }));
     if (canSyncToFirestore && updatedTask) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 
@@ -342,10 +316,7 @@ export function useTasks({
     }));
 
     if (canSyncToFirestore && updatedTask) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 
@@ -358,10 +329,7 @@ export function useTasks({
       return t;
     }));
     if (canSyncToFirestore) {
-      pendingWritesRef.current.set(updated.id, updated);
-      saveUserTaskToFirestore(currentUser!.uid, updated)
-        .then(() => { pendingWritesRef.current.delete(updated.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updated);
     }
   };
 
@@ -394,10 +362,7 @@ export function useTasks({
     };
     setTasks(prev => [newTask, ...prev]);
     if (canSyncToFirestore) {
-      pendingWritesRef.current.set(newTask.id, newTask);
-      saveUserTaskToFirestore(currentUser!.uid, newTask)
-        .then(() => { pendingWritesRef.current.delete(newTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, newTask);
     }
     if (newTask.priority === 'urgent') {
       triggerAppNotification({
@@ -422,10 +387,7 @@ export function useTasks({
       return t;
     }));
     if (canSyncToFirestore && updatedTask) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 
@@ -440,10 +402,7 @@ export function useTasks({
       return t;
     }));
     if (canSyncToFirestore && updatedTask) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 
@@ -471,10 +430,7 @@ export function useTasks({
       return t;
     }));
     if (canSyncToFirestore && updatedTask) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 
@@ -493,10 +449,7 @@ export function useTasks({
       return t;
     }));
     if (canSyncToFirestore && updatedTask) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 
@@ -512,10 +465,7 @@ export function useTasks({
       return t;
     }));
     if (canSyncToFirestore && updatedTask) {
-      pendingWritesRef.current.set(updatedTask.id, updatedTask);
-      saveUserTaskToFirestore(currentUser!.uid, updatedTask)
-        .then(() => { pendingWritesRef.current.delete(updatedTask.id); })
-        .catch(console.error);
+      offlineQueue.saveTask(currentUser!.uid, updatedTask);
     }
   };
 

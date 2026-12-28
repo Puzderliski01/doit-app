@@ -32,6 +32,7 @@ import { useTaskShortcuts } from './features/tasks/useTaskShortcuts';
 import { useReminderEngine } from './features/notifications/useReminderEngine';
 import { useAuthSession } from './features/auth/useAuthSession';
 import { useFirestoreSync } from './features/sync/useFirestoreSync';
+import { useOfflineQueue } from './features/sync/useOfflineQueue';
 import { useFitness } from './features/fitness/useFitness';
 import { useFitnessScreenNav } from './features/fitness/useFitnessScreenNav';
 import { getHud, publishHud, type FocusSnapshot, summarizeFocus } from './core/hud';
@@ -246,6 +247,7 @@ export default function App() {
   const canSyncToFirestore = currentUser && !(currentUser as AuthUser).isGuest && !(currentUser as AuthUser).isLocal;
 
   // Track pending local writes that haven't been confirmed by Firestore yet
+  // (optimistic overlay za Firestore subscriptions; puni ih useOfflineQueue).
   const pendingWritesRef = useRef<Map<string, Task>>(new Map());
   const pendingDeletesRef = useRef<Set<string>>(new Set());
   const pendingFitnessWritesRef = useRef<Map<string, FitnessEntry>>(new Map());
@@ -271,6 +273,23 @@ export default function App() {
     handleToastAction,
     logReminderEmail,
   } = notifications;
+
+  // Offline-first red za Firestore upise (Faza 3 / 4): koalescencija, retry/backoff, flush.
+  const offlineQueue = useOfflineQueue({
+    currentUser,
+    isOnline,
+    pendingWritesRef,
+    pendingDeletesRef,
+    pendingFitnessWritesRef,
+    pendingFitnessDeletesRef,
+    onFlushed: (count) => {
+      triggerAppNotification({
+        type: 'sync',
+        title: '☁️ Offline Queue Synced',
+        message: `Synchronized ${count} queued ${count === 1 ? 'change' : 'changes'} with cloud database.`,
+      });
+    },
+  });
 
   // House događaji (tvoj red, pasus, "u marketu") → app notifikacije
   useHouseNotifications(triggerAppNotification);
@@ -341,6 +360,7 @@ export default function App() {
     pendingDeletesRef,
     pendingFitnessWritesRef,
     pendingFitnessDeletesRef,
+    offlineQueue,
   });
 
   // Kućne smene danas kao virtualni zadaci u glavnoj listi (Faza 2: Zadaci ↔ Kuća)
@@ -422,8 +442,7 @@ export default function App() {
     setIsTaskModalOpen,
     setRecurringBanner,
     filteredTasks,
-    pendingWritesRef,
-    pendingDeletesRef,
+    offlineQueue,
     triggerAppNotification,
     bulkMode,
     setBulkMode,
@@ -438,8 +457,7 @@ export default function App() {
     canSyncToFirestore: !!canSyncToFirestore,
     setFitnessEntries,
     setUserProfile,
-    pendingFitnessWritesRef,
-    pendingFitnessDeletesRef,
+    offlineQueue,
     triggerAppNotification,
     setCurrentView,
     setIsFitnessOnboardingOpen,
@@ -513,6 +531,7 @@ export default function App() {
       setSelectedGroup={setSelectedGroup}
       canSyncToFirestore={!!canSyncToFirestore}
       lastSyncTime={lastSyncTime}
+      pendingQueueCount={offlineQueue.pendingCount}
       taskFilters={taskFilters}
       taskActions={taskActions}
       notifications={notifications}
