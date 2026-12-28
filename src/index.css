@@ -53,6 +53,14 @@ html.native-status-bar {
   --statusbar-total: max(var(--statusbar-height), env(safe-area-inset-top, 0px));
 }
 
+/* Native iOS: nema in-app status bara (sistemski je vidljiv), ali sadržaj počinje
+   ispod safe-area-e (notch / Dynamic Island). Isti token koriste sticky header-i,
+   OfflineIndicator i full-screen overlay-ji. */
+html.native-safe-area {
+  --statusbar-total: env(safe-area-inset-top, 0px);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
 body {
   font-family: var(--font-sans);
   background: #0b0a09;
@@ -735,8 +743,18 @@ html.native-status-bar .min-h-screen {
   min-height: calc(100vh - var(--statusbar-total));
 }
 
+/* iOS: html ima padding-top = safe-area, pa body računa preostalu visinu */
+html.native-safe-area .min-h-screen {
+  min-height: calc(100vh - var(--statusbar-total));
+}
+
 /* Fixed full-screen overlay-ji (modali, workout mode, sheet-ovi...) počinju ispod trake */
 html.native-status-bar .fixed.inset-0 {
+  top: var(--statusbar-total);
+}
+
+/* iOS: isti overlay-ji počinju ispod notch-a/status bara */
+html.native-safe-area .fixed.inset-0 {
   top: var(--statusbar-total);
 }
 

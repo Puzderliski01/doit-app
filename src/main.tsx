@@ -10,8 +10,15 @@ import './index.css';
 
 // Native Android fullscreen: sistemski status bar je sakriven (MainActivity.java),
 // app crta svoju status traku. Klasa se stavlja pre prvog rendera da nema skoka layouta.
-if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
-  document.documentElement.classList.add('native-status-bar');
+// Native iOS (Faza 3 / 5): WKWebView ide edge-to-edge ispod notch-a/status bara;
+// `native-safe-area` pomera layout za env(safe-area-inset-top) bez crtanja trake.
+if (Capacitor.isNativePlatform()) {
+  const platform = Capacitor.getPlatform();
+  if (platform === 'android') {
+    document.documentElement.classList.add('native-status-bar');
+  } else if (platform === 'ios') {
+    document.documentElement.classList.add('native-safe-area');
+  }
 }
 
 createRoot(document.getElementById('root')!).render(

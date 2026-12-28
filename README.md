@@ -22,6 +22,17 @@ npm run android:apk    # build + Cap sync + gradlew assembleDebug
 - Zahteva **Java 21+** (Capacitor 8). Ako sistemski `JAVA_HOME` kaže na stariju verziju, reši u `~\.gradle\gradle.properties`: `org.gradle.java.home=C:/Program Files/Android/Android Studio/jbr`
 - Rezultat: `android\app\build\outputs\apk\debug\app-debug.apk` — prebaci na telefon i instaliraj (debug varijanta, ne treba Google Play)
 
+### iOS (macOS + Xcode)
+
+```bash
+npm run ios:sync    # build + cap sync ios (osveži ios/App/App/public + Package.swift)
+npm run ios:open    # otvara Xcode workspace (potpis → Run)
+```
+
+- Scaffold `ios/` je u git-u (Capacitor 8, Swift Package Manager — nema CocoaPods koraka)
+- Widget i app shortcuts su Android-only; native podsetnici i offline queue rade i na iOS-u
+- Detalji, ograničenja i checklist za ručnu proveru: [`docs/IOS-BUILD.md`](docs/IOS-BUILD.md)
+
 ## Struktura
 
 ```
