@@ -26,9 +26,12 @@ import { exportHouseExpensesPDF } from '../utils/pdfExport';
 import type { HouseMember, HouseRepeat } from './types';
 import { haptic } from '../utils/haptics';
 import { consumePendingHouseTab, onHouseTabRequest, type HouseTabId } from './tabRequest';
+import { HouseCoachCard } from './HouseCoachCard';
 
 interface HouseViewProps {
   theme: 'dark' | 'light';
+  /** Faza 4 / 3: in-app notifikacija (podsetnik iz Kuća coach kartice) */
+  onNotify?: (title: string, message: string) => void;
 }
 
 /* ===== Mala UI pomoćna, u DoIT stilu ===== */
@@ -100,7 +103,7 @@ const HousePill = ({
 
 type HouseTab = HouseTabId;
 
-export const HouseView: React.FC<HouseViewProps> = ({ theme }) => {
+export const HouseView: React.FC<HouseViewProps> = ({ theme, onNotify }) => {
   const isLight = theme === 'light';
   // Spoljni zahtev (Android shortcut „Lista za kupovinu") stiže pre mounta ili dok je view otvoren.
   const [tab, setTab] = useState<HouseTab>(() => consumePendingHouseTab() ?? 'danas');
@@ -165,7 +168,9 @@ export const HouseView: React.FC<HouseViewProps> = ({ theme }) => {
       </div>
 
       {/* ===== DANAS ===== */}
-      {tab === 'danas' && <DanasTab isLight={isLight} inputCls={inputCls} onOpenLista={() => setTab('lista')} />}
+      {tab === 'danas' && (
+        <DanasTab isLight={isLight} inputCls={inputCls} onOpenLista={() => setTab('lista')} onNotify={onNotify} />
+      )}
 
       {/* ===== ZADACI ===== */}
       {tab === 'zadaci' && <ZadaciTab isLight={isLight} inputCls={inputCls} />}
@@ -194,10 +199,12 @@ const DanasTab = ({
   isLight,
   inputCls,
   onOpenLista,
+  onNotify,
 }: {
   isLight: boolean;
   inputCls: string;
   onOpenLista: () => void;
+  onNotify?: (title: string, message: string) => void;
 }) => {
   const { s, me, memberById, assignmentsFor, completeShift, uncompleteShift, addListItem, buyItem } = useHouse();
   const [novi, setNovi] = useState('');
@@ -219,6 +226,8 @@ const DanasTab = ({
           {mine.length === 0 ? 'Nemaš zadataka' : `Tvoji zadaci, ${me.name}`}
         </h2>
       </div>
+
+      <HouseCoachCard isLight={isLight} onNotify={onNotify} />
 
       <HouseCard title="Moji zadaci" isLight={isLight}>
         {mine.length === 0 && <HouseEmpty isLight={isLight}>Danas si slobodan/na. Uživaj — ili baci pogled šta drugi rade.</HouseEmpty>}

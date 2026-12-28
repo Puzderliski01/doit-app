@@ -4,6 +4,22 @@
  */
 
 import { Task, DailyNutritionTarget, MealType, UserProfile, FitnessStats } from '../types';
+import {
+  buildWeeklyPlanPrompt,
+  parseWeeklyPlanProposal,
+  type WeeklyPlanInput,
+  type WeeklyPlanProposal,
+} from '../features/ai/weeklyPlan';
+import {
+  buildAdaptiveFitnessPrompt,
+  parseAdaptiveFitnessNarrative,
+  type AdaptiveFitnessResult,
+} from '../features/ai/adaptiveFitness';
+import {
+  buildWeeklyInsightsPrompt,
+  parseWeeklyInsightsAnswer,
+  type WeeklyInsights,
+} from '../features/ai/weeklyInsights';
 
 const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
 const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
@@ -335,6 +351,39 @@ Rules:
 
   const response = await callGemini(prompt);
   return extractJSON(response);
+}
+
+// ===== AI WEEKLY PLAN (Faza 4 / 1) =====
+export async function aiGenerateWeeklyPlan(input: WeeklyPlanInput): Promise<WeeklyPlanProposal> {
+  const prompt = buildWeeklyPlanPrompt(input);
+  const response = await callGemini(prompt);
+  const parsed = parseWeeklyPlanProposal(response, input);
+  if (!parsed) {
+    throw new Error('Invalid AI weekly plan response');
+  }
+  return parsed;
+}
+
+// ===== AI ADAPTIVE FITNESS (Faza 4 / 4) =====
+export async function aiExplainAdaptiveFitness(result: AdaptiveFitnessResult): Promise<string> {
+  const prompt = buildAdaptiveFitnessPrompt(result);
+  const response = await callGemini(prompt);
+  const parsed = parseAdaptiveFitnessNarrative(response);
+  if (!parsed) {
+    throw new Error('Invalid AI fitness narrative response');
+  }
+  return parsed;
+}
+
+// ===== AI WEEKLY INSIGHTS (Faza 4 / 5) =====
+export async function aiAnswerWeeklyInsights(question: string, insights: WeeklyInsights): Promise<string> {
+  const prompt = buildWeeklyInsightsPrompt(question, insights);
+  const response = await callGemini(prompt);
+  const parsed = parseWeeklyInsightsAnswer(response);
+  if (!parsed) {
+    throw new Error('Invalid AI weekly insights response');
+  }
+  return parsed;
 }
 
 export function isAIConfigured(): boolean {

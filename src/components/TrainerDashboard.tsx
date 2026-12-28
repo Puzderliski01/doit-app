@@ -2,12 +2,14 @@ import React, { useState, useMemo } from 'react';
 import {
   WeeklyPlan, PlannedWorkout, WeakPoint, RecoveryStatus,
   TrainerSuggestion, UserProfile, TrainingGoal, TrainingDays,
-  SplitType, MuscleGroup
+  SplitType, MuscleGroup, FitnessEntry
 } from '../types';
 import {
   detectWeakPoints, getRecoveryStatus, generateWeeklyPlan,
   getTrainerSuggestions
 } from '../utils/trainer';
+import { buildAdaptiveFitnessPlan } from '../features/ai/adaptiveFitness';
+import { aiExplainAdaptiveFitness, isAIConfigured } from '../utils/ai';
 import { getRankInfo, RANKS, ALL_EXERCISES, MUSCLE_ENGAGEMENT, getProgressToNextRank } from '../utils/fitness';
 import {
   Dumbbell, Target, AlertTriangle, TrendingUp, Clock, CheckCircle2,
@@ -71,12 +73,43 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
   const suggestions = useMemo(() => getTrainerSuggestions(stats, weakPoints, recovery, null), [stats, weakPoints, recovery]);
 
   const [weeklyPlan, setWeeklyPlan] = useState<WeeklyPlan | null>(null);
+  const [adaptiveInfo, setAdaptiveInfo] = useState<{ summary: string; reasons: string[]; deload: boolean } | null>(null);
+  const [adaptiveAiNote, setAdaptiveAiNote] = useState<string | null>(null);
+  const [adaptiveAiLoading, setAdaptiveAiLoading] = useState(false);
 
   const handleGeneratePlan = () => {
     haptic.mediumClick();
     const plan = generateWeeklyPlan(selectedGoal, selectedSplit, selectedDays, userProfile.experienceLevel || 'beginner', weakPoints, recovery, stats);
     setWeeklyPlan(plan);
+    setAdaptiveInfo(null);
+    setAdaptiveAiNote(null);
     setShowPlanBuilder(false);
+  };
+
+  // Faza 4 / 4: adaptivni plan iz stvarnih podataka (zapisi, slabe tačke, oporavak)
+  const handleAdaptivePlan = async () => {
+    haptic.mediumClick();
+    const result = buildAdaptiveFitnessPlan({
+      stats,
+      entries: fitnessEntries as FitnessEntry[],
+      goals: userProfile.goals,
+      experienceLevel: userProfile.experienceLevel,
+    });
+    setWeeklyPlan(result.plan);
+    setAdaptiveInfo({ summary: result.summary, reasons: result.reasons, deload: result.deload });
+    setAdaptiveAiNote(null);
+    setActiveTab('plan');
+    if (isAIConfigured()) {
+      setAdaptiveAiLoading(true);
+      try {
+        const note = await aiExplainAdaptiveFitness(result);
+        setAdaptiveAiNote(note);
+      } catch {
+        setAdaptiveAiNote(null);
+      } finally {
+        setAdaptiveAiLoading(false);
+      }
+    }
   };
 
   const formatXp = (xp: number) => {
@@ -221,6 +254,37 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             </div>
           </div>
 
+          {/* Adaptive plan (Faza 4 / 4) */}
+          <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-[#c6a667]/40' : 'bg-[#c6a667]/[0.05] border-[#c6a667]/25'}`}>
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#c6a667]/15 text-[#c6a667] flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>Adaptivni fitnes plan</p>
+                <p className={`text-xs mt-0.5 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
+                  Prilagođen tvojim zapisima, slabim tačkama i oporavku — nije generički šablon.
+                </p>
+                {adaptiveInfo && (
+                  <div className="mt-2 space-y-1">
+                    <p className={`text-[11px] font-semibold ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>{adaptiveInfo.summary}</p>
+                    <ul className={`list-disc pl-4 text-[11px] space-y-0.5 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+                      {adaptiveInfo.reasons.map((r, i) => (
+                        <li key={i}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+            <button
+              onClick={handleAdaptivePlan}
+              className="mt-3 w-full py-2.5 rounded-full bg-[#c6a667] text-[#14120e] text-xs font-bold hover:bg-[#d0b078] active:scale-95 transition-all cursor-pointer"
+            >
+              Napravi adaptivni plan
+            </button>
+          </div>
+
           {/* Generate Plan Button */}
           {!weeklyPlan && (
             <button
@@ -267,7 +331,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                     {weeklyPlan.name}
                   </h3>
                   <button
-                    onClick={() => { haptic.lightTap(); setWeeklyPlan(null); }}
+                    onClick={() => { haptic.lightTap(); setWeeklyPlan(null); setAdaptiveInfo(null); setAdaptiveAiNote(null); }}
                     className={`text-xs font-semibold cursor-pointer ${isLight ? 'text-stone-400 hover:text-stone-600' : 'text-white/40 hover:text-white/60'}`}
                   >
                     Reset
@@ -286,6 +350,24 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                   </span>
                 </div>
               </div>
+
+              {/* Adaptive plan summary (Faza 4 / 4) */}
+              {adaptiveInfo && (
+                <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#c6a667]/[0.06] border-[#c6a667]/25' : 'bg-[#c6a667]/10 border-[#c6a667]/20'}`}>
+                  <p className={`text-xs font-bold ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>{adaptiveInfo.summary}</p>
+                  <ul className={`mt-1.5 list-disc pl-4 text-[11px] space-y-0.5 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>
+                    {adaptiveInfo.reasons.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                  {adaptiveAiLoading && (
+                    <p className={`mt-1.5 text-[11px] ${isLight ? 'text-stone-400' : 'text-white/35'}`}>AI trener piše komentar…</p>
+                  )}
+                  {adaptiveAiNote && (
+                    <p className={`mt-1.5 text-[11px] leading-relaxed ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{adaptiveAiNote}</p>
+                  )}
+                </div>
+              )}
 
               {/* Workouts */}
               {weeklyPlan.workouts.map(workout => (
@@ -339,6 +421,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                             </p>
                             <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/40'}`}>
                               {ex.sets} sets × {ex.repsMin}-{ex.repsMax} reps · {ex.restSeconds}s rest
+                              {ex.weight ? ` · ${ex.weight}${ex.weightUnit || 'kg'}` : ''}
                             </p>
                             {ex.notes && (
                               <p className="text-[10px] text-[#c6a667] font-semibold mt-0.5">

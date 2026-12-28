@@ -477,9 +477,28 @@ export function useTasks({
     handleSaveTask(taskData);
   };
 
+  // Faza 4 / 1: primena predloga nedeljnog plana — menja samo dueDate (dan)
+  const handleApplyWeeklyPlan = (updates: { taskId: string; dueDate: string }[]) => {
+    if (updates.length === 0) return;
+    const byId = new Map(updates.map((u) => [u.taskId, u.dueDate]));
+    const changed: Task[] = [];
+    for (const t of tasks) {
+      const nextDue = byId.get(t.id);
+      if (!nextDue || t.completed || t.dueDate === nextDue) continue;
+      changed.push({ ...t, dueDate: nextDue, reminderSent: false });
+    }
+    if (changed.length === 0) return;
+    const changedById = new Map(changed.map((t) => [t.id, t]));
+    setTasks((prev) => prev.map((t) => changedById.get(t.id) ?? t));
+    if (canSyncToFirestore && currentUser) {
+      for (const t of changed) offlineQueue.saveTask(currentUser.uid, t);
+    }
+  };
+
   return {
     handleToggleComplete,
     handleSaveTask,
+    handleApplyWeeklyPlan,
     handleDeleteTask,
     handleClearCompleted,
     handleToggleBulkMode,

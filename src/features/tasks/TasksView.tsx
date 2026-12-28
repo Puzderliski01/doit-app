@@ -120,6 +120,8 @@ export interface TasksViewProps {
   houseTaskCount?: number;
   /** Fitnes zapisi za jedinstveni kalendar (Faza 2: Kalendar) */
   workouts?: FitnessEntry[];
+  /** Faza 4 / 3: in-app notifikacija iz Kuća coach kartice */
+  onHouseNotify?: (title: string, message: string) => void;
 }
 
 const EMPTY_WORKOUTS: FitnessEntry[] = [];
@@ -155,6 +157,7 @@ export function TasksView({
   onToggleHouseTasks,
   houseTaskCount = 0,
   workouts = EMPTY_WORKOUTS,
+  onHouseNotify,
 }: TasksViewProps) {
   const {
     searchQuery, setSearchQuery,
@@ -790,7 +793,7 @@ export function TasksView({
       {/* House View — Kuća: zadaci po smeni, lista za kupovinu, troškovi, bodovi */}
       {subView === 'house' && (
         <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
-          <HouseView theme={theme} />
+          <HouseView theme={theme} onNotify={onHouseNotify} />
         </Suspense>
       )}
     </div>

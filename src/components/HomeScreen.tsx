@@ -11,6 +11,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MUSCLE_GROUP_LABELS, MUSCLE_GROUP_ICONS, MUSCLE_GROUP_COLORS, getRankInfo, calculateRank } from '../utils/fitness';
 import { unifiedProfile, EMPTY_HOUSE_XP_SUMMARY, type HouseXPSummary } from '../house/xpBridge';
 import { isOverdue as checkOverdue, isDueToday, isDueThisWeek } from '../utils/dateHelpers';
+import { WeeklyPlanCard } from './WeeklyPlanCard';
+import { WeeklyInsightsCard } from './WeeklyInsightsCard';
 
 interface HomeScreenProps {
   theme: 'dark' | 'light';
@@ -25,6 +27,8 @@ interface HomeScreenProps {
   onNavigateToView: (view: string, filter?: FilterStatus) => void;
   onNewTask: () => void;
   onLogWorkout: () => void;
+  /** Faza 4 / 1: primena predloga nedeljnog plana (dueDate izmene) */
+  onApplyWeeklyPlan?: (updates: { taskId: string; dueDate: string }[]) => void;
 }
 
 const MOOD_EMOJI: Record<string, string> = {
@@ -92,6 +96,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onNavigateToView,
   onNewTask,
   onLogWorkout,
+  onApplyWeeklyPlan,
 }) => {
   const isLight = theme === 'light';
   const now = new Date();
@@ -392,6 +397,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </motion.button>
           ))}
         </div>
+      </motion.div>
+
+      {/* Weekly Plan (Faza 4 / 1) */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.11 }}
+      >
+        <WeeklyPlanCard theme={theme} tasks={tasks} onApplyUpdates={onApplyWeeklyPlan} />
+      </motion.div>
+
+      {/* Weekly Insights (Faza 4 / 5) */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.115 }}
+      >
+        <WeeklyInsightsCard theme={theme} tasks={tasks} fitnessEntries={fitnessEntries} />
       </motion.div>
 
       {/* Mood Check-in */}

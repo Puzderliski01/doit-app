@@ -220,6 +220,7 @@ export function AppWorkspace({
     handleQuickAdd,
     handleMoveTask,
     handleUseTemplate,
+    handleApplyWeeklyPlan,
   } = taskActions;
 
   const {
@@ -260,6 +261,7 @@ export function AppWorkspace({
               setIsTaskModalOpen(true);
             }}
             onLogWorkout={() => setShowWorkoutMode(true)}
+            onApplyWeeklyPlan={handleApplyWeeklyPlan}
           />
         </div>
       )}
@@ -330,6 +332,15 @@ export function AppWorkspace({
             onToggleHouseTasks={() => setUserProfile(prev => ({ ...prev, showHouseTasksInList: prev.showHouseTasksInList === false }))}
             houseTaskCount={houseTaskCount}
             workouts={fitnessEntries}
+            onHouseNotify={(title, message) =>
+              notifications.triggerAppNotification({
+                type: 'house',
+                title,
+                message,
+                actionLabel: 'Otvori kuću',
+                actionType: 'open_house',
+              })
+            }
           />
         </Suspense>
       )}
@@ -454,6 +465,15 @@ export function AppWorkspace({
             onToggleHouseTasks={() => setUserProfile(prev => ({ ...prev, showHouseTasksInList: prev.showHouseTasksInList === false }))}
             houseTaskCount={houseTaskCount}
             workouts={fitnessEntries}
+            onHouseNotify={(title, message) =>
+              notifications.triggerAppNotification({
+                type: 'house',
+                title,
+                message,
+                actionLabel: 'Otvori kuću',
+                actionType: 'open_house',
+              })
+            }
           />
         </Suspense>
       )}

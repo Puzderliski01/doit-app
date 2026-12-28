@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Task, Category, Priority } from '../types';
 import { 
   Flame, 
@@ -14,6 +14,11 @@ import {
 import { motion } from 'motion/react';
 import { haptic } from '../utils/haptics';
 import { formatDeadlineRelative } from '../utils/dateHelpers';
+import {
+  QUADRANT_LABELS,
+  buildSmartPrioritySuggestions,
+  type SmartPrioritySuggestion,
+} from '../features/ai/smartPriorities';
 
 interface EisenhowerMatrixProps {
   tasks: Task[];
@@ -34,7 +39,34 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
   onMoveQuadrant,
   onOpenNewTask
 }) => {
+  const isLight = theme === 'light';
+  const [suggestions, setSuggestions] = useState<SmartPrioritySuggestion[] | null>(null);
+  const [smartNote, setSmartNote] = useState<string | null>(null);
+
   const pendingTasks = tasks.filter(t => !t.completed);
+
+  const handleSmartFill = () => {
+    haptic.lightTap();
+    const next = buildSmartPrioritySuggestions(tasks);
+    setSuggestions(next);
+    setSmartNote(
+      next.length === 0
+        ? 'Matrica je već usklađena sa rokovima i navikama.'
+        : `${next.length} ${next.length === 1 ? 'predlog' : 'predloga'} za automatski raspored.`,
+    );
+  };
+
+  const applyAllSmart = () => {
+    if (!suggestions || suggestions.length === 0) return;
+    haptic.mediumClick();
+    const byId = new Map(tasks.map(t => [t.id, t]));
+    for (const s of suggestions) {
+      const task = byId.get(s.taskId);
+      if (task) onMoveQuadrant(task, s.isUrgent, s.isImportant, s.priority);
+    }
+    setSuggestions(null);
+    setSmartNote(`Primenjeno: ${suggestions.length} ${suggestions.length === 1 ? 'zadatak' : 'zadataka'}.`);
+  };
 
   // Quadrant 1: Urgent & Important (Do First)
   const q1Tasks = pendingTasks.filter(t => t.priority === 'urgent' || (t.isUrgent && t.isImportant));
@@ -47,8 +79,6 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
   
   // Quadrant 4: Not Urgent & Not Important (Eliminate / Backlog)
   const q4Tasks = pendingTasks.filter(t => !q1Tasks.includes(t) && !q2Tasks.includes(t) && !q3Tasks.includes(t));
-
-  const isLight = theme === 'light';
 
   const quadrants = [
     {
@@ -125,18 +155,86 @@ export const EisenhowerMatrix: React.FC<EisenhowerMatrixProps> = ({
             Categorize cognitive load by urgency and strategic impact to unlock high-leverage flow states.
           </p>
         </div>
-        <button
-          onClick={() => { haptic.mediumClick(); onOpenNewTask(); }}
-          className={`self-start sm:self-auto flex items-center gap-2 px-6 py-2.5 font-semibold rounded-full text-xs sm:text-sm active:scale-95 transition-all cursor-pointer ${
-            isLight 
-              ? 'bg-[#c6a667] text-[#14120e] hover:bg-[#b8985c]' 
-              : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]'
-          }`}
-        >
-          <Plus className="w-4 h-4 stroke-[3]" />
-          <span>Add Matrix Task</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            onClick={handleSmartFill}
+            className={`flex items-center gap-2 px-4 py-2.5 font-semibold rounded-full text-xs sm:text-sm active:scale-95 transition-all cursor-pointer border ${
+              isLight
+                ? 'border-[#c6a667]/40 text-[#7a6233] hover:bg-[#c6a667]/10'
+                : 'border-[#c6a667]/30 text-[#c6a667] hover:bg-[#c6a667]/10'
+            }`}
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Pametni prioriteti</span>
+          </button>
+          <button
+            onClick={() => { haptic.mediumClick(); onOpenNewTask(); }}
+            className={`flex items-center gap-2 px-6 py-2.5 font-semibold rounded-full text-xs sm:text-sm active:scale-95 transition-all cursor-pointer ${
+              isLight 
+                ? 'bg-[#c6a667] text-[#14120e] hover:bg-[#b8985c]' 
+                : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]'
+            }`}
+          >
+            <Plus className="w-4 h-4 stroke-[3]" />
+            <span>Add Matrix Task</span>
+          </button>
+        </div>
       </div>
+
+      {/* Smart priorities preview (Faza 4 / 2) */}
+      {(smartNote || (suggestions && suggestions.length > 0)) && (
+        <div className={`rounded-2xl border p-4 space-y-3 ${
+          isLight ? 'bg-white border-stone-200' : 'bg-[#191817] border-white/[0.08]'
+        }`}>
+          {smartNote && (
+            <p className={`text-xs font-medium ${isLight ? 'text-stone-600' : 'text-white/60'}`}>{smartNote}</p>
+          )}
+          {suggestions && suggestions.length > 0 && (
+            <>
+              <ul className="space-y-1.5">
+                {suggestions.slice(0, 8).map(s => (
+                  <li key={s.taskId} className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className={`text-xs font-medium truncate ${isLight ? 'text-stone-900' : 'text-white/85'}`}>
+                        {s.title}
+                      </p>
+                      <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/35'}`}>
+                        {QUADRANT_LABELS[s.quadrant]} · {s.priority} · {s.reason}
+                      </p>
+                    </div>
+                    <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                      isLight ? 'bg-[#c6a667]/15 text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'
+                    }`}>
+                      Q{s.quadrant}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {suggestions.length > 8 && (
+                <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/30'}`}>
+                  + još {suggestions.length - 8}
+                </p>
+              )}
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={applyAllSmart}
+                  className="px-4 py-2 rounded-full text-xs font-semibold bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078] active:scale-95 transition-all cursor-pointer"
+                >
+                  Primeni sve ({suggestions.length})
+                </button>
+                <button
+                  onClick={() => { setSuggestions(null); setSmartNote(null); }}
+                  className={`px-4 py-2 rounded-full text-xs font-medium cursor-pointer ${
+                    isLight ? 'text-stone-500 hover:bg-stone-100' : 'text-white/40 hover:bg-white/5'
+                  }`}
+                >
+                  Otkaži
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {/* 2x2 Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
