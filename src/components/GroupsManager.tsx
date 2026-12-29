@@ -167,7 +167,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             onClick={() => { haptic.lightTap(); setShowCreate(!showCreate); setShowJoin(false); }}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
               showCreate
-                ? 'bg-[#c67a2e] text-white border-[#c67a2e]'
+                ? 'bg-[#c6a667] text-[#14120e] border-[#c6a667]'
                 : isLight ? 'bg-white border-stone-200 text-stone-700' : 'bg-white/5 border-white/10 text-white/70'
             }`}
           >
@@ -227,7 +227,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                       active
                         ? type === 'house'
                           ? 'bg-[#7f9c78] text-white border-[#7f9c78]'
-                          : 'bg-[#c67a2e] text-white border-[#c67a2e]'
+                          : 'bg-[#c6a667] text-[#14120e] border-[#c6a667]'
                         : isLight
                           ? 'border-stone-200 text-stone-600'
                           : 'border-white/10 text-white/60'
@@ -277,7 +277,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
             <button
               onClick={handleCreate}
               disabled={loading || !newGroupName.trim() || (createType === 'house' && !!hasHouse)}
-              className="flex-1 px-4 py-2.5 rounded-xl bg-[#c67a2e] text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] text-xs font-bold disabled:opacity-40 cursor-pointer"
             >
               {loading ? '...' : createType === 'house' ? 'Napravi kuću' : t('groups.createGroup')}
             </button>
@@ -318,7 +318,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold text-white shrink-0"
-                    style={{ background: group.color || '#f97316' }}
+                    style={{ background: group.color || '#c6a667' }}
                   >
                     {house ? <Home className="w-5 h-5" /> : group.name[0]?.toUpperCase()}
                   </div>
@@ -404,7 +404,7 @@ export const GroupsManager: React.FC<GroupsManagerProps> = ({
                     ) : (
                       <button
                         onClick={() => onSelectGroup(group)}
-                        className="flex-1 py-2 rounded-xl bg-[#c67a2e] text-white text-xs font-bold cursor-pointer"
+                        className="flex-1 py-2 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] text-xs font-bold cursor-pointer"
                       >
                         {t('groups.openTasks')}
                       </button>

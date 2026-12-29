@@ -67,6 +67,14 @@ Gemini je već integrisan — ovo je dublja upotreba:
 
 ---
 
+## Faza 6 — Desktop navigacija i Quiet Luxury tema (29.12.2026) ✅
+
+- ~~**Desktop navigacija**~~ ✅ (29.12.2026) — layout mode je uređaj, ne viewport: `src/features/platform/layout.ts` (`resolveLayoutMode({ isNative, nativePlatform, userAgent })` → `'phone' | 'desktop'`; native `android`/`ios` = phone, nepoznat native = desktop; web phone UA regex `Android.+Mobile|iPhone|iPod|Windows Phone|IEMobile|Opera Mini|BlackBerry` = phone, tableti/iPad/desktop = desktop) + hook `useLayoutMode.ts` (Capacitor platforma + `navigator.userAgent`). `AppShell.tsx` renderuje `<Navbar>` samo na desktopu, `<MobileNav>` samo na telefonu, a `mobile-nav-spacer` samo na telefonu — usko desktop prozorče više ne prikazuje donju navigaciju. `Navbar.tsx`: uklonjeno `hidden sm:block`, header se lomi na uskim desktop širinama, dodat Settings gear (`aria-label`/`title`/`aria-current`, champagne aktivno stanje, vodi na `settings`), tab dugmad `shrink-0 whitespace-nowrap`, nav `order-last w-full md:order-none md:w-auto max-w-full overflow-x-auto scrollbar-none`. `MobileNav.tsx`: uklonjeni svi `sm:hidden` (telefon-only je sada odluka layout-a, ne breakpoint-a). Testovi: `tests/layout.test.ts`.
+- ~~**Quiet Luxury theme sweep**~~ ✅ (29.12.2026) — svi preostali narandžasti/amber akcenti zamenjeni champagne paletom (`#c6a667` akcenat, `#d0b078` hover, `#7a6233`/`#96793f` tamno zlatni tekst na svetloj temi, `#14120e` tekst na zlatnim dugmadima); gradijenti i glow-ovi na primarnim akcentima spljošteni u solidne boje (RadialProgressRing, ExerciseInProgress, FitnessDashboard, WorkoutMode, AnalyticsDashboard, notification email). `src/index.css` priority high boje, `src/utils/storage.ts` legacy migration mapa (samo ključevi `#f59e0b`/`#f97316` ostali za migraciju starih podataka). Regresioni testovi u `tests/design-tokens.test.ts`: rekurzivni sken `src` zabranjuje orange/amber Tailwind klase i legacy hexove, proverava priority CSS i zabranjuje champagne `bg-gradient-to-*` na primarnim akcentima.
+- **Provera Faze 6 (29.12.2026):** `tsc --noEmit` ✅ · testovi **396/396** ✅ · `npm run build` ✅ (14.29s, samo postojeći chunk-size warning) · `npx cap sync android` ✅ (1 plugin `@capacitor/local-notifications@8.3.2`) · `gradlew.bat assembleDebug` ✅ (`BUILD SUCCESSFUL in 16s`, APK 9,458,853 B) · browser smoke ✅ (desktop guest `http://localhost:3000/#/home`: header prisutan, Settings gear prisutan, donja navigacija 0 elemenata, `main` bez `mobile-nav-spacer`; klik na gear → `#/settings`, Settings se učitava, gear aktivan u champagne; screenshot potvrđuje desktop Navbar i odsustvo MobileNav).
+
+---
+
 ## Kvalitet i infrastruktura (paralelno, nikad gotovo)
 
 - Testovi — bar `house/dates.ts` (rotacija je čista logika, idealna za unit testove)

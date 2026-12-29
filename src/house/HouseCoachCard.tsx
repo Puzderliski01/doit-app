@@ -44,8 +44,8 @@ export const HouseCoachCard: React.FC<HouseCoachCardProps> = ({ isLight, onNotif
           const toneCls =
             insight.tone === 'warn'
               ? isLight
-                ? 'border-[#c67a2e]/25 bg-[#c67a2e]/[0.06] text-[#a5621f]'
-                : 'border-[#c67a2e]/25 bg-[#c67a2e]/10 text-[#c67a2e]'
+                ? 'border-[#c6a667]/25 bg-[#c6a667]/[0.08] text-[#7a6233]'
+                : 'border-[#c6a667]/25 bg-[#c6a667]/10 text-[#c6a667]'
               : insight.tone === 'positive'
                 ? isLight
                   ? 'border-[#7f9c78]/30 bg-[#7f9c78]/10 text-[#5f7c58]'
@@ -77,8 +77,8 @@ export const HouseCoachCard: React.FC<HouseCoachCardProps> = ({ isLight, onNotif
                             onClick={() => sendReminder(insight)}
                             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                               isLight
-                                ? 'bg-[#c67a2e]/12 text-[#a5621f] hover:bg-[#c67a2e]/20'
-                                : 'bg-[#c67a2e]/15 text-[#c67a2e] hover:bg-[#c67a2e]/25'
+                                ? 'bg-[#c6a667]/15 text-[#7a6233] hover:bg-[#c6a667]/25'
+                                : 'bg-[#c6a667]/15 text-[#c6a667] hover:bg-[#c6a667]/25'
                             }`}
                           >
                             <Bell size={13} /> Pošalji podsetnik

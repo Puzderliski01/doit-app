@@ -74,7 +74,7 @@ export const DEFAULT_TASK_TEMPLATES: TaskTemplate[] = [
 export const KANBAN_COLUMNS: { id: KanbanColumn; label: string; color: string; icon: string }[] = [
   { id: 'backlog', label: 'Backlog', color: '#7a746a', icon: '' },
   { id: 'todo', label: 'To Do', color: '#6e8ca0', icon: '' },
-  { id: 'in_progress', label: 'In Progress', color: '#c67a2e', icon: '' },
+  { id: 'in_progress', label: 'In Progress', color: '#c6a667', icon: '' },
   { id: 'review', label: 'Review', color: '#7d7296', icon: '' },
   { id: 'done', label: 'Done', color: '#7f9c78', icon: '' },
 ];
@@ -257,7 +257,7 @@ export function getPriorityDistribution(tasks: Task[]): { priority: Priority; co
 // Generate tag colors from string hash
 export function getTagColor(tag: string): string {
   const colors = [
-    '#ef4444', '#f97316', '#f59e0b', '#84cc16', '#22c55e',
+    '#ef4444', '#c6a667', '#d0b078', '#84cc16', '#22c55e',
     '#14b8a6', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6',
     '#a855f7', '#d946ef', '#ec4899', '#f43f5e',
   ];

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, ListTodo, Dumbbell, Plus, Bell, FileText, Moon, Sun, X, Flame, LogOut, User, GraduationCap } from 'lucide-react';
+import { Home, ListTodo, Dumbbell, Plus, Bell, FileText, Moon, Sun, Flame, LogOut, User, GraduationCap, Settings as SettingsIcon } from 'lucide-react';
 
 interface NavbarProps {
   currentView: string;
@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`sticky top-[var(--statusbar-total)] z-40 hidden sm:block ${
+      className={`sticky top-[var(--statusbar-total)] z-40 ${
         isLight ? 'bg-white/80' : 'bg-[#0b0a09]/80'
       } backdrop-blur-2xl`}
       style={{
@@ -57,9 +57,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2 min-h-14">
           {/* Logo */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 shrink-0">
             <div className="w-8 h-8 rounded-lg bg-[#c6a667] flex items-center justify-center">
               <span className="text-[15px] font-heading font-semibold text-[#14120e] leading-none">D</span>
             </div>
@@ -68,13 +68,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </div>
 
-          {/* Center Nav */}
-          <nav className={`flex gap-0.5 p-1 rounded-xl ${isLight ? 'bg-black/[0.04]' : 'bg-white/[0.03]'}`}>
+          {/* Center Nav — na uskom desktop prozoru prelazi u drugi red i skroluje */}
+          <nav className={`order-last w-full md:order-none md:w-auto max-w-full overflow-x-auto scrollbar-none flex gap-0.5 p-1 rounded-xl ${isLight ? 'bg-black/[0.04]' : 'bg-white/[0.03]'}`}>
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => onViewChange(tab.id)}
-                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`shrink-0 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   currentView === tab.id
                     ? isLight
                       ? 'bg-white text-gray-900 shadow-[0_1px_2px_rgba(0,0,0,0.05)]'
@@ -91,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Notifications */}
             <button
               onClick={onOpenNotifications}
@@ -119,6 +119,25 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               <FileText className="w-4 h-4" />
+            </button>
+
+            {/* Settings */}
+            <button
+              onClick={() => onViewChange('settings')}
+              aria-label="Settings"
+              title="Settings"
+              aria-current={currentView === 'settings' ? 'page' : undefined}
+              className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
+                currentView === 'settings'
+                  ? isLight
+                    ? 'bg-[#c6a667]/15 text-[#7a6233]'
+                    : 'bg-[#c6a667]/15 text-[#c6a667]'
+                  : isLight
+                    ? 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                    : 'bg-white/5 text-white/40 hover:bg-white/10'
+              }`}
+            >
+              <SettingsIcon className="w-4 h-4" />
             </button>
 
             {/* FAB */}
@@ -152,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         isLight ? 'text-gray-700 hover:bg-gray-50' : 'text-white/80 hover:bg-white/5'
                       }`}
                     >
-                      <Flame className="w-4 h-4 text-[#c67a2e]" />
+                      <Flame className="w-4 h-4 text-[#c6a667]" />
                       Workout Mode
                     </button>
                   </div>

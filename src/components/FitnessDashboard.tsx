@@ -703,7 +703,7 @@ export const FitnessDashboard: React.FC<FitnessDashboardProps> = ({
                     <div key={exerciseId}
                       className={`relative p-2.5 rounded-xl overflow-hidden ${
                         isRecentPR
-                          ? isLight ? 'bg-[#c6a667]/[0.06] border border-[#c6a667]/25' : 'bg-gradient-to-br from-[#c6a667]/10 to-[#c6a667]/10 border border-[#c6a667]/20'
+                          ? isLight ? 'bg-[#c6a667]/[0.06] border border-[#c6a667]/25' : 'bg-[#c6a667]/10 border border-[#c6a667]/20'
                           : isLight ? 'bg-stone-50' : 'bg-white/5'
                       }`}
                     >

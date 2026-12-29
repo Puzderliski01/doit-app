@@ -53,14 +53,14 @@ export const MobileNav: React.FC<MobileNavProps> = ({
       {/* Action Overlay */}
       {showActions && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm sm:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
           onClick={() => setShowActions(false)}
         />
       )}
 
       {/* Action Buttons */}
       {showActions && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex gap-3 sm:hidden">
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex gap-3">
           {actions.map((action, i) => (
             <button
               key={i}
@@ -76,7 +76,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
       {/* Bottom Nav */}
       <nav
-        className={`fixed bottom-0 left-0 right-0 z-50 sm:hidden safe-area-bottom ${
+        className={`fixed bottom-0 left-0 right-0 z-50 safe-area-bottom ${
           isLight ? 'bg-white/95' : 'bg-[#121110]/95'
         } backdrop-blur-xl`}
         style={{

@@ -124,7 +124,7 @@ export const TimeTracker: React.FC<TimeTrackerProps> = ({
               className="h-full rounded-full transition-all"
               style={{
                 width: `${Math.min(100, (totalTime / (task.estimatedMinutes * 60000)) * 100)}%`,
-                background: totalTime <= task.estimatedMinutes * 60000 ? '#22c55e' : '#f59e0b',
+                background: totalTime <= task.estimatedMinutes * 60000 ? '#7f9c78' : '#c6a667',
               }}
             />
           </div>

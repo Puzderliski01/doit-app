@@ -24,6 +24,7 @@ import { Navbar } from '../../components/Navbar';
 import { MobileNav } from '../../components/MobileNav';
 import { NotificationToastContainer } from '../../components/NotificationToastContainer';
 import { OfflineIndicator } from '../../components/OfflineIndicator';
+import { useLayoutMode } from '../platform/useLayoutMode';
 import { AppWorkspace } from './AppWorkspace';
 import { AppModals } from '../modals/AppModals';
 import { AnimatePresence, motion } from 'motion/react';
@@ -162,6 +163,8 @@ export function AppShell({
   houseList,
   onAddShoppingItems,
 }: AppShellProps) {
+  const layoutMode = useLayoutMode();
+  const isPhoneLayout = layoutMode === 'phone';
   const { theme, isLight, toggleTheme } = settings;
   const { recurringBanner, setRecurringBanner } = taskFilters;
   const { appNotifications, activeToasts, isOnline, handleDismissToast, handleToastAction } = notifications;
@@ -174,25 +177,27 @@ export function AppShell({
       {/* Offline Indicator */}
       <OfflineIndicator isOnline={isOnline} theme={theme} pendingCount={pendingQueueCount} />
 
-      {/* Main Header Navigation */}
-      <Navbar
-        currentView={currentView}
-        onViewChange={(v) => setCurrentView(v as ViewMode)}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onOpenNewTask={() => {
-          setEditingTask(null);
-          setIsTaskModalOpen(true);
-        }}
-        onLogWorkout={() => fitnessNav.setShowWorkoutMode(true)}
-        onOpenNotifications={() => setIsNotifModalOpen(true)}
-        onOpenDocs={() => setIsDocsModalOpen(true)}
-        unreadNotifsCount={appNotifications.filter(n => !n.read).length}
-        lastSyncTime={lastSyncTime}
-        isOnline={isOnline}
-        currentUser={currentUser}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
-      />
+      {/* Main Header Navigation — desktop uvek, telefon nikad */}
+      {!isPhoneLayout && (
+        <Navbar
+          currentView={currentView}
+          onViewChange={(v) => setCurrentView(v as ViewMode)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenNewTask={() => {
+            setEditingTask(null);
+            setIsTaskModalOpen(true);
+          }}
+          onLogWorkout={() => fitnessNav.setShowWorkoutMode(true)}
+          onOpenNotifications={() => setIsNotifModalOpen(true)}
+          onOpenDocs={() => setIsDocsModalOpen(true)}
+          unreadNotifsCount={appNotifications.filter(n => !n.read).length}
+          lastSyncTime={lastSyncTime}
+          isOnline={isOnline}
+          currentUser={currentUser}
+          onOpenAuth={() => setIsAuthModalOpen(true)}
+        />
+      )}
 
       {/* Guest User Workspace Notice Banner */}
       {(currentUser as AuthUser)?.isGuest && (
@@ -248,7 +253,7 @@ export function AppShell({
       </AnimatePresence>
 
       {/* Main Content Workspace */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mobile-nav-spacer">
+      <main className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 ${isPhoneLayout ? 'mobile-nav-spacer' : ''}`}>
         <AppWorkspace
           currentView={currentView}
           theme={theme}
@@ -347,17 +352,19 @@ export function AppShell({
         theme={theme}
       />
 
-      {/* Bottom Mobile Navigation */}
-      <MobileNav
-        currentView={currentView}
-        onViewChange={(v) => setCurrentView(v as ViewMode)}
-        onNewTask={() => {
-          setEditingTask(null);
-          setIsTaskModalOpen(true);
-        }}
-        onLogWorkout={() => fitnessNav.setShowWorkoutMode(true)}
-        theme={theme}
-      />
+      {/* Bottom Mobile Navigation — samo na telefonu */}
+      {isPhoneLayout && (
+        <MobileNav
+          currentView={currentView}
+          onViewChange={(v) => setCurrentView(v as ViewMode)}
+          onNewTask={() => {
+            setEditingTask(null);
+            setIsTaskModalOpen(true);
+          }}
+          onLogWorkout={() => fitnessNav.setShowWorkoutMode(true)}
+          theme={theme}
+        />
+      )}
     </div>
   );
 }

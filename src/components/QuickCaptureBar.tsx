@@ -35,7 +35,7 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
   const priorities = [
     { id: 'low', color: 'bg-emerald-500', label: t('tasks.low') },
     { id: 'medium', color: 'bg-sky-500', label: t('tasks.medium') },
-    { id: 'high', color: 'bg-orange-500', label: t('tasks.high') },
+    { id: 'high', color: 'bg-[#c6a667]', label: t('tasks.high') },
     { id: 'urgent', color: 'bg-red-500', label: t('tasks.urgent') },
   ];
 
@@ -48,9 +48,9 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
       {/* Input row */}
       <div className="flex items-center gap-2 p-3">
         <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-          isLight ? 'bg-orange-100' : 'bg-orange-500/15'
+          isLight ? 'bg-[#f3ead6]' : 'bg-[#c6a667]/15'
         }`}>
-          <Send className={`w-4 h-4 ${isLight ? 'text-orange-500' : 'text-orange-400'}`} />
+          <Send className={`w-4 h-4 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`} />
         </div>
         <input
           type="text"
@@ -66,7 +66,7 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
         {title.trim() && (
           <button
             onClick={handleSubmit}
-            className="p-2 rounded-xl bg-orange-500 text-white hover:bg-orange-600 transition-all cursor-pointer shadow-[0_2px_8px_rgba(249,115,22,0.3)]"
+            className="p-2 rounded-xl bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078] transition-all cursor-pointer"
           >
             <Send className="w-4 h-4" />
           </button>
@@ -95,8 +95,8 @@ export function QuickCaptureBar({ theme, categories, isLight, onAddTask }: Quick
               onChange={(e) => setCategoryId(e.target.value)}
               className={`flex-1 text-xs font-medium px-3 py-2 rounded-xl border outline-none transition-colors cursor-pointer ${
                 isLight
-                  ? 'bg-stone-50 border-stone-200 text-stone-700 hover:border-orange-300'
-                  : 'bg-white/5 border-white/10 text-white/70 hover:border-orange-500/30'
+                  ? 'bg-stone-50 border-stone-200 text-stone-700 hover:border-[#c6a667]'
+                  : 'bg-white/5 border-white/10 text-white/70 hover:border-[#c6a667]/30'
               }`}
             >
               <option value="">{t('tasks.selectCategory')}</option>

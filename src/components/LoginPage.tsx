@@ -39,7 +39,7 @@ interface LoginPageProps {
 }
 
 const features = [
-  { icon: ListChecks, label: 'Smart Tasks', color: 'text-amber-400' },
+  { icon: ListChecks, label: 'Smart Tasks', color: 'text-[#c6a667]' },
   { icon: Dumbbell, label: 'Track Workouts', color: 'text-indigo-400' },
   { icon: Apple, label: 'Meal Plans', color: 'text-emerald-400' },
   { icon: Trophy, label: 'Leaderboards', color: 'text-rose-400' },
@@ -159,11 +159,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#090a0f] text-white flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden selection:bg-amber-500/30 selection:text-amber-200">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/8 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-orange-600/8 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-0 left-0 w-[350px] h-[350px] bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none" />
+    <div className="min-h-screen w-full bg-[#0b0a09] text-white flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden selection:bg-[#c6a667]/30 selection:text-[#e8d7ae]">
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -177,7 +173,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.1, type: 'spring', damping: 18 }}
-            className="w-24 h-24 mx-auto rounded-[28px] overflow-hidden shadow-2xl shadow-amber-500/20"
+            className="w-24 h-24 mx-auto rounded-[28px] overflow-hidden shadow-2xl shadow-black/40"
           >
             <img
               src="/logo1.jpg"
@@ -193,7 +189,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               transition={{ delay: 0.2 }}
               className="text-4xl font-black tracking-tight"
             >
-              Do<span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">IT</span>
+              Do<span className="text-[#c6a667]">IT</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0 }}
@@ -232,7 +228,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
-          className="bg-[#12141c]/90 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 shadow-2xl shadow-black/60 space-y-4"
+          className="bg-[#121110]/90 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 shadow-2xl shadow-black/60 space-y-4"
         >
           {/* Success */}
           <AnimatePresence>
@@ -311,7 +307,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   onClick={() => { haptic.lightTap(); setMode('signin'); setError(null); }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                     mode === 'signin'
-                      ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20'
+                      ? 'bg-[#c6a667] text-[#14120e]'
                       : 'text-white/50 hover:text-white'
                   }`}
                 >
@@ -322,7 +318,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   onClick={() => { haptic.lightTap(); setMode('signup'); setError(null); }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                     mode === 'signup'
-                      ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20'
+                      ? 'bg-[#c6a667] text-[#14120e]'
                       : 'text-white/50 hover:text-white'
                   }`}
                 >
@@ -338,7 +334,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-amber-500/60 transition-colors"
+                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#c6a667]/60 transition-colors"
                   />
                 </div>
               )}
@@ -351,7 +347,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-amber-500/60 transition-colors"
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#c6a667]/60 transition-colors"
                 />
               </div>
 
@@ -364,17 +360,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
-                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-amber-500/60 transition-colors"
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#c6a667]/60 transition-colors"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] font-bold text-sm active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-[#14120e]/30 border-t-[#14120e] rounded-full animate-spin" />
                 ) : (
                   <>
                     {mode === 'signin' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
@@ -389,9 +385,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 className="w-full text-center text-[11px] text-white/35 hover:text-white/60 transition-colors cursor-pointer"
               >
                 {mode === 'signin' ? (
-                  <>Don't have an account? <span className="text-amber-400 font-semibold">Sign Up</span></>
+                  <>Don't have an account? <span className="text-[#c6a667] font-semibold">Sign Up</span></>
                 ) : (
-                  <>Already have an account? <span className="text-amber-400 font-semibold">Sign In</span></>
+                  <>Already have an account? <span className="text-[#c6a667] font-semibold">Sign In</span></>
                 )}
               </button>
             </motion.form>
@@ -403,11 +399,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="bg-[#12141c]/60 backdrop-blur-md border border-white/[0.06] rounded-3xl p-4 sm:p-5 hover:border-amber-500/20 transition-all"
+          className="bg-[#121110]/60 backdrop-blur-md border border-white/[0.06] rounded-3xl p-4 sm:p-5 hover:border-[#c6a667]/25 transition-all"
         >
           <div className="flex items-center gap-3 mb-3">
             <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center">
-              <CloudOff className="w-4 h-4 text-amber-400/70" />
+              <CloudOff className="w-4 h-4 text-[#c6a667]/80" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">

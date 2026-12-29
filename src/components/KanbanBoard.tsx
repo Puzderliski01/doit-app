@@ -14,14 +14,14 @@ interface KanbanBoardProps {
 
 const PRIORITY_COLORS: Record<string, { bg: string; text: string; dot: string }> = {
   urgent: { bg: 'bg-[#c24b3e]/10', text: 'text-[#c24b3e]', dot: 'bg-[#c24b3e]' },
-  high: { bg: 'bg-[#c67a2e]/10', text: 'text-[#c67a2e]', dot: 'bg-[#c67a2e]' },
+  high: { bg: 'bg-[#c6a667]/10', text: 'text-[#c6a667]', dot: 'bg-[#c6a667]' },
   medium: { bg: 'bg-[#6e8ca0]/10', text: 'text-[#6e8ca0]', dot: 'bg-[#6e8ca0]' },
   low: { bg: 'bg-[#7f9c78]/10', text: 'text-[#7f9c78]', dot: 'bg-[#7f9c78]' },
 };
 
 const PRIORITY_COLORS_LIGHT: Record<string, { bg: string; text: string; dot: string }> = {
   urgent: { bg: 'bg-[#c24b3e]/[0.06]', text: 'text-[#a83a2e]', dot: 'bg-[#c24b3e]' },
-  high: { bg: 'bg-[#c67a2e]/[0.06]', text: 'text-[#a5621f]', dot: 'bg-[#c67a2e]' },
+  high: { bg: 'bg-[#c6a667]/[0.08]', text: 'text-[#7a6233]', dot: 'bg-[#c6a667]' },
   medium: { bg: 'bg-[#6e8ca0]/[0.06]', text: 'text-[#52707f]', dot: 'bg-[#6e8ca0]' },
   low: { bg: 'bg-[#7f9c78]/[0.06]', text: 'text-[#5f7c58]', dot: 'bg-[#7f9c78]' },
 };

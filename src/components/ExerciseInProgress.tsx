@@ -108,8 +108,8 @@ export const ExerciseInProgress: React.FC<ExerciseInProgressProps> = ({
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-[#14120e]">
-      {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/5 via-transparent to-[#c6a667]/5" />
+      {/* Flat champagne wash */}
+      <div className="absolute inset-0 bg-[#c6a667]/[0.03]" />
 
       {/* Header */}
       <div className="relative flex items-center justify-between p-4 pt-12">

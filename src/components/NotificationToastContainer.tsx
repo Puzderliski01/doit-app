@@ -41,13 +41,13 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
         return <AlertTriangle className="w-4 h-4 text-red-400" />;
       case 'subtask_complete':
       case 'achievement':
-        return <Sparkles className="w-4 h-4 text-amber-400" />;
+        return <Sparkles className="w-4 h-4 text-[#c6a667]" />;
       case 'deadline':
-        return <Clock className="w-4 h-4 text-orange-400" />;
+        return <Clock className="w-4 h-4 text-[#c6a667]" />;
       case 'sync':
         return <Wifi className="w-4 h-4 text-cyan-400" />;
       case 'daily_briefing':
-        return <Flame className="w-4 h-4 text-orange-400" />;
+        return <Flame className="w-4 h-4 text-[#c6a667]" />;
       case 'recurring':
         return <RefreshCw className="w-4 h-4 text-purple-400" />;
       case 'house':
@@ -65,9 +65,9 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
           return 'border-red-300 shadow-[0_4px_20px_rgba(239,68,68,0.15)] bg-red-50 text-red-900';
         case 'subtask_complete':
         case 'achievement':
-          return 'border-amber-300 shadow-[0_4px_20px_rgba(245,158,11,0.15)] bg-amber-50 text-amber-900';
+          return 'border-[#c6a667]/40 bg-[#faf6ee] text-stone-900';
         case 'deadline':
-          return 'border-orange-300 shadow-[0_4px_20px_rgba(249,115,22,0.15)] bg-orange-50 text-orange-900';
+          return 'border-[#c6a667]/40 bg-[#faf6ee] text-stone-900';
         case 'sync':
           return 'border-cyan-300 shadow-[0_4px_20px_rgba(6,182,212,0.15)] bg-cyan-50 text-cyan-900';
         case 'recurring':
@@ -84,9 +84,9 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
         return 'border-red-500/40 shadow-[0_0_20px_rgba(239,68,68,0.2)] bg-[#180909]/90 text-white';
       case 'subtask_complete':
       case 'achievement':
-        return 'border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.2)] bg-[#181208]/90 text-white';
+        return 'border-[#c6a667]/40 bg-[#14120e]/95 text-white';
       case 'deadline':
-        return 'border-orange-500/40 shadow-[0_0_20px_rgba(249,115,22,0.2)] bg-[#180f08]/90 text-white';
+        return 'border-[#c6a667]/40 bg-[#14120e]/95 text-white';
       case 'sync':
         return 'border-cyan-500/40 shadow-[0_0_20px_rgba(6,182,212,0.2)] bg-[#08151a]/90 text-white';
       case 'recurring':
@@ -154,9 +154,7 @@ export const NotificationToastContainer: React.FC<NotificationToastContainerProp
                       onAction(toast);
                       onDismiss(toast.id);
                     }}
-                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-bold text-[10px] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-[0_0_10px_rgba(255,255,255,0.2)] ${
-                      isLight ? 'bg-orange-500 text-white shadow-[0_2px_10px_rgba(249,115,22,0.3)]' : 'bg-white text-black'
-                    }`}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full font-bold text-[10px] bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] active:scale-95 transition-all cursor-pointer"
                   >
                     <span>{toast.actionLabel}</span>
                     <ArrowRight className="w-3 h-3" />

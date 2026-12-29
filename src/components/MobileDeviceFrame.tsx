@@ -25,7 +25,7 @@ export const MobileDeviceFrame: React.FC<MobileDeviceFrameProps> = ({
       
       {/* Floating control bar */}
       <div className="mb-4 flex items-center gap-3 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 shadow-xl text-xs">
-        <span className="flex items-center gap-1.5 font-bold text-amber-400">
+        <span className="flex items-center gap-1.5 font-bold text-[#c6a667]">
           <Sparkles className="w-3.5 h-3.5" />
           {isIOS ? 'Apple iPhone 16 Pro Native Simulator' : 'Samsung Galaxy S24 Ultra Android Shell'}
         </span>
@@ -41,7 +41,7 @@ export const MobileDeviceFrame: React.FC<MobileDeviceFrameProps> = ({
       {/* Phone Hardware Mockup */}
       <div className={`relative w-full max-w-[420px] h-[850px] rounded-[52px] p-3 shadow-2xl transition-all duration-300 ${
         isIOS
-          ? 'bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 border-4 border-zinc-600 shadow-amber-500/10'
+          ? 'bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 border-4 border-zinc-600 shadow-black/40'
           : 'bg-gradient-to-b from-zinc-800 via-zinc-900 to-black border-4 border-zinc-700 shadow-sky-500/10'
       }`}>
         
@@ -54,7 +54,7 @@ export const MobileDeviceFrame: React.FC<MobileDeviceFrameProps> = ({
             
             {isIOS ? (
               <div className="w-24 h-6 bg-black rounded-full flex items-center justify-end px-2 gap-1 border border-zinc-800/50">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#c6a667]/80 animate-pulse" />
               </div>
             ) : (
               <div className="w-3.5 h-3.5 bg-black rounded-full border border-zinc-800" />

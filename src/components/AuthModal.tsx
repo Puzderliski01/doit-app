@@ -43,9 +43,9 @@ const features = [
     icon: ListChecks,
     title: 'Smart Tasks',
     desc: 'Organize, prioritize & crush your goals',
-    color: 'from-amber-500 to-orange-500',
-    bgColor: 'bg-amber-500/10',
-    textColor: 'text-amber-500',
+    color: 'from-[#c6a667] to-[#96793f]',
+    bgColor: 'bg-[#c6a667]/10',
+    textColor: 'text-[#c6a667]',
   },
   {
     icon: Dumbbell,
@@ -208,7 +208,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         className={`w-full sm:max-w-[420px] max-h-[92vh] overflow-y-auto sm:rounded-[32px] rounded-t-[32px] shadow-2xl relative mb-20 sm:mb-0 ${
           isLight
             ? 'bg-white text-stone-900'
-            : 'bg-[#0a0a0c] text-white'
+            : 'bg-[#121110] text-white'
         }`}
       >
         {/* Close button */}
@@ -221,15 +221,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
-        {/* Top gradient glow */}
-        <div className={`relative overflow-hidden ${
-          isLight ? '' : ''
-        }`}>
-          <div className={`absolute inset-0 ${
-            isLight
-              ? 'bg-gradient-to-b from-amber-100/60 via-orange-50/30 to-transparent'
-              : 'bg-gradient-to-b from-amber-500/15 via-orange-500/5 to-transparent'
-          }`} />
+        {/* Top hairline accent */}
+        <div className="relative overflow-hidden">
 
           {/* Hero section */}
           <div className="relative pt-12 pb-6 px-8 text-center">
@@ -238,13 +231,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.1, type: 'spring', damping: 20 }}
-              className={`w-20 h-20 mx-auto mb-5 rounded-[22px] flex items-center justify-center shadow-xl ${
-                isLight
-                  ? 'bg-gradient-to-br from-amber-400 via-orange-400 to-amber-500 shadow-amber-500/30'
-                  : 'bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 shadow-amber-500/40'
-              }`}
+              className="w-20 h-20 mx-auto mb-5 rounded-[22px] flex items-center justify-center shadow-xl bg-[#c6a667] shadow-black/30"
             >
-              <span className="text-4xl font-black text-white tracking-tighter" style={{ fontFamily: 'system-ui' }}>
+              <span className="text-4xl font-heading font-semibold text-[#14120e] tracking-tight">
                 D
               </span>
             </motion.div>
@@ -284,11 +273,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   src={currentUser.photoURL}
                   alt={currentUser.displayName || 'User'}
                   referrerPolicy="no-referrer"
-                  className="w-14 h-14 rounded-full border-2 border-amber-400/40 object-cover"
+                  className="w-14 h-14 rounded-full border-2 border-[#c6a667]/40 object-cover"
                 />
               ) : (
                 <div className={`w-14 h-14 rounded-full flex items-center justify-center text-xl font-bold ${
-                  isLight ? 'bg-amber-100 text-amber-600' : 'bg-amber-500/20 text-amber-400'
+                  isLight ? 'bg-[#f3ead6] text-[#7a6233]' : 'bg-[#c6a667]/20 text-[#c6a667]'
                 }`}>
                   {(currentUser.displayName || currentUser.email || 'U')[0].toUpperCase()}
                 </div>
@@ -420,8 +409,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       placeholder="Your name"
                       className={`w-full rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none transition-colors ${
                         isLight
-                          ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-400'
-                          : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                          ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-[#c6a667]'
+                          : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                       }`}
                     />
                   </div>
@@ -439,8 +428,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     placeholder="Email address"
                     className={`w-full rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none transition-colors ${
                       isLight
-                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-400'
-                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-[#c6a667]'
+                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                     }`}
                   />
                 </div>
@@ -458,8 +447,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     placeholder="Password"
                     className={`w-full rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none transition-colors ${
                       isLight
-                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-400'
-                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-amber-500'
+                        ? 'bg-stone-50 border border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-[#c6a667]'
+                        : 'bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-[#c6a667]'
                     }`}
                   />
                 </div>
@@ -467,11 +456,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] font-bold text-sm active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2">
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-[#14120e]/30 border-t-[#14120e] rounded-full animate-spin" />
                       Signing in...
                     </span>
                   ) : (
@@ -490,9 +479,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   }`}
                 >
                   {mode === 'signin' ? (
-                    <>Don't have an account? <span className="text-amber-500 font-semibold">Sign Up</span></>
+                    <>Don't have an account? <span className={`${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'} font-semibold`}>Sign Up</span></>
                   ) : (
-                    <>Already have an account? <span className="text-amber-500 font-semibold">Sign In</span></>
+                    <>Already have an account? <span className={`${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'} font-semibold`}>Sign In</span></>
                   )}
                 </button>
               </motion.form>

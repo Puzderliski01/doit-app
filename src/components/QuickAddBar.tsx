@@ -29,7 +29,7 @@ interface QuickAddBarProps {
 
 const PRIORITY_CONFIG: Record<Priority, { label: string; color: string }> = {
   urgent: { label: 'Urgent', color: '#c24b3e' },
-  high: { label: 'High', color: '#c67a2e' },
+  high: { label: 'High', color: '#c6a667' },
   medium: { label: 'Medium', color: '#6e8ca0' },
   low: { label: 'Low', color: '#7f9c78' },
 };

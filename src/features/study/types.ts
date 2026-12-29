@@ -93,7 +93,7 @@ export const STUDY_COLORS = [
   '#c6a667', // champagne (akcenat app-a)
   '#6e8ca0',
   '#7f9c78',
-  '#c67a2e',
+  '#c6a667',
   '#a56a8c',
   '#7d7296',
   '#58848c',

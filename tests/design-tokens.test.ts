@@ -1,12 +1,27 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const tokensCss = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8');
 const indexCss = readFileSync(join(root, 'src/index.css'), 'utf8');
+
+function collectSourceFiles(dir: string): string[] {
+  const files: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...collectSourceFiles(full));
+    else if (/\.(tsx?|css)$/.test(entry.name)) files.push(full);
+  }
+  return files;
+}
+
+const sourceFiles = collectSourceFiles(join(root, 'src')).map((file) => ({
+  rel: relative(root, file).replaceAll('\\', '/'),
+  text: readFileSync(file, 'utf8'),
+}));
 
 describe('design tokens — tokens.css', () => {
   test('paleta, površine, tekst i akcent postoje', () => {
@@ -55,5 +70,38 @@ describe('design tokens — index.css', () => {
     assert.match(indexCss, /html\.native-status-bar\s*\{/);
     assert.match(indexCss, /\.app-status-bar\s*\{/);
     assert.match(indexCss, /html\.native-status-bar\s+\.fixed\.inset-0\s*\{/);
+  });
+});
+
+describe('design tokens — Quiet Luxury čistoća', () => {
+  test('nema legacy orange/amber Tailwind klasa ni orange hex akcenata u src', () => {
+    const legacyClass = /\b(?:bg|text|border|from|via|to|ring|shadow|fill|stroke|decoration|outline|divide|placeholder|accent|caret)-(?:orange|amber)(?:-\d{2,3})?(?:\/\d+)?\b/g;
+    const legacyHex = /#(?:c67a2e|a5621f|f97316|f59e0b|fb923c|ea580c|b45309|d97706|fbbf24)\b/gi;
+    const violations: string[] = [];
+    for (const { rel, text } of sourceFiles) {
+      // U storage.ts su '#f59e0b' i '#f97316' samo ulazni ključevi migracije starih kategorija.
+      const scanned = rel === 'src/utils/storage.ts'
+        ? text.replace(/'(?:#f59e0b|#f97316)':/g, "'<legacy>':")
+        : text;
+      for (const pattern of [legacyClass, legacyHex]) {
+        for (const match of scanned.matchAll(pattern)) {
+          violations.push(`${rel}: ${match[0]}`);
+        }
+      }
+    }
+    assert.deepEqual(violations, [], `legacy orange/amber ostaci:\n${violations.join('\n')}`);
+  });
+
+  test('akcenat je champagne #c6a667, bez glow gradijenta na primarnim dugmadima', () => {
+    const css = sourceFiles.find((f) => f.rel === 'src/index.css')!.text;
+    assert.match(css, /\.priority-high\s*\{\s*color:\s*#c6a667;/);
+    assert.match(css, /body\.light\s+\.priority-high\s*\{\s*color:\s*#7a6233;/);
+    const primaryButtonGradient = /\bbg-gradient-to-[a-z]+\s+from-\[#c6a667\][^"'`]*to-\[/;
+    const violations: string[] = [];
+    for (const { rel, text } of sourceFiles) {
+      if (rel.endsWith('.css')) continue;
+      if (primaryButtonGradient.test(text)) violations.push(rel);
+    }
+    assert.deepEqual(violations, [], 'gradijent na champagne primarnom akcentu');
   });
 });

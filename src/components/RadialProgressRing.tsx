@@ -60,13 +60,13 @@ export const RadialProgressRing: React.FC<RadialProgressRingProps> = ({
               </>
             ) : percentage > 50 ? (
               <>
-                <stop offset="0%" stopColor="#fb923c" />
-                <stop offset="100%" stopColor="#f59e0b" />
+                <stop offset="0%" stopColor="#c6a667" />
+                <stop offset="100%" stopColor="#d0b078" />
               </>
             ) : (
               <>
-                <stop offset="0%" stopColor="#f97316" />
-                <stop offset="100%" stopColor="#fbbf24" />
+                <stop offset="0%" stopColor="#96793f" />
+                <stop offset="100%" stopColor="#c6a667" />
               </>
             )}
           </linearGradient>
@@ -107,7 +107,7 @@ export const RadialProgressRing: React.FC<RadialProgressRingProps> = ({
             mass: 0.8
           }}
           style={{
-            filter: percentage > 0 ? `drop-shadow(0 0 3px ${isAllComplete ? 'rgba(16,185,129,0.5)' : 'rgba(245,158,11,0.5)'})` : 'none'
+            filter: 'none'
           }}
         />
       </svg>
@@ -128,7 +128,7 @@ export const RadialProgressRing: React.FC<RadialProgressRingProps> = ({
               key={`${completed}-${total}`}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="text-[10px] font-bold font-mono tracking-tighter text-white/90 group-hover/ring:text-orange-400 transition-colors"
+              className="text-[10px] font-bold font-mono tracking-tighter text-white/90 group-hover/ring:text-[#c6a667] transition-colors"
             >
               {completed}/{total}
             </motion.span>

@@ -69,7 +69,7 @@ export const CalendarTimeline: React.FC<CalendarTimelineProps> = ({
       }`}>
         <div className="flex items-center gap-4">
           <div className={`p-3 rounded-2xl border ${
-            isLight ? 'bg-[#c67a2e]/[0.06] border-[#c67a2e]/25 text-[#c67a2e]' : 'bg-[#c67a2e]/10 border-[#c67a2e]/20 text-[#c67a2e]'
+            isLight ? 'bg-[#c6a667]/[0.08] border-[#c6a667]/25 text-[#7a6233]' : 'bg-[#c6a667]/10 border-[#c6a667]/20 text-[#c6a667]'
           }`}>
             <CalendarIcon className="w-5 h-5" />
           </div>
@@ -123,8 +123,8 @@ export const CalendarTimeline: React.FC<CalendarTimelineProps> = ({
             onClick={() => { haptic.mediumClick(); onOpenNewTask(); }}
             className={`flex items-center gap-2 px-5 py-2 rounded-full font-bold text-xs hover:opacity-90 active:scale-95 transition-all cursor-pointer ${
               isLight
-                ? 'bg-[#c67a2e] text-white'
-                : 'bg-white text-black'
+                ? 'bg-[#c6a667] text-[#14120e]'
+                : 'bg-[#c6a667] text-[#14120e]'
             }`}
           >
             <Plus className="w-3.5 h-3.5 stroke-[3]" />
@@ -172,13 +172,13 @@ export const CalendarTimeline: React.FC<CalendarTimelineProps> = ({
               </span>
               {dayTasksCount > 0 && (
                 <span className={`mt-1 text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
-                  isSelected ? 'bg-black text-[#c6a667]' : isLight ? 'bg-[#c67a2e]/12 text-[#a5621f] border border-[#c67a2e]/25' : 'bg-[#c67a2e]/10 text-[#c67a2e] border border-[#c67a2e]/20'
+                  isSelected ? 'bg-black text-[#c6a667]' : isLight ? 'bg-[#c6a667]/12 text-[#7a6233] border border-[#c6a667]/25' : 'bg-[#c6a667]/10 text-[#c6a667] border border-[#c6a667]/20'
                 }`}>
                   {dayTasksCount}
                 </span>
               )}
               {isToday && !isSelected && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c67a2e] mt-1" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#c6a667] mt-1" />
               )}
             </button>
           );
@@ -210,8 +210,8 @@ export const CalendarTimeline: React.FC<CalendarTimelineProps> = ({
                 onClick={() => { haptic.mediumClick(); onOpenNewTask(); }}
                 className={`mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full border font-bold text-xs cursor-pointer transition-colors ${
                   isLight
-                    ? 'border-[#c67a2e]/25 text-[#a5621f] hover:bg-[#c67a2e]/[0.06]'
-                    : 'bg-white/5 hover:bg-white/10 border-white/10 text-[#c67a2e]'
+                    ? 'border-[#c6a667]/25 text-[#7a6233] hover:bg-[#c6a667]/[0.06]'
+                    : 'bg-white/5 hover:bg-white/10 border-white/10 text-[#c6a667]'
                 }`}
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export const CalendarTimeline: React.FC<CalendarTimelineProps> = ({
                         className={`w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs cursor-pointer transition-colors ${
                           task.completed
                             ? 'bg-[#7f9c78] border-[#7f9c78] text-black'
-                            : isLight ? 'border-stone-300 hover:border-[#c67a2e]' : 'border-white/30 hover:border-[#c67a2e]'
+                            : isLight ? 'border-stone-300 hover:border-[#c6a667]' : 'border-white/30 hover:border-[#c6a667]'
                         }`}
                       >
                         {task.completed && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -253,7 +253,7 @@ export const CalendarTimeline: React.FC<CalendarTimelineProps> = ({
                         <p className={`text-xs flex items-center gap-1.5 mt-1 font-mono ${
                           isLight ? 'text-stone-400' : 'text-white/40'
                         }`}>
-                          <Clock className="w-3 h-3 text-[#c67a2e]" />
+                          <Clock className="w-3 h-3 text-[#c6a667]" />
                           <span>{dueTime}</span>
                           &middot;
                           <span className={`capitalize ${isLight ? 'text-stone-500' : 'text-white/60'}`}>{task.priority} Priority</span>
@@ -270,7 +270,7 @@ export const CalendarTimeline: React.FC<CalendarTimelineProps> = ({
         {/* Overdue Attention Panel */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-[#c67a2e] uppercase tracking-widest flex items-center gap-1.5">
+            <h3 className="text-xs font-bold text-[#c6a667] uppercase tracking-widest flex items-center gap-1.5">
               <AlertCircle className="w-4 h-4" />
               <span>Overdue Deadlines ({overdueTasks.length})</span>
             </h3>

@@ -638,7 +638,7 @@ export async function createGroup(name: string, description: string, user: AuthU
     }],
     memberUids: [user.uid],
     createdAt: new Date().toISOString(),
-    color: '#f97316',
+    color: '#c6a667',
     type: 'group',
   };
   await setDoc(groupRef, group);

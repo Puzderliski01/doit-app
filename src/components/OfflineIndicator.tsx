@@ -33,8 +33,8 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({ isOnline, th
                   ? 'bg-sky-50 border-sky-200 text-sky-900'
                   : 'bg-sky-500/10 border-sky-500/30 text-sky-300'
                 : isLight
-                  ? 'bg-amber-50 border-amber-200 text-amber-900'
-                  : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                  ? 'bg-[#faf6ee] border-[#c6a667]/30 text-stone-900'
+                  : 'bg-[#c6a667]/10 border-[#c6a667]/30 text-[#c6a667]'
             }`}
           >
             {syncing ? (

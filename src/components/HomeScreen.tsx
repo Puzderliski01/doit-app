@@ -79,7 +79,7 @@ const QUICK_SHORTCUTS = [
 
 const PRIORITY_COLORS = {
   urgent: { bg: 'bg-[#c24b3e]', text: 'text-[#c24b3e]', light: 'bg-[#c24b3e]/10 text-[#a83a2e]', border: 'border-[#c24b3e]/20' },
-  high: { bg: 'bg-[#c67a2e]', text: 'text-[#c67a2e]', light: 'bg-[#c67a2e]/10 text-[#a5621f]', border: 'border-[#c67a2e]/20' },
+  high: { bg: 'bg-[#c6a667]', text: 'text-[#c6a667]', light: 'bg-[#c6a667]/10 text-[#7a6233]', border: 'border-[#c6a667]/20' },
   medium: { bg: 'bg-[#6e8ca0]', text: 'text-[#6e8ca0]', light: 'bg-[#6e8ca0]/10 text-[#52707f]', border: 'border-[#6e8ca0]/20' },
   low: { bg: 'bg-[#7f9c78]', text: 'text-[#7f9c78]', light: 'bg-[#7f9c78]/10 text-[#5f7c58]', border: 'border-[#7f9c78]/20' },
 };
@@ -524,19 +524,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className={`rounded-2xl p-3.5 flex items-center gap-3 border ${
             urgentDeadline.urgency === 'critical'
               ? 'bg-[#c24b3e]/[0.07] border-[#c24b3e]/20'
-              : 'bg-[#c67a2e]/[0.07] border-[#c67a2e]/20'
+              : 'bg-[#c6a667]/[0.07] border-[#c6a667]/20'
           }`}
         >
           <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-            urgentDeadline.urgency === 'critical' ? 'bg-[#c24b3e]/15' : 'bg-[#c67a2e]/15'
+            urgentDeadline.urgency === 'critical' ? 'bg-[#c24b3e]/15' : 'bg-[#c6a667]/15'
           }`}>
-            <Timer className={`w-4 h-4 ${urgentDeadline.urgency === 'critical' ? 'text-[#c24b3e]' : 'text-[#c67a2e]'}`} />
+            <Timer className={`w-4 h-4 ${urgentDeadline.urgency === 'critical' ? 'text-[#c24b3e]' : 'text-[#c6a667]'}`} />
           </div>
           <div className="flex-1 min-w-0">
             <p className={`text-xs font-medium truncate ${isLight ? 'text-gray-700' : 'text-white/70'}`}>
               {urgentDeadline.task.title}
             </p>
-            <p className={`text-[10px] font-semibold uppercase tracking-wider mt-0.5 ${urgentDeadline.urgency === 'critical' ? 'text-[#c24b3e]' : 'text-[#c67a2e]'}`}>
+            <p className={`text-[10px] font-semibold uppercase tracking-wider mt-0.5 ${urgentDeadline.urgency === 'critical' ? 'text-[#c24b3e]' : 'text-[#c6a667]'}`}>
               {urgentDeadline.text}
             </p>
           </div>

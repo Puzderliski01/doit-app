@@ -56,7 +56,7 @@ function groupTaskToTask(gt: GroupTask, userGroups: Group[]): Task {
     order: gt.order || 0,
     groupId: gt.groupId,
     groupName: group?.name || 'Group',
-    groupColor: group?.color || '#f97316',
+    groupColor: group?.color || '#c6a667',
     createdByName: gt.createdByName,
   };
 }

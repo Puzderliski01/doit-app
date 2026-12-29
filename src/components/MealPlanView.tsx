@@ -253,7 +253,7 @@ export const MealPlanView: React.FC<MealPlanProps> = ({
           <div className="relative inline-block">
             <svg width="100" height="100" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="40" fill="none" strokeWidth="8" className={isLight ? 'stroke-stone-100' : 'stroke-white/[0.06]'} />
-              <circle cx="50" cy="50" r="40" fill="none" strokeWidth="8" strokeLinecap="round" stroke="#c67a2e" className="rotate-[-90deg] origin-center transition-all duration-700" strokeDasharray={`${2 * Math.PI * 40}`} strokeDashoffset={`${2 * Math.PI * 40 * (1 - getPercent(totals.calories, dailyTarget.calories) / 100)}`} />
+              <circle cx="50" cy="50" r="40" fill="none" strokeWidth="8" strokeLinecap="round" stroke="#c6a667" className="rotate-[-90deg] origin-center transition-all duration-700" strokeDasharray={`${2 * Math.PI * 40}`} strokeDashoffset={`${2 * Math.PI * 40 * (1 - getPercent(totals.calories, dailyTarget.calories) / 100)}`} />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className={`text-xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{Math.round(totals.calories)}</span>

@@ -102,11 +102,11 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
       <div className={`p-6 sm:p-8 rounded-3xl border flex flex-col sm:flex-row sm:items-center justify-between gap-6 ${
         isLight
           ? 'bg-white border-stone-200 shadow-[0_4px_20px_rgba(0,0,0,0.04)]'
-          : 'bg-gradient-to-r from-white/[0.09] via-white/[0.04] to-transparent border-white/10 backdrop-blur-xl shadow-2xl'
+          : 'bg-white/[0.04] border-white/10 backdrop-blur-xl'
       }`}>
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_8px_#f59e0b]" />
+            <span className="w-2 h-2 rounded-full bg-[#c6a667]" />
             <span className={`text-[10px] font-bold uppercase tracking-[0.2em] ${
               isLight ? 'text-stone-400' : 'text-white/50'
             }`}>
@@ -116,7 +116,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
           <h2 className={`text-2xl sm:text-3xl font-light tracking-tight ${
             isLight ? 'text-stone-900' : 'text-white'
           }`}>
-            Execution <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">Velocity</span>
+            Execution <span className="font-semibold text-[#c6a667]">Velocity</span>
           </h2>
           <p className={`text-xs sm:text-sm mt-1 max-w-xl ${
             isLight ? 'text-stone-500' : 'text-white/50'
@@ -127,10 +127,10 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
 
         {/* Streak & Health Indicator */}
         <div className={`flex items-center gap-4 p-4 rounded-2xl border backdrop-blur-md ${
-          isLight ? 'bg-orange-50 border-orange-200' : 'bg-white/5 border-white/10'
+          isLight ? 'bg-[#faf6ee] border-[#c6a667]/25' : 'bg-white/5 border-white/10'
         }`}>
-          <div className={`w-12 h-12 rounded-xl border text-orange-400 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.3)] ${
-            isLight ? 'bg-orange-100 border-orange-300' : 'bg-orange-500/10 border-orange-500/30'
+          <div className={`w-12 h-12 rounded-xl border text-[#c6a667] flex items-center justify-center ${
+            isLight ? 'bg-[#f3ead6] border-[#c6a667]/30' : 'bg-[#c6a667]/10 border-[#c6a667]/30'
           }`}>
             <Flame className="w-6 h-6 fill-current" />
           </div>
@@ -163,7 +163,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
           </div>
           <div className={`w-full h-1.5 rounded-full mt-3 overflow-hidden ${isLight ? 'bg-stone-200' : 'bg-white/10'}`}>
             <div 
-              className="h-full bg-gradient-to-r from-orange-500 to-amber-300 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.5)] transition-all duration-500" 
+              className="h-full bg-[#c6a667] rounded-full transition-all duration-500" 
               style={{ width: `${completionRate}%` }} 
             />
           </div>
@@ -187,7 +187,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
         }`}>
           <div className={`flex items-center justify-between mb-3 ${isLight ? 'text-stone-400' : 'text-white/50'}`}>
             <span className="text-[10px] font-bold uppercase tracking-widest">Deadline Risk</span>
-            <AlertTriangle className="w-4 h-4 text-orange-400" />
+            <AlertTriangle className="w-4 h-4 text-[#c6a667]" />
           </div>
           <div className={`text-3xl sm:text-4xl font-light tracking-tight ${overdueTasks > 0 ? 'text-red-400' : isLight ? 'text-stone-900' : 'text-white'}`}>
             {overdueTasks}
@@ -203,7 +203,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
         }`}>
           <div className={`flex items-center justify-between mb-3 ${isLight ? 'text-stone-400' : 'text-white/50'}`}>
             <span className="text-[10px] font-bold uppercase tracking-widest">Pending Focus</span>
-            <Clock className="w-4 h-4 text-amber-400" />
+            <Clock className="w-4 h-4 text-[#c6a667]" />
           </div>
           <div className={`text-3xl sm:text-4xl font-light tracking-tight ${isLight ? 'text-stone-900' : 'text-white'}`}>
             {Math.round(pendingMinutes / 60 * 10) / 10}<span className={`text-xl font-normal ${isLight ? 'text-stone-400' : 'text-white/40'}`}>h</span>
@@ -224,12 +224,12 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
             <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
               Priority Spectrum Load
             </h3>
-            <Activity className="w-4 h-4 text-orange-400" />
+            <Activity className="w-4 h-4 text-[#c6a667]" />
           </div>
           <div className="space-y-4">
             {[
               { label: 'Urgent Priority', count: urgentCount, color: 'bg-red-500', glow: 'shadow-[0_0_8px_rgba(239,68,68,0.5)]' },
-              { label: 'High Priority', count: highCount, color: 'bg-orange-500', glow: 'shadow-[0_0_8px_rgba(249,115,22,0.5)]' },
+              { label: 'High Priority', count: highCount, color: 'bg-[#c6a667]', glow: '' },
               { label: 'Standard Priority', count: mediumCount, color: 'bg-sky-500', glow: 'shadow-[0_0_8px_rgba(14,165,233,0.5)]' },
               { label: 'Low Priority', count: lowCount, color: 'bg-emerald-500', glow: 'shadow-[0_0_8px_rgba(16,185,129,0.5)]' }
             ].map((p) => {
@@ -257,7 +257,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
             <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
               List & Domain Allocation
             </h3>
-            <Zap className="w-4 h-4 text-orange-400" />
+            <Zap className="w-4 h-4 text-[#c6a667]" />
           </div>
           <div className="space-y-3">
             {categories.map((cat) => {

@@ -440,7 +440,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
   if (phase === 'ready') {
     return (
       <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#14120e] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/5 via-transparent to-[#c6a667]/5" />
+        <div className="absolute inset-0 bg-[#c6a667]/[0.03]" />
 
         {/* Pulse rings */}
         {[1, 2, 3].map(i => (
@@ -504,11 +504,8 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
 
     return (
       <div className="fixed inset-0 z-[60] flex flex-col bg-[#14120e]">
-        {/* Background gradient */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/3 via-transparent to-[#c6a667]/3" />
-          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#c6a667]/5 to-transparent" />
-        </div>
+        {/* Flat champagne wash */}
+        <div className="absolute inset-0 bg-[#c6a667]/[0.03]" />
 
         {/* Top Bar */}
         <div className="relative flex items-center justify-between p-4 pt-10">
@@ -813,7 +810,7 @@ export const WorkoutMode: React.FC<WorkoutModeProps> = ({
 
     return (
       <div className="fixed inset-0 z-[60] flex flex-col bg-[#14120e]">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#c6a667]/5 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[#c6a667]/[0.02]" />
 
         {/* Header */}
         <div className="relative flex items-center justify-between p-4 pt-12">

@@ -36,7 +36,7 @@ const STEPS = [
 
 const PRIORITY_OPTIONS: { value: Priority; label: string; desc: string; color: string }[] = [
   { value: 'urgent', label: 'Urgent', desc: 'Drop everything', color: '#c24b3e' },
-  { value: 'high', label: 'High', desc: 'Important & time-sensitive', color: '#c67a2e' },
+  { value: 'high', label: 'High', desc: 'Important & time-sensitive', color: '#c6a667' },
   { value: 'medium', label: 'Medium', desc: 'Standard importance', color: '#6e8ca0' },
   { value: 'low', label: 'Low', desc: 'Do when possible', color: '#7f9c78' },
 ];

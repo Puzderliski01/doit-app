@@ -553,7 +553,7 @@ export function TasksView({
                       <div className="task-section-header">
                         <span className={`task-section-dot`} style={{
                           backgroundColor: group.color === 'red' ? '#c24b3e'
-                            : group.color === 'amber' ? '#c67a2e'
+                            : group.color === 'amber' ? '#c6a667'
                             : group.color === 'blue' ? '#6e8ca0'
                             : '#7f9c78'
                         }} />
@@ -637,7 +637,7 @@ export function TasksView({
                     <div className="task-section-header">
                       <span className={`task-section-dot`} style={{
                         backgroundColor: group.color === 'red' ? '#c24b3e'
-                          : group.color === 'amber' ? '#c67a2e'
+                          : group.color === 'amber' ? '#c6a667'
                           : group.color === 'blue' ? '#6e8ca0'
                           : group.color === 'green' ? '#7f9c78'
                           : '#6b675f'

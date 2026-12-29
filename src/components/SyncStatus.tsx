@@ -130,7 +130,7 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
             <CheckCircle className="w-3 h-3" /> Active
           </span>
         ) : (
-          <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500">
+          <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#c6a667]/10 text-[#c6a667]">
             <AlertTriangle className="w-3 h-3" /> {currentUser?.isGuest ? 'Guest Mode' : 'Offline Only'}
           </span>
         )}
@@ -166,7 +166,7 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
           <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Queued Changes</span>
           <span className={`text-[11px] font-bold ${
             pendingQueueCount > 0
-              ? 'text-amber-500'
+              ? 'text-[#c6a667]'
               : isLight ? 'text-stone-700' : 'text-white/70'
           }`}>
             {pendingQueueCount}
@@ -180,10 +180,8 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
             disabled={isPushing}
             className={`w-full mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               isPushing
-                ? 'bg-orange-500/20 text-orange-400 cursor-wait'
-                : isLight
-                  ? 'bg-orange-500 text-white hover:bg-orange-600 shadow-[0_2px_8px_rgba(249,115,22,0.3)]'
-                  : 'bg-orange-500 text-white hover:bg-orange-600 shadow-[0_2px_8px_rgba(249,115,22,0.3)]'
+                ? 'bg-[#c6a667]/20 text-[#c6a667] cursor-wait'
+                : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]'
             }`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isPushing ? 'animate-spin' : ''}`} />
@@ -204,7 +202,7 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
 
         {!canSync && currentUser?.isGuest && (
           <div className={`text-[10px] text-center py-2 rounded-lg ${
-            isLight ? 'bg-amber-50 text-amber-600' : 'bg-amber-500/10 text-amber-400'
+            isLight ? 'bg-[#f3ead6] text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'
           }`}>
             Sign in to enable cloud sync. Tasks are stored locally only.
           </div>

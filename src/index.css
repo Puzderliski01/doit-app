@@ -603,17 +603,17 @@ body.light .skeleton::after {
 
 /* ===== PRIORITY (muted, refined) ===== */
 .priority-urgent { color: #c24b3e; }
-.priority-high { color: #c67a2e; }
+.priority-high { color: #c6a667; }
 .priority-medium { color: #6e8ca0; }
 .priority-low { color: #7f9c78; }
 
 body.light .priority-urgent { color: #a83a2e; }
-body.light .priority-high { color: #a5621f; }
+body.light .priority-high { color: #7a6233; }
 body.light .priority-medium { color: #52707f; }
 body.light .priority-low { color: #5f7c58; }
 
 .priority-dot-urgent { background: #c24b3e; }
-.priority-dot-high { background: #c67a2e; }
+.priority-dot-high { background: #c6a667; }
 .priority-dot-medium { background: #6e8ca0; }
 .priority-dot-low { background: #7f9c78; }
 

@@ -343,7 +343,7 @@ export const notificationEngine = {
     const dueFormatted = formatDateTime(task.dueDate);
     const priorityColors: Record<string, { bg: string; text: string; border: string }> = {
       urgent: { bg: '#450a0a', text: '#f87171', border: '#ef4444' },
-      high: { bg: '#451a03', text: '#fb923c', border: '#f97316' },
+      high: { bg: '#2a2418', text: '#e8d7ae', border: '#c6a667' },
       medium: { bg: '#172554', text: '#60a5fa', border: '#3b82f6' },
       low: { bg: '#14532d', text: '#4ade80', border: '#22c55e' }
     };
@@ -358,7 +358,7 @@ export const notificationEngine = {
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #09090b; color: #f4f4f5; margin: 0; padding: 24px; }
     .email-container { max-width: 580px; margin: 0 auto; background: #191817; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; }
-    .header { padding: 28px 32px; background: linear-gradient(180deg, #27272a 0%, #191817 100%); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .header { padding: 28px 32px; background: #191817; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     .content { padding: 32px; }
@@ -368,7 +368,7 @@ export const notificationEngine = {
     .meta-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; }
     .meta-label { color: #71717a; }
     .meta-value { color: #e4e4e7; font-weight: 600; }
-    .cta-button { display: inline-block; background: #f59e0b; color: #000000; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 10px; text-decoration: none; }
+    .cta-button { display: inline-block; background: #c6a667; color: #14120e; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 10px; text-decoration: none; }
     .footer { padding: 20px 32px; font-size: 12px; color: #52525b; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
   </style>
 </head>
@@ -383,7 +383,7 @@ export const notificationEngine = {
       </div>
     </div>
     <div class="content">
-      <div style="font-size: 13px; color: #f59e0b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Upcoming Deadline Reminder</div>
+      <div style="font-size: 13px; color: #c6a667; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Upcoming Deadline Reminder</div>
       <div class="task-title">${escapeHtml(task.title)}</div>
       <div class="task-desc">${escapeHtml(task.description || 'No additional notes provided for this task.')}</div>
       

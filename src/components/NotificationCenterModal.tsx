@@ -109,17 +109,17 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
         return <AlertTriangle className={`w-4 h-4 ${isLight ? 'text-red-500' : 'text-red-400'}`} />;
       case 'subtask_complete':
       case 'achievement':
-        return <Sparkles className={`w-4 h-4 ${isLight ? 'text-amber-500' : 'text-amber-400'}`} />;
+        return <Sparkles className={`w-4 h-4 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`} />;
       case 'deadline':
-        return <Clock className={`w-4 h-4 ${isLight ? 'text-orange-500' : 'text-orange-400'}`} />;
+        return <Clock className={`w-4 h-4 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`} />;
       case 'sync':
         return <Wifi className={`w-4 h-4 ${isLight ? 'text-cyan-500' : 'text-cyan-400'}`} />;
       case 'daily_briefing':
-        return <Flame className={`w-4 h-4 ${isLight ? 'text-orange-500' : 'text-orange-400'}`} />;
+        return <Flame className={`w-4 h-4 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`} />;
       case 'recurring':
         return <RefreshCw className={`w-4 h-4 ${isLight ? 'text-purple-500' : 'text-purple-400'}`} />;
       case 'house':
-        return <Home className={`w-4 h-4 ${isLight ? 'text-amber-600' : 'text-[#c6a667]'}`} />;
+        return <Home className={`w-4 h-4 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`} />;
       default:
         return <Bell className={`w-4 h-4 ${isLight ? 'text-stone-600' : 'text-white/80'}`} />;
     }
@@ -149,8 +149,8 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
           isLight ? 'border-stone-200 bg-stone-50' : 'border-white/10 bg-white/[0.02]'
         }`}>
           <div className="flex items-center gap-3.5">
-            <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.25)] ${
-              isLight ? 'bg-orange-50 border-orange-200 text-orange-500' : 'bg-orange-500/10 border-orange-500/30 text-orange-400'
+            <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center ${
+              isLight ? 'bg-[#f3ead6] border-[#c6a667]/30 text-[#7a6233]' : 'bg-[#c6a667]/10 border-[#c6a667]/30 text-[#c6a667]'
             }`}>
               <Bell className="w-5 h-5" />
             </div>
@@ -181,7 +181,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             onClick={() => { haptic.lightTap(); setActiveTab('app_alerts'); }}
             className={`px-4 py-2.5 text-xs font-bold transition-all flex items-center gap-2 rounded-t-xl cursor-pointer whitespace-nowrap ${
               activeTab === 'app_alerts'
-                ? isLight ? 'bg-stone-200 text-orange-600 border-b-2 border-orange-500' : 'bg-white/10 text-orange-400 border-b-2 border-orange-400'
+                ? isLight ? 'bg-stone-200 text-[#7a6233] border-b-2 border-[#c6a667]' : 'bg-white/10 text-[#c6a667] border-b-2 border-[#c6a667]'
                 : isLight ? 'text-stone-500 hover:text-stone-900' : 'text-white/40 hover:text-white'
             }`}
           >
@@ -189,7 +189,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             <span>App Alerts ({appNotifications.length})</span>
             {unreadCount > 0 && (
               <span className={`w-4 h-4 rounded-full text-[9px] font-black flex items-center justify-center ${
-                isLight ? 'bg-orange-500 text-white' : 'bg-orange-500 text-black'
+                'bg-[#c6a667] text-[#14120e]'
               }`}>
                 {unreadCount}
               </span>
@@ -200,7 +200,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             onClick={() => { haptic.lightTap(); setActiveTab('logs'); }}
             className={`px-4 py-2.5 text-xs font-bold transition-all flex items-center gap-2 rounded-t-xl cursor-pointer whitespace-nowrap ${
               activeTab === 'logs'
-                ? isLight ? 'bg-stone-200 text-orange-600 border-b-2 border-orange-500' : 'bg-white/10 text-orange-400 border-b-2 border-orange-400'
+                ? isLight ? 'bg-stone-200 text-[#7a6233] border-b-2 border-[#c6a667]' : 'bg-white/10 text-[#c6a667] border-b-2 border-[#c6a667]'
                 : isLight ? 'text-stone-500 hover:text-stone-900' : 'text-white/40 hover:text-white'
             }`}
           >
@@ -212,7 +212,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             onClick={() => { haptic.lightTap(); setActiveTab('preview'); }}
             className={`px-4 py-2.5 text-xs font-bold transition-all flex items-center gap-2 rounded-t-xl cursor-pointer whitespace-nowrap ${
               activeTab === 'preview'
-                ? isLight ? 'bg-stone-200 text-orange-600 border-b-2 border-orange-500' : 'bg-white/10 text-orange-400 border-b-2 border-orange-400'
+                ? isLight ? 'bg-stone-200 text-[#7a6233] border-b-2 border-[#c6a667]' : 'bg-white/10 text-[#c6a667] border-b-2 border-[#c6a667]'
                 : isLight ? 'text-stone-500 hover:text-stone-900' : 'text-white/40 hover:text-white'
             }`}
           >
@@ -224,7 +224,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             onClick={() => { haptic.lightTap(); setActiveTab('settings'); }}
             className={`px-4 py-2.5 text-xs font-bold transition-all flex items-center gap-2 rounded-t-xl cursor-pointer whitespace-nowrap ${
               activeTab === 'settings'
-                ? isLight ? 'bg-stone-200 text-orange-600 border-b-2 border-orange-500' : 'bg-white/10 text-orange-400 border-b-2 border-orange-400'
+                ? isLight ? 'bg-stone-200 text-[#7a6233] border-b-2 border-[#c6a667]' : 'bg-white/10 text-[#c6a667] border-b-2 border-[#c6a667]'
                 : isLight ? 'text-stone-500 hover:text-stone-900' : 'text-white/40 hover:text-white'
             }`}
           >
@@ -251,7 +251,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                       }}
                       className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                         notifFilter === filter
-                          ? isLight ? 'bg-orange-100 text-orange-600 border border-orange-300' : 'bg-orange-500/20 text-orange-400 border border-orange-500/40'
+                          ? isLight ? 'bg-[#f3ead6] text-[#7a6233] border border-[#c6a667]/30' : 'bg-[#c6a667]/20 text-[#c6a667] border border-[#c6a667]/40'
                           : isLight ? 'bg-stone-100 text-stone-500 hover:text-stone-900 border border-stone-200' : 'bg-white/5 text-white/40 hover:text-white border border-white/5'
                       }`}
                     >
@@ -403,7 +403,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                               : log.status === 'failed'
                               ? 'bg-red-500/10 text-red-400 border-red-500/20'
-                              : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                              : 'bg-[#c6a667]/10 text-[#c6a667] border-[#c6a667]/20'
                           }`}>
                             {log.status.toUpperCase()}
                           </span>
@@ -491,7 +491,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 isLight ? 'bg-stone-50 border-stone-200' : 'bg-white/[0.03] border-white/10'
               }`}>
                 <h4 className={`text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 ${
-                  isLight ? 'text-orange-600' : 'text-orange-400'
+                  isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'
                 }`}>
                   <Sparkles className="w-4 h-4" />
                   <span>Interactive Alert Test Suite</span>
@@ -514,7 +514,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                       isLight ? 'bg-white hover:bg-stone-50 border-stone-200 text-stone-900' : 'bg-white/5 hover:bg-white/10 border-white/10 text-white'
                     }`}
                   >
-                    <Clock className="w-4 h-4 text-orange-400 shrink-0" />
+                    <Clock className="w-4 h-4 text-[#c6a667] shrink-0" />
                     <span>Deadline Alert</span>
                   </button>
 
@@ -531,7 +531,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                       isLight ? 'bg-white hover:bg-stone-50 border-stone-200 text-stone-900' : 'bg-white/5 hover:bg-white/10 border-white/10 text-white'
                     }`}
                   >
-                    <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                    <Sparkles className="w-4 h-4 text-[#c6a667] shrink-0" />
                     <span>Subtask Done</span>
                   </button>
 
@@ -565,7 +565,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                       isLight ? 'bg-white hover:bg-stone-50 border-stone-200 text-stone-900' : 'bg-white/5 hover:bg-white/10 border-white/10 text-white'
                     }`}
                   >
-                    <Flame className="w-4 h-4 text-orange-400 shrink-0" />
+                    <Flame className="w-4 h-4 text-[#c6a667] shrink-0" />
                     <span>Streak Milestone</span>
                   </button>
 
@@ -611,7 +611,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 <h4 className={`text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 ${
                   isLight ? 'text-stone-700' : 'text-white/70'
                 }`}>
-                  <Mail className="w-4 h-4 text-orange-400" />
+                  <Mail className="w-4 h-4 text-[#c6a667]" />
                   <span>Send Immediate Test Email Reminder</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -633,9 +633,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
 
                   <button
                     onClick={handleTriggerEmail}
-                    className={`px-5 py-2.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:opacity-90 active:scale-95 transition-all cursor-pointer ${
-                      isLight ? 'bg-orange-500 text-white shadow-[0_4px_14px_rgba(249,115,22,0.35)]' : 'bg-white text-black'
-                    }`}
+                    className="px-5 py-2.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] active:scale-95 transition-all cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Dispatch Email</span>
@@ -658,7 +656,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     required
-                    className={`flex-1 px-4 py-2.5 rounded-2xl border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
+                    className={`flex-1 px-4 py-2.5 rounded-2xl border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#c6a667]/50 ${
                       isLight ? 'bg-white border-stone-200 text-stone-900' : 'bg-white/5 border-white/10 text-white'
                     }`}
                   />
@@ -686,7 +684,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                   className={`px-4 py-2 rounded-full font-bold text-xs transition-colors cursor-pointer ${
                     pushStatus 
                       ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                      : isLight ? 'bg-orange-500 text-white shadow-[0_4px_14px_rgba(249,115,22,0.35)]' : 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.2)]'
+                      : 'bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e]'
                   }`}
                 >
                   {pushStatus ? 'Permission Granted' : 'Enable Push Alerts'}

@@ -100,7 +100,7 @@ export const DeadlinePredictor: React.FC<DeadlinePredictorProps> = ({
 
   const riskColors = {
     high: { bg: isLight ? 'bg-red-50' : 'bg-red-500/10', text: isLight ? 'text-red-600' : 'text-red-400', border: 'border-red-500/30' },
-    medium: { bg: isLight ? 'bg-amber-50' : 'bg-amber-500/10', text: isLight ? 'text-amber-600' : 'text-amber-400', border: 'border-amber-500/30' },
+    medium: { bg: isLight ? 'bg-[#faf6ee]' : 'bg-[#c6a667]/10', text: isLight ? 'text-[#7a6233]' : 'text-[#c6a667]', border: 'border-[#c6a667]/30' },
     low: { bg: isLight ? 'bg-blue-50' : 'bg-blue-500/10', text: isLight ? 'text-blue-600' : 'text-blue-400', border: 'border-blue-500/30' },
   };
 
@@ -113,7 +113,7 @@ export const DeadlinePredictor: React.FC<DeadlinePredictorProps> = ({
   return (
     <div className={`rounded-2xl border overflow-hidden liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
       <div className={`px-4 py-3 border-b flex items-center gap-2 ${isLight ? 'border-stone-100' : 'border-white/5'}`}>
-        {isAIConfigured() ? <Zap className="w-4 h-4 text-purple-500" /> : <AlertCircle className={`w-4 h-4 ${isLight ? 'text-amber-500' : 'text-amber-400'}`} />}
+        {isAIConfigured() ? <Zap className="w-4 h-4 text-purple-500" /> : <AlertCircle className={`w-4 h-4 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`} />}
         <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
           Deadline Predictions {isAIConfigured() ? '(AI)' : ''}
         </h3>

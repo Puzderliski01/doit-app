@@ -85,8 +85,8 @@ export const Settings: React.FC<SettingsProps> = ({
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
-  const [newCategoryColor, setNewCategoryColor] = useState('#f59e0b');
-  const CATEGORY_COLORS = ['#f59e0b','#10b981','#ec4899','#38bdf8','#8b5cf6','#f97316','#06b6d4','#ef4444','#84cc16','#6366f1'];
+  const [newCategoryColor, setNewCategoryColor] = useState('#c6a667');
+  const CATEGORY_COLORS = ['#c6a667','#10b981','#ec4899','#38bdf8','#8b5cf6','#b3924f','#06b6d4','#ef4444','#84cc16','#6366f1'];
 
   const toggleSound = () => {
     const newVal = !soundEnabled;
@@ -172,7 +172,7 @@ export const Settings: React.FC<SettingsProps> = ({
       <button
         onClick={onToggle}
         className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${
-          enabled ? 'bg-orange-500' : isLight ? 'bg-stone-300' : 'bg-white/20'
+          enabled ? 'bg-[#c6a667]' : isLight ? 'bg-stone-300' : 'bg-white/20'
         }`}
       >
         <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
@@ -202,7 +202,7 @@ export const Settings: React.FC<SettingsProps> = ({
               {currentUser.photoURL ? (
                 <img src={currentUser.photoURL} alt="" className="w-10 h-10 rounded-full object-cover" referrerPolicy="no-referrer" />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-[#14120e] font-semibold text-sm">
+                <div className="w-10 h-10 rounded-full bg-[#c6a667] flex items-center justify-center text-[#14120e] font-semibold text-sm">
                   {(currentUser.displayName || currentUser.email || 'U')[0].toUpperCase()}
                 </div>
               )}
@@ -218,7 +218,7 @@ export const Settings: React.FC<SettingsProps> = ({
             {currentUser.isGuest && (
               <button
                 onClick={() => { haptic.mediumClick(); onOpenAuth(); }}
-                className="w-full py-2 rounded-xl bg-orange-500 text-white text-xs font-bold cursor-pointer"
+                className="w-full py-2 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] text-xs font-bold cursor-pointer"
               >
                 {t('settings.signInToSync')}
               </button>
@@ -238,7 +238,7 @@ export const Settings: React.FC<SettingsProps> = ({
         ) : (
           <button
             onClick={() => { haptic.mediumClick(); onOpenAuth(); }}
-            className="w-full py-2 rounded-xl bg-orange-500 text-white text-xs font-bold cursor-pointer"
+            className="w-full py-2 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] text-xs font-bold cursor-pointer"
           >
             {t('common.signIn')}
           </button>
@@ -275,7 +275,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 onClick={() => { haptic.lightTap(); onProfileUpdate({ weightUnit: unit }); }}
                 className={`flex-1 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                   userProfile.weightUnit === unit
-                    ? 'border-orange-500 bg-orange-500/10 text-orange-500'
+                    ? `border-[#c6a667] bg-[#c6a667]/10 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`
                     : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
@@ -297,7 +297,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 }}
                 className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer text-left ${
                   (userProfile.language || 'en') === lang.id
-                    ? 'border-orange-500 bg-orange-500/10 text-orange-500'
+                    ? `border-[#c6a667] bg-[#c6a667]/10 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`
                     : isLight ? 'border-stone-200 text-stone-600 hover:border-stone-300' : 'border-white/10 text-white/60 hover:border-white/20'
                 }`}
               >
@@ -341,7 +341,7 @@ export const Settings: React.FC<SettingsProps> = ({
             value={userEmail}
             onChange={(e) => onUserEmailChange(e.target.value)}
             placeholder="your@email.com"
-            className={`w-full px-3 py-2 rounded-xl border text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
+            className={`w-full px-3 py-2 rounded-xl border text-xs focus:outline-none focus:ring-2 focus:ring-[#c6a667]/50 ${
               isLight ? 'border-stone-200 bg-white text-stone-900' : 'border-white/10 bg-white/5 text-white'
             }`}
           />
@@ -350,7 +350,7 @@ export const Settings: React.FC<SettingsProps> = ({
         {/* EmailJS Configuration */}
         <div className={`p-3 rounded-xl border liquid-glass-subtle`}>
           <div className="flex items-center gap-2 mb-3">
-            <Send className="w-4 h-4 text-orange-500" />
+            <Send className="w-4 h-4 text-[#c6a667]" />
             <p className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>{t('settings.emailReminders')}</p>
           </div>
           <ToggleRow
@@ -377,7 +377,7 @@ export const Settings: React.FC<SettingsProps> = ({
                     saveEmailJSConfig(newConfig);
                   }}
                   placeholder="e.g. service_xyz123"
-                  className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
+                  className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-[#c6a667]/50 ${
                     isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
                   }`}
                 />
@@ -393,7 +393,7 @@ export const Settings: React.FC<SettingsProps> = ({
                     saveEmailJSConfig(newConfig);
                   }}
                   placeholder="e.g. template_abc456"
-                  className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
+                  className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-[#c6a667]/50 ${
                     isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
                   }`}
                 />
@@ -409,7 +409,7 @@ export const Settings: React.FC<SettingsProps> = ({
                     saveEmailJSConfig(newConfig);
                   }}
                   placeholder="e.g. user_XXXXXXX"
-                  className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
+                  className={`w-full px-3 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:ring-2 focus:ring-[#c6a667]/50 ${
                     isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
                   }`}
                 />
@@ -464,7 +464,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded-full text-[10px] font-bold border transition-all cursor-pointer ${
                   userProfile.goals?.includes(goal)
-                    ? 'border-orange-500 bg-orange-500/10 text-orange-500'
+                    ? `border-[#c6a667] bg-[#c6a667]/10 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`
                     : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
@@ -482,7 +482,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 onClick={() => { haptic.lightTap(); onProfileUpdate({ experienceLevel: level }); }}
                 className={`flex-1 py-2 rounded-xl text-[10px] font-bold border transition-all cursor-pointer ${
                   userProfile.experienceLevel === level
-                    ? 'border-orange-500 bg-orange-500/10 text-orange-500'
+                    ? `border-[#c6a667] bg-[#c6a667]/10 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`
                     : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
@@ -521,7 +521,7 @@ export const Settings: React.FC<SettingsProps> = ({
             placeholder={t('settings.newCategoryPlaceholder')}
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
-            className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/50 mb-2 ${
+            className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:ring-2 focus:ring-[#c6a667]/50 mb-2 ${
               isLight ? 'border-stone-200 bg-stone-50 text-stone-900' : 'border-white/10 bg-white/5 text-white'
             }`}
           />
@@ -543,7 +543,7 @@ export const Settings: React.FC<SettingsProps> = ({
               setNewCategoryName('');
               haptic.mediumClick();
             }}
-            className="w-full py-2 rounded-lg bg-orange-500 text-white text-xs font-bold cursor-pointer"
+            className="w-full py-2 rounded-lg bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] text-xs font-bold cursor-pointer"
           >
             {t('settings.addCategory')}
           </button>
@@ -554,11 +554,11 @@ export const Settings: React.FC<SettingsProps> = ({
       <Section id="sync" title={t('settings.cloudSync')} icon={<Cloud className="w-4 h-4" />}>
         <div className={`flex items-center gap-3 p-3 rounded-xl liquid-glass-subtle`}>
           {currentUser?.isGuest ? (
-            <CloudOff className="w-5 h-5 text-amber-500" />
+            <CloudOff className="w-5 h-5 text-[#c6a667]" />
           ) : isOnline ? (
             <Cloud className="w-5 h-5 text-emerald-500" />
           ) : (
-            <CloudOff className="w-5 h-5 text-amber-500" />
+            <CloudOff className="w-5 h-5 text-[#c6a667]" />
           )}
           <div>
             <p className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
@@ -598,7 +598,7 @@ export const Settings: React.FC<SettingsProps> = ({
         <button
           onClick={() => { haptic.mediumClick(); onExportTasksPDF(); }}
           className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-bold cursor-pointer ${
-            isLight ? 'border-orange-200 text-orange-600 hover:bg-orange-50' : 'border-orange-500/20 text-orange-400 hover:bg-orange-500/10'
+            isLight ? 'border-[#c6a667]/40 text-[#7a6233] hover:bg-[#c6a667]/10' : 'border-[#c6a667]/20 text-[#c6a667] hover:bg-[#c6a667]/10'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -754,7 +754,7 @@ export const Settings: React.FC<SettingsProps> = ({
       {/* About */}
       <Section id="about" title={t('settings.about')} icon={<Info className="w-4 h-4" />}>
         <div className={`text-center py-4 ${isLight ? 'text-stone-600' : 'text-white/50'}`}>
-          <p className="text-2xl font-bold mb-1" style={{ background: 'linear-gradient(135deg, #f59e0b, #f97316)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <p className="text-2xl font-heading font-semibold mb-1 text-[#c6a667]">
             DoIT PRO
           </p>
           <p className="text-[10px] font-mono">{t('settings.version')}</p>

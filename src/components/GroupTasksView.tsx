@@ -148,7 +148,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
 
   const priorityStyles: Record<Priority, string> = {
     urgent: '#ef4444',
-    high: '#f97316',
+    high: '#c6a667',
     medium: '#3b82f6',
     low: '#22c55e',
   };
@@ -165,7 +165,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
         </button>
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold text-white shrink-0"
-          style={{ background: group.color || '#f97316' }}
+          style={{ background: group.color || '#c6a667' }}
         >
           {group.name[0]?.toUpperCase()}
         </div>
@@ -194,7 +194,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
         )}
         <button
           onClick={() => { haptic.lightTap(); setShowAddTask(!showAddTask); }}
-          className={`p-2 rounded-xl ${showAddTask ? 'bg-[#c67a2e] text-white' : isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'}`}
+          className={`p-2 rounded-xl ${showAddTask ? 'bg-[#c6a667] text-[#14120e]' : isLight ? 'bg-stone-100 text-stone-600' : 'bg-white/10 text-white/60'}`}
         >
           {showAddTask ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
         </button>
@@ -348,7 +348,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
           <button
             onClick={handleAddTask}
             disabled={!newTaskTitle.trim()}
-            className="w-full py-2.5 rounded-xl bg-[#c67a2e] text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] text-xs font-bold disabled:opacity-40 cursor-pointer"
           >
             {t('groups.addTask')}
           </button>
@@ -403,7 +403,7 @@ export const GroupTasksView: React.FC<GroupTasksViewProps> = ({
             <button
               onClick={handleEditSave}
               disabled={!editTitle.trim()}
-              className="flex-1 py-2.5 rounded-xl bg-[#c67a2e] text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+              className="flex-1 py-2.5 rounded-xl bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] text-xs font-bold disabled:opacity-40 cursor-pointer"
             >
               {t('groups.saveChanges')}
             </button>

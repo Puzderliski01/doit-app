@@ -90,7 +90,7 @@ const HousePill = ({
   const tones = {
     neutral: isLight ? 'bg-stone-100 text-stone-500' : 'bg-white/5 text-white/50',
     done: isLight ? 'bg-[#7f9c78]/12 text-[#5f7c58]' : 'bg-[#c6a667]/10 text-[#c6a667]',
-    warn: isLight ? 'bg-[#c67a2e]/10 text-[#a5621f]' : 'bg-[#c67a2e]/10 text-[#c67a2e]',
+    warn: isLight ? 'bg-[#c6a667]/10 text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]',
   } as const;
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${tones[tone]}`}>

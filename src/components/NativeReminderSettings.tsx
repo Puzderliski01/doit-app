@@ -143,7 +143,7 @@ export const NativeReminderSettings: React.FC<{ isLight: boolean }> = ({ isLight
           onClick={toggle}
           disabled={busy}
           className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer shrink-0 disabled:opacity-50 ${
-            enabled ? 'bg-orange-500' : isLight ? 'bg-stone-300' : 'bg-white/20'
+            enabled ? 'bg-[#c6a667]' : isLight ? 'bg-stone-300' : 'bg-white/20'
           }`}
         >
           <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${

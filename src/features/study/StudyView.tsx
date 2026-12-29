@@ -54,7 +54,7 @@ const KindBadge: React.FC<{ kind: StudyKind; isLight: boolean }> = ({ kind, isLi
   <span
     className={`rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
       kind === 'focus'
-        ? 'bg-[#c67a2e]/15 text-[#c67a2e]'
+        ? 'bg-[#c6a667]/15 text-[#c6a667]'
         : isLight
           ? 'bg-stone-100 text-stone-500'
           : 'bg-white/5 text-white/40'
@@ -509,7 +509,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ theme, userId }) => {
         </div>
         <div className="flex items-center gap-2">
           {stats.activeSessions > 0 && (
-            <span className="flex items-center gap-1 rounded-full bg-[#c67a2e]/15 px-2.5 py-1 text-[10px] font-bold text-[#c67a2e]">
+            <span className="flex items-center gap-1 rounded-full bg-[#c6a667]/15 px-2.5 py-1 text-[10px] font-bold text-[#c6a667]">
               <Clock className="w-3 h-3" /> {stats.activeSessions}
             </span>
           )}

@@ -98,7 +98,7 @@ export default function DoITApp() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#09090b', paddingHorizontal: 20, paddingTop: 50 },
-  headerTitle: { color: '#f59e0b', fontSize: 24, fontWeight: '800' }
+  headerTitle: { color: '#c6a667', fontSize: 24, fontWeight: '800' }
 });`;
 
   const easBuildCommand = `# Install EAS CLI globally
@@ -131,7 +131,7 @@ eas submit -p ios --latest`;
         className={`w-full sm:max-w-4xl sm:rounded-3xl rounded-t-3xl border shadow-2xl overflow-hidden mb-20 sm:mb-0 sm:my-8 backdrop-blur-2xl ${
           isLight
             ? 'bg-white border-stone-200 text-stone-900 shadow-[0_8px_40px_rgba(0,0,0,0.12)]'
-            : 'bg-[#0a0a0c]/95 border-white/10 text-white'
+            : 'bg-[#121110]/95 border-white/10 text-white'
         }`}
       >
         {/* Mobile drag handle */}
@@ -144,8 +144,8 @@ eas submit -p ios --latest`;
           isLight ? 'border-stone-200 bg-stone-50' : 'border-white/10 bg-white/[0.02]'
         }`}>
           <div className="flex items-center gap-3.5">
-            <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.25)] ${
-              isLight ? 'bg-orange-50 border-orange-200 text-orange-500' : 'bg-orange-500/10 border-orange-500/30 text-orange-400'
+            <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center ${
+              isLight ? 'bg-[#f3ead6] border-[#c6a667]/30 text-[#7a6233]' : 'bg-[#c6a667]/10 border-[#c6a667]/30 text-[#c6a667]'
             }`}>
               <Terminal className="w-5 h-5" />
             </div>
@@ -175,18 +175,18 @@ eas submit -p ios --latest`;
           
           {/* Target path banner */}
           <div className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-            isLight ? 'bg-orange-50 border-orange-200' : 'bg-orange-500/10 border-orange-500/20'
+            isLight ? 'bg-[#faf6ee] border-[#c6a667]/25' : 'bg-[#c6a667]/10 border-[#c6a667]/20'
           }`}>
             <div className="flex items-center gap-2.5">
-              <Zap className="w-4 h-4 text-orange-400 shrink-0" />
+              <Zap className="w-4 h-4 text-[#c6a667] shrink-0" />
               <span className={`text-xs ${isLight ? 'text-stone-700' : 'text-white/80'}`}>
-                Designated Local Project Directory: <span className={`font-mono font-bold ${isLight ? 'text-orange-600' : 'text-orange-300'}`}>{projectPath}</span>
+                Designated Local Project Directory: <span className={`font-mono font-bold ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>{projectPath}</span>
               </span>
             </div>
             <button
               onClick={() => copyToClipboard(projectPath, 'path')}
               className={`px-3 py-1 rounded-xl text-[11px] font-bold self-start sm:self-auto cursor-pointer ${
-                isLight ? 'bg-orange-100 hover:bg-orange-200 text-orange-700' : 'bg-orange-500/20 hover:bg-orange-500/30 text-orange-300'
+                isLight ? 'bg-[#f3ead6] hover:bg-[#e8d7ae] text-[#7a6233]' : 'bg-[#c6a667]/20 hover:bg-[#c6a667]/30 text-[#c6a667]'
               }`}
             >
               {copiedSection === 'path' ? 'Path Copied' : 'Copy Path'}
@@ -199,7 +199,7 @@ eas submit -p ios --latest`;
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FolderDown className="w-4 h-4 text-orange-400" />
+                <FolderDown className="w-4 h-4 text-[#c6a667]" />
                 <h3 className={`text-xs font-bold uppercase tracking-widest ${
                   isLight ? 'text-stone-600' : 'text-white/70'
                 }`}>
@@ -209,7 +209,7 @@ eas submit -p ios --latest`;
               <button
                 onClick={() => copyToClipboard(initCommand, 'init')}
                 className={`flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-                  isLight ? 'text-stone-400 hover:text-orange-600' : 'text-white/40 hover:text-orange-400'
+                  isLight ? 'text-stone-400 hover:text-[#7a6233]' : 'text-white/40 hover:text-[#c6a667]'
                 }`}
               >
                 {copiedSection === 'init' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -270,7 +270,7 @@ eas submit -p ios --latest`;
                 To enable seamless multi-device synchronization between web, iOS, and Android:
               </p>
               <ul className="list-disc list-inside space-y-1.5 ml-2">
-                <li><strong className={isLight ? 'text-stone-900' : 'text-white'}>Firestore Collections:</strong> <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-orange-600 bg-orange-50' : 'text-orange-400 bg-white/5'}`}>{'users/{userId}/tasks/{taskId}'}</code> and <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-orange-600 bg-orange-50' : 'text-orange-400 bg-white/5'}`}>{'users/{userId}/categories'}</code></li>
+                <li><strong className={isLight ? 'text-stone-900' : 'text-white'}>Firestore Collections:</strong> <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-[#7a6233] bg-[#faf6ee]' : 'text-[#c6a667] bg-white/5'}`}>{'users/{userId}/tasks/{taskId}'}</code> and <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-[#7a6233] bg-[#faf6ee]' : 'text-[#c6a667] bg-white/5'}`}>{'users/{userId}/categories'}</code></li>
                 <li><strong className={isLight ? 'text-stone-900' : 'text-white'}>Offline Caching:</strong> Enable <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-sky-600 bg-sky-50' : 'text-sky-400 bg-white/5'}`}>{'enableIndexedDbPersistence()'}</code> (Web) and <code className={`font-mono px-1.5 py-0.5 rounded ${isLight ? 'text-sky-600 bg-sky-50' : 'text-sky-400 bg-white/5'}`}>{'persistentMultipleTabManager()'}</code> for zero-latency local optimistic updates.</li>
                 <li><strong className={isLight ? 'text-stone-900' : 'text-white'}>Recurring Task Worker:</strong> A Firebase Cloud Function (or cron endpoint) triggers every midnight to verify rolled dates and dispatches email notifications.</li>
               </ul>
@@ -283,7 +283,7 @@ eas submit -p ios --latest`;
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <UploadCloud className="w-4 h-4 text-orange-400" />
+                <UploadCloud className="w-4 h-4 text-[#c6a667]" />
                 <h3 className={`text-xs font-bold uppercase tracking-widest ${
                   isLight ? 'text-stone-600' : 'text-white/70'
                 }`}>
@@ -293,7 +293,7 @@ eas submit -p ios --latest`;
               <button
                 onClick={() => copyToClipboard(easBuildCommand, 'eas')}
                 className={`flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-                  isLight ? 'text-stone-400 hover:text-orange-600' : 'text-white/40 hover:text-orange-400'
+                  isLight ? 'text-stone-400 hover:text-[#7a6233]' : 'text-white/40 hover:text-[#c6a667]'
                 }`}
               >
                 {copiedSection === 'eas' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -301,7 +301,7 @@ eas submit -p ios --latest`;
               </button>
             </div>
             <pre className={`p-4 rounded-2xl font-mono text-xs overflow-x-auto border leading-relaxed ${
-              isLight ? 'bg-stone-900 text-orange-300/90 border-stone-200' : 'bg-black/60 text-orange-300/90 border-white/10'
+              isLight ? 'bg-stone-900 text-[#dcc489]/90 border-stone-200' : 'bg-black/60 text-[#dcc489]/90 border-white/10'
             }`}>
               {easBuildCommand}
             </pre>
@@ -318,9 +318,7 @@ eas submit -p ios --latest`;
           </span>
           <button
             onClick={() => { haptic.lightTap(); onClose(); }}
-            className={`px-6 py-2.5 rounded-full font-bold text-xs shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:opacity-90 active:scale-95 transition-all cursor-pointer ${
-              isLight ? 'bg-orange-500 text-white shadow-[0_4px_14px_rgba(249,115,22,0.35)]' : 'bg-white text-black'
-            }`}
+            className="px-6 py-2.5 rounded-full font-bold text-xs bg-[#c6a667] hover:bg-[#d0b078] text-[#14120e] active:scale-95 transition-all cursor-pointer"
           >
             Done
           </button>

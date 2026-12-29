@@ -44,7 +44,7 @@ interface TaskCardProps {
 
 const PRIORITY_STYLES: Record<Priority, { dot: string; label: string; lightLabel: string }> = {
   urgent: { dot: 'bg-[#c24b3e]', label: 'text-[#c24b3e]', lightLabel: 'text-[#a83a2e]' },
-  high: { dot: 'bg-[#c67a2e]', label: 'text-[#c67a2e]', lightLabel: 'text-[#a5621f]' },
+  high: { dot: 'bg-[#c6a667]', label: 'text-[#c6a667]', lightLabel: 'text-[#7a6233]' },
   medium: { dot: 'bg-[#6e8ca0]', label: 'text-[#6e8ca0]', lightLabel: 'text-[#52707f]' },
   low: { dot: 'bg-[#7f9c78]', label: 'text-[#7f9c78]', lightLabel: 'text-[#5f7c58]' },
 };

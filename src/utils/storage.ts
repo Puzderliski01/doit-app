@@ -2,7 +2,7 @@ import { Category, Task, FitnessEntry } from '../types';
 import { formatISODateInput } from './dateHelpers';
 
 export const INITIAL_CATEGORIES: Category[] = [
-  { id: 'cat-work', name: 'Work', color: '#c67a2e', iconName: 'Briefcase', description: 'Job tasks, meetings, deadlines' },
+  { id: 'cat-work', name: 'Work', color: '#c6a667', iconName: 'Briefcase', description: 'Job tasks, meetings, deadlines' },
   { id: 'cat-personal', name: 'Personal', color: '#a56a8c', iconName: 'User', description: 'Life admin, errands, personal goals' },
   { id: 'cat-health', name: 'Health', color: '#7f9c78', iconName: 'HeartPulse', description: 'Fitness, nutrition, mental health' },
   { id: 'cat-finance', name: 'Finance', color: '#6e8ca0', iconName: 'Coins', description: 'Budget, bills, investments' },
@@ -13,12 +13,12 @@ export const INITIAL_CATEGORIES: Category[] = [
 
 // Migrates legacy bright palette colors to the muted design palette
 const LEGACY_COLOR_MAP: Record<string, string> = {
-  '#f59e0b': '#c67a2e',
+  '#f59e0b': '#c6a667',
   '#ec4899': '#a56a8c',
   '#10b981': '#7f9c78',
   '#38bdf8': '#6e8ca0',
   '#8b5cf6': '#7d7296',
-  '#f97316': '#b3563e',
+  '#f97316': '#c6a667',
   '#06b6d4': '#58848c',
   '#ef4444': '#c24b3e',
   '#84cc16': '#5f7c58',

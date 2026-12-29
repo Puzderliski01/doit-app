@@ -46,7 +46,7 @@ export const DailyBriefing: React.FC<DailyBriefingProps> = ({
     if (hour < 12) {
       items.push({ icon: <Sun className="w-4 h-4" />, text: 'Good morning! Here\'s your day at a glance.', color: '#c6a667' });
     } else if (hour < 17) {
-      items.push({ icon: <CloudSun className="w-4 h-4" />, text: 'Good afternoon! Here\'s where you stand.', color: '#c67a2e' });
+      items.push({ icon: <CloudSun className="w-4 h-4" />, text: 'Good afternoon! Here\'s where you stand.', color: '#c6a667' });
     } else {
       items.push({ icon: <Moon className="w-4 h-4" />, text: 'Good evening! Let\'s wrap up strong.', color: '#6e8ca0' });
     }
@@ -61,7 +61,7 @@ export const DailyBriefing: React.FC<DailyBriefingProps> = ({
     if (dueToday.length > 0) {
       const urgentToday = dueToday.filter((t) => t.priority === 'urgent' || t.priority === 'high');
       if (urgentToday.length > 0) {
-        items.push({ icon: <Flame className="w-4 h-4" />, text: `${urgentToday.length} high-priority task${urgentToday.length !== 1 ? 's' : ''} due today.`, color: '#c67a2e' });
+        items.push({ icon: <Flame className="w-4 h-4" />, text: `${urgentToday.length} high-priority task${urgentToday.length !== 1 ? 's' : ''} due today.`, color: '#c6a667' });
       } else {
         items.push({ icon: <Clock className="w-4 h-4" />, text: `${dueToday.length} task${dueToday.length !== 1 ? 's' : ''} due today.`, color: '#6e8ca0' });
       }
@@ -91,7 +91,7 @@ export const DailyBriefing: React.FC<DailyBriefingProps> = ({
     if (aiResult) {
       const items: BriefingItem[] = [
         { icon: <Zap className="w-4 h-4" />, text: aiResult.summary, color: '#7d7296' },
-        ...aiResult.priorities.map((p) => ({ icon: <Target className="w-4 h-4" />, text: `Priority: ${p}`, color: '#c67a2e' })),
+        ...aiResult.priorities.map((p) => ({ icon: <Target className="w-4 h-4" />, text: `Priority: ${p}`, color: '#c6a667' })),
         ...aiResult.tips.map((tip) => ({ icon: <Sparkles className="w-4 h-4" />, text: tip, color: '#7f9c78' })),
         { icon: <Flame className="w-4 h-4" />, text: aiResult.motivationalMessage, color: '#c6a667' },
       ];
@@ -103,7 +103,7 @@ export const DailyBriefing: React.FC<DailyBriefingProps> = ({
   return (
     <div className={`rounded-2xl border overflow-hidden liquid-glass-card ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
       <div className={`px-4 py-3 border-b flex items-center gap-2 ${isLight ? 'border-stone-100' : 'border-white/5'}`}>
-        {isAIConfigured() ? <Zap className="w-4 h-4 text-purple-500" /> : <Sparkles className={`w-4 h-4 ${isLight ? 'text-amber-500' : 'text-amber-400'}`} />}
+        {isAIConfigured() ? <Zap className="w-4 h-4 text-purple-500" /> : <Sparkles className={`w-4 h-4 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`} />}
         <h3 className={`text-xs font-bold uppercase tracking-widest ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
           Daily Briefing {isAIConfigured() ? '(AI)' : ''}
         </h3>

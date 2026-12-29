@@ -33,7 +33,7 @@ const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const PRIORITY_DOT: Record<string, string> = {
   urgent: 'bg-[#c24b3e]',
-  high: 'bg-[#c67a2e]',
+  high: 'bg-[#c6a667]',
   medium: 'bg-[#6e8ca0]',
   low: 'bg-[#7f9c78]',
 };

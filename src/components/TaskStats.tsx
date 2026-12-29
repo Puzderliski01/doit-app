@@ -16,7 +16,7 @@ export const TaskStats: React.FC<TaskStatsProps> = ({ tasks, theme }) => {
   const statCards = [
     { label: 'Total', value: stats.total, icon: <BarChart3 className="w-3.5 h-3.5" />, color: '#6366f1' },
     { label: 'Completed', value: stats.completed, icon: <CheckCircle2 className="w-3.5 h-3.5" />, color: '#22c55e' },
-    { label: 'Pending', value: stats.pending, icon: <Clock className="w-3.5 h-3.5" />, color: '#f59e0b' },
+    { label: 'Pending', value: stats.pending, icon: <Clock className="w-3.5 h-3.5" />, color: '#c6a667' },
     { label: 'Overdue', value: stats.overdue, icon: <AlertTriangle className="w-3.5 h-3.5" />, color: '#ef4444' },
   ];
 
@@ -55,7 +55,7 @@ export const TaskStats: React.FC<TaskStatsProps> = ({ tasks, theme }) => {
       {/* Priority Distribution */}
       <div className={`rounded-xl p-3 ${isLight ? 'bg-stone-50 border border-stone-200' : 'bg-white/5 border border-white/10'}`}>
         <div className="flex items-center gap-2 mb-3">
-          <Flame className="w-3.5 h-3.5 text-[#c67a2e]" />
+          <Flame className="w-3.5 h-3.5 text-[#c6a667]" />
           <span className={`text-xs font-semibold ${isLight ? 'text-stone-700' : 'text-white/80'}`}>Priority Distribution</span>
         </div>
         <div className="space-y-2">
@@ -63,7 +63,7 @@ export const TaskStats: React.FC<TaskStatsProps> = ({ tasks, theme }) => {
             <div key={priority} className="flex items-center gap-2">
               <span className={`w-1.5 h-1.5 rounded-full ${
                 priority === 'urgent' ? 'bg-[#c24b3e]' :
-                priority === 'high' ? 'bg-[#c67a2e]' :
+                priority === 'high' ? 'bg-[#c6a667]' :
                 priority === 'medium' ? 'bg-[#6e8ca0]' : 'bg-[#7f9c78]'
               }`} />
               <span className={`text-[10px] w-12 ${isLight ? 'text-stone-600' : 'text-white/60'}`}>{priority}</span>
@@ -73,7 +73,7 @@ export const TaskStats: React.FC<TaskStatsProps> = ({ tasks, theme }) => {
                   style={{
                     width: `${percent}%`,
                     background: priority === 'urgent' ? '#ef4444' :
-                      priority === 'high' ? '#f97316' :
+                      priority === 'high' ? '#c6a667' :
                       priority === 'medium' ? '#0ea5e9' : '#22c55e',
                   }}
                 />
