@@ -73,7 +73,7 @@ Tri mesta moraju biti usklađena:
 
 - `package.json` → `"version": "X.Y.Z"`
 - `android/app/build.gradle` → `versionName "X.Y.Z"`
-- `android/app/build.gradle` → `versionCode` — **povećava se za svaki release** (trenutno `310` za `3.1.0`; npr. `311` za `3.1.1`)
+- `android/app/build.gradle` → `versionCode` — **povećava se za svaki release** (trenutno `311` za `3.1.1`; npr. `312` za `3.1.2`)
 
 Test `tests/release.test.ts` proverava da su `package.json` i `versionName` usklađeni i da je `versionCode` broj.
 

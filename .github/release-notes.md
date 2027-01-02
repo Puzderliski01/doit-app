@@ -2,6 +2,9 @@
 
 **Preuzmi:** klikni na `doit.apk` ispod (direktan link: <https://github.com/Puzderliski01/doit-app/releases/latest/download/doit.apk>).
 
+### Ispravke
+- Ispravljen crni ekran na pokretanju (v3.1.1): Google plugin se sada učitava tek pri prijavi, a build chunk više nema cikličnu zavisnost koja je rušila WebView.
+
 ### Instalacija
 1. Preuzmi `doit.apk` na telefon.
 2. Otvori preuzeti fajl; ako Android zatraži dozvolu, uključi „Install unknown apps" za browser.

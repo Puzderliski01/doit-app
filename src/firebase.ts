@@ -1,5 +1,4 @@
 import { Capacitor } from '@capacitor/core';
-import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import {
   getAuth,
@@ -106,6 +105,9 @@ export async function signInWithGoogle(): Promise<User> {
 // Manager), vraća ID token, a Firebase JS SDK završava prijavu istim nalogom.
 async function signInWithGoogleNative(): Promise<User> {
   try {
+    // Lazy import: plugin se ne sme registrovati pri startu aplikacije (cikličan chunk
+    // vendor-core ↔ vendor-firebase je obarao WebView na crn ekran).
+    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication');
     const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true });
     const { idToken, accessToken } = extractNativeGoogleTokens(result);
     const credential = GoogleAuthProvider.credential(idToken, accessToken);
@@ -154,6 +156,7 @@ export async function logoutUser(): Promise<void> {
   clearLocalAuthSession();
   if (Capacitor.isNativePlatform()) {
     try {
+      const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication');
       await FirebaseAuthentication.signOut();
     } catch {}
   }

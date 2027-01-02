@@ -96,10 +96,15 @@ describe('native Google Sign-In — konfiguracija i integracija', () => {
     assert.match(read('android/variables.gradle'), /^\s*rgcfaIncludeGoogle\s*=\s*true\s*$/m);
   });
 
-  test('firebase.ts: native grana koristi plugin + signInWithCredential, web ostaje popup, logout čisti native sesiju', () => {
+  test('firebase.ts: native grana lenjo učitava plugin, koristi signInWithCredential, web ostaje popup, logout čisti native sesiju', () => {
     const firebase = read('src/firebase.ts');
     assert.match(firebase, /import \{ Capacitor \} from '@capacitor\/core'/);
-    assert.match(firebase, /import \{ FirebaseAuthentication \} from '@capacitor-firebase\/authentication'/);
+    assert.doesNotMatch(
+      firebase,
+      /^import\s+[^\n]*from\s+'@capacitor-firebase\/authentication'/m,
+      'plugin ne sme biti statički import na startu (cikličan chunk ruši WebView)',
+    );
+    assert.match(firebase, /await import\('@capacitor-firebase\/authentication'\)/);
     assert.match(firebase, /import \{ extractNativeGoogleTokens \} from '\.\/features\/auth\/nativeGoogle'/);
     assert.match(firebase, /Capacitor\.isNativePlatform\(\)/);
     assert.match(firebase, /FirebaseAuthentication\.signInWithGoogle\(\{ skipNativeAuth: true \}\)/);
@@ -108,6 +113,18 @@ describe('native Google Sign-In — konfiguracija i integracija', () => {
     assert.match(firebase, /signInWithCredential\(auth, credential\)/);
     assert.match(firebase, /FirebaseAuthentication\.signOut\(\)/);
     assert.match(firebase, /signInWithPopup\(auth, googleProvider\)/);
+  });
+
+  test('vite.config.ts: @capacitor-firebase je izuzet iz vendor-firebase chunka (nema ciklusa vendor-core ↔ vendor-firebase)', () => {
+    const vite = read('vite.config.ts');
+    const exclusion = vite.indexOf("id.includes('@capacitor-firebase')");
+    const firebaseChunk = vite.indexOf("id.includes('firebase')");
+    assert.ok(exclusion > -1, 'nedostaje izuzimanje @capacitor-firebase u manualChunks');
+    assert.ok(firebaseChunk > -1, 'nedostaje vendor-firebase manualChunk');
+    assert.ok(
+      exclusion < firebaseChunk,
+      '@capacitor-firebase mora biti proveren pre firebase grane',
+    );
   });
 
   test('LoginPage više nema nativeGoogleNote/Globe, Google dugme je dostupno i na native', () => {

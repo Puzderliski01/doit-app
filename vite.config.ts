@@ -53,6 +53,11 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
+              // @capacitor-firebase/authentication importuje @capacitor/core (vendor-core);
+              // ne sme u vendor-firebase jer nastaje ciklična zavisnost koja ruši app na startu.
+              if (id.includes('@capacitor-firebase')) {
+                return undefined;
+              }
               if (id.includes('firebase')) {
                 return 'vendor-firebase';
               }
