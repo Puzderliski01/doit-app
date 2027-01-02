@@ -11,3 +11,9 @@ archive/
 android/app/release.keystore
 *.jks
 *.keystore
+
+# Interna dokumentacija — ostaje lokalno, ne ide u javni repo
+dnevnik.md
+ROADMAP.md
+AI-INSTRUCTIONS.md
+docs/LIFEOS-PLAN.md
