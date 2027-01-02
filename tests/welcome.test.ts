@@ -84,7 +84,6 @@ describe('welcome/login copy — srpski prvi, engleski fallback', () => {
       sr.heroTagline,
       ...sr.features,
       sr.googleButton,
-      sr.nativeGoogleNote,
       sr.emailButton,
       sr.signInTab,
       sr.signUpTab,
@@ -158,9 +157,9 @@ describe('welcome/login copy — srpski prvi, engleski fallback', () => {
     );
   });
 
-  test('authMethodsFor: Google samo na webu, email i gost uvek', () => {
+  test('authMethodsFor: Google, email i gost uvek dostupni (native Google preko plugin-a)', () => {
     assert.deepEqual(authMethodsFor({ isNative: false }), { google: true, email: true, guest: true });
-    assert.deepEqual(authMethodsFor({ isNative: true }), { google: false, email: true, guest: true });
+    assert.deepEqual(authMethodsFor({ isNative: true }), { google: true, email: true, guest: true });
   });
 });
 
@@ -189,7 +188,9 @@ describe('welcome/UI štitnici — brand i lokalizacija', () => {
     assert.doesNotMatch(login, /Continue with Google/);
     assert.doesNotMatch(login, /Preparing your workspace/);
     assert.match(login, /\['sr', 'en'\] as const/);
-    assert.match(login, /copy\.nativeGoogleNote/);
+    assert.doesNotMatch(login, /nativeGoogleNote/);
+    assert.match(login, /signInWithGoogle/);
+    assert.match(login, /copy\.googleButton/);
   });
 
   test('AuthScreens koristi BrandMark i lokalizovani loading/gost ime', () => {

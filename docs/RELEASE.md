@@ -8,6 +8,7 @@ git tag vX.Y.Z && git push origin vX.Y.Z
         ▼
 GitHub Actions „Release Android APK" (na tag v*)
   lint → testovi → web build (bez .env) → cap sync
+  → dekodira google-services.json + release keystore iz GitHub secrets
   → assembleRelease potpisan iz GitHub secrets
   → gh release create sa asset-om `doit.apk`
         │
@@ -38,7 +39,7 @@ Na Windows PowerShell-u (Java 21 iz Android Studia):
 
 ## 2. GitHub secrets
 
-Na GitHub-u: **Settings → Secrets and variables → Actions → New repository secret**. Dodaj četiri secreta:
+Na GitHub-u: **Settings → Secrets and variables → Actions → New repository secret**. Dodaj pet secreta:
 
 | Secret | Vrednost |
 |---|---|
@@ -46,14 +47,23 @@ Na GitHub-u: **Settings → Secrets and variables → Actions → New repository
 | `ANDROID_KEYSTORE_PASSWORD` | lozinka keystore-a |
 | `ANDROID_KEY_ALIAS` | `doit` |
 | `ANDROID_KEY_PASSWORD` | lozinka ključa (ista kao storepass u gornjoj komandi) |
+| `GOOGLE_SERVICES_JSON` | `android/app/google-services.json` kodiran u base64 (jedna linija) |
 
 Base64 u PowerShell-u:
 
 ```powershell
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\doit-release-key.jks"))
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("android\app\google-services.json"))
 ```
 
-Kopiraj ceo izlaz (jedna duga linija) u `ANDROID_KEYSTORE_BASE64`.
+Prvi izlaz (jedna duga linija) kopiraj u `ANDROID_KEYSTORE_BASE64`, drugi u `GOOGLE_SERVICES_JSON`.
+
+### Firebase / Google Sign-In podešavanje
+
+- U Firebase konzoli: projekat sa Android aplikacijom `doit.app`, u **Project settings → Your apps** dodati **release** i **debug** SHA-1 otisak (release: `keytool -list -v -keystore ... -alias doit`; debug: `gradlew signingReport`), uključiti **Authentication → Sign-in method → Google**, pa preuzeti `google-services.json`.
+- `android/app/google-services.json` se **ne commituje** (u `.gitignore` je); lokalno stoji u `android/app/`, a CI ga dekodira iz secreta `GOOGLE_SERVICES_JSON` pre Gradle build-a.
+- Native Google Sign-In koristi `@capacitor-firebase/authentication` (u `capacitor.config.ts` je `skipNativeAuth: true` i `providers: ['google.com']`; u `android/variables.gradle` je `rgcfaIncludeGoogle = true`). Web i dalje koristi Firebase popup/redirect.
+- Ako promeniš keystore ili dodaš novi potpisni ključ, moraš dodati njegov SHA-1 u Firebase i ponovo preuzeti `google-services.json` (i ažurirati secret).
 
 Workflow koristi `secrets.GITHUB_TOKEN` za kreiranje release-a; dozvola `contents: write` je već u `.github/workflows/release.yml`, ništa dodatno ne treba uključivati.
 
@@ -63,7 +73,7 @@ Tri mesta moraju biti usklađena:
 
 - `package.json` → `"version": "X.Y.Z"`
 - `android/app/build.gradle` → `versionName "X.Y.Z"`
-- `android/app/build.gradle` → `versionCode` — **povećava se za svaki release** (trenutno `300` za `3.0.0`; npr. `301` za `3.0.1`)
+- `android/app/build.gradle` → `versionCode` — **povećava se za svaki release** (trenutno `310` za `3.1.0`; npr. `311` za `3.1.1`)
 
 Test `tests/release.test.ts` proverava da su `package.json` i `versionName` usklađeni i da je `versionCode` broj.
 
@@ -93,6 +103,7 @@ git push origin vX.Y.Z
 - [ ] `doit.apk` se skida na telefon, instalira bez upozorenja o debug potpisu i otvara se.
 - [ ] Guest ulaz radi (zadaci, Kuća, Fitnes, Učenje), Settings → Plan i privatnost.
 - [ ] Cloud sync sa Firebase nalogom radi (login + kuća na drugom uređaju).
+- [ ] Google dugme u release APK-u otvara native Google birač naloga i prijavljuje korisnika.
 - [ ] Ne postoji način da se iz APK-a izvuče Gemini ključ (vidi napomene ispod).
 
 ## Važne napomene
@@ -109,6 +120,5 @@ git push origin vX.Y.Z
   .\gradlew.bat assembleRelease --console=plain
   ```
   Bez `ANDROID_KEYSTORE_PATH` Gradle pravi `app-release-unsigned.apk` (ne može da se instalira).
-- **`users.json`** u root-u je Firebase export sa ličnim podacima (email, slika) i nalazi se u javnom repou. Ukloniti ga iz repoa (i po potrebi iz istorije sa `git filter-repo`); nije deo aplikacije.
 - **Google Play (opciono):** Play traži AAB (`bundleRelease`), privacy policy URL, popunjenu Data safety formu i za nove lične naloge testiranje sa 12 testera 14 dana. GitHub release je direktna distribucija APK-a (sideload) i ne zavisi od Play-a.
 - **iOS:** za sada ostaje na macOS/Xcode buildu (`docs/IOS-BUILD.md`), nije deo GitHub release-a.

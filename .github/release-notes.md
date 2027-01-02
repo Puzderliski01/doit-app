@@ -8,6 +8,7 @@
 3. Instaliraj i otvori DoIT. Radi i bez naloga (guest), a nalog omogućava cloud sync.
 
 ### Šta je unutra
+- **Google prijava** — prijava Google nalogom direktno u aplikaciji (pored email-a i gost režima)
 - **Zadaci** — prioriteti, podzadaci, ponavljanja, kalendar, Eisenhower matrica
 - **Kuća** — smene po rotaciji i pasusu, lista za kupovinu, deljeni troškovi, bodovi i „šef kuće"
 - **Fitnes i ishrana** — trening dnevnik, volumen, rekordi, akcije, adaptivni plan

@@ -15,7 +15,6 @@ import {
   Home,
   ListChecks,
   Target,
-  Globe,
 } from 'lucide-react';
 import {
   signInWithGoogle,
@@ -91,7 +90,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       setTimeout(() => onAuthSuccess(authUser), 500);
     } catch (err) {
       console.error('Google Sign In Error:', err);
-      setError(mapAuthError(err as { code?: string }, lang));
+      setError(mapAuthError(err as { code?: string; message?: string }, lang));
     } finally {
       setLoading(false);
     }
@@ -142,7 +141,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       setTimeout(() => onAuthSuccess(authUser), 500);
     } catch (err) {
       console.error('Auth error:', err);
-      setError(mapAuthError(err as { code?: string }, lang));
+      setError(mapAuthError(err as { code?: string; message?: string }, lang));
     } finally {
       setLoading(false);
     }
@@ -279,8 +278,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             )}
           </AnimatePresence>
 
-          {/* Google: web samo — u native WebView-u popup/redirect nije pouzdan */}
-          {methods.google ? (
+          {/* Google: web popup/redirect, native preko FirebaseAuthentication plugin-a */}
+          {methods.google && (
             <>
               <button
                 type="button"
@@ -305,11 +304,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 <div className="flex-1 h-px bg-white/[0.06]" />
               </div>
             </>
-          ) : (
-            <p className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-[11px] leading-relaxed text-white/40">
-              <Globe className="w-3.5 h-3.5 text-[#c6a667] shrink-0 mt-0.5" />
-              {copy.nativeGoogleNote}
-            </p>
           )}
 
           {/* Email toggle */}

@@ -1,7 +1,7 @@
 {
   "name": "doit-app",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
@@ -19,6 +19,7 @@
     "ios:open": "npx cap open ios"
   },
   "dependencies": {
+    "@capacitor-firebase/authentication": "^8.7.0",
     "@capacitor/android": "^8.7.2",
     "@capacitor/cli": "^8.7.2",
     "@capacitor/core": "^8.7.2",

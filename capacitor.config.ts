@@ -24,6 +24,13 @@ const config: CapacitorConfig = {
     backgroundColor: '#0B0A09',
     zoomEnabled: false,
   },
+  plugins: {
+    // Native Google Sign-In (Android Credential Manager); Firebase JS SDK završava prijavu.
+    FirebaseAuthentication: {
+      skipNativeAuth: true,
+      providers: ['google.com'],
+    },
+  },
 };
 
 export default config;

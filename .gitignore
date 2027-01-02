@@ -11,6 +11,8 @@ archive/
 android/app/release.keystore
 *.jks
 *.keystore
+# Firebase Android config — ne commituje se; CI ga dekodira iz GitHub secreta GOOGLE_SERVICES_JSON
+android/app/google-services.json
 
 # Interna dokumentacija — ostaje lokalno, ne ide u javni repo
 dnevnik.md

@@ -11,7 +11,6 @@ export interface LoginCopy {
   heroTagline: string;
   features: string[];
   googleButton: string;
-  nativeGoogleNote: string;
   orDivider: string;
   emailButton: string;
   signInTab: string;
@@ -57,7 +56,6 @@ export const LOGIN_COPY: Record<LoginLanguage, LoginCopy> = {
     heroTagline: 'Zadaci. Kuća. Trening. Učenje.',
     features: ['Pametni zadaci', 'Kuća i smene', 'Trening i ishrana', 'Učenje i fokus'],
     googleButton: 'Nastavi sa Google',
-    nativeGoogleNote: 'Google prijava je dostupna na webu. U aplikaciji koristi email ili gost režim.',
     orDivider: 'ili',
     emailButton: 'Nastavi sa email-om',
     signInTab: 'Prijava',
@@ -101,7 +99,6 @@ export const LOGIN_COPY: Record<LoginLanguage, LoginCopy> = {
     heroTagline: 'Tasks. Home. Fitness. Study.',
     features: ['Smart tasks', 'Home & shifts', 'Fitness & nutrition', 'Study & focus'],
     googleButton: 'Continue with Google',
-    nativeGoogleNote: 'Google sign-in is available on the web. In the app, use email or guest mode.',
     orDivider: 'or',
     emailButton: 'Continue with Email',
     signInTab: 'Sign In',
@@ -181,16 +178,27 @@ export function mapAuthError(error: AuthErrorLike | null | undefined, language?:
     case 'auth/cancelled-popup-request':
       return errors.popup;
     default:
-      return errors.generic;
+      break;
   }
+  // Native plugin (Credential Manager / Google Sign-In) često vraća greške samo sa
+  // message-om (bez code) — npr. "Authorization canceled." ili network greške.
+  const detail = `${error?.code ?? ''} ${error?.message ?? ''}`;
+  if (/cancel/i.test(detail)) return errors.popup;
+  if (/network|offline|internet|unable to resolve host|timeout|timed out/i.test(detail)) {
+    return errors.network;
+  }
+  return errors.generic;
 }
 
 export interface AuthCapabilities {
-  /** Capacitor native (Android/iOS) — Google popup/redirect u WebView-u nije pouzdan. */
+  /** Capacitor native (Android/iOS) — Google ide preko native plugin-a (Credential Manager). */
   isNative: boolean;
 }
 
 /** Koje metode prijave prikazujemo na uređaju. */
 export function authMethodsFor({ isNative }: AuthCapabilities): { google: boolean; email: boolean; guest: boolean } {
-  return { google: !isNative, email: true, guest: true };
+  // Native Google Sign-In (@capacitor-firebase/authentication) radi i u aplikaciji,
+  // pa su Google, email i gost dostupni svuda (parametar ostaje zbog API-ja).
+  void isNative;
+  return { google: true, email: true, guest: true };
 }

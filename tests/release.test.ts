@@ -30,9 +30,11 @@ describe('release: GitHub Release za korisnike', () => {
       'ANDROID_KEYSTORE_PASSWORD',
       'ANDROID_KEY_ALIAS',
       'ANDROID_KEY_PASSWORD',
+      'GOOGLE_SERVICES_JSON',
     ]) {
       assert.match(workflow, new RegExp(`secrets\\.${secret}`), `nedostaje secret ${secret}`);
     }
+    assert.match(workflow, /base64 -d > android\/app\/google-services\.json/);
     assert.match(workflow, /assembleRelease/);
     assert.match(workflow, /app-release\.apk/);
     assert.match(workflow, /cp .*doit\.apk/);
@@ -65,5 +67,9 @@ describe('release: GitHub Release za korisnike', () => {
     assert.match(gitignore, /android\/app\/release\.keystore/);
     assert.match(gitignore, /^\*\.jks$/m);
     assert.match(gitignore, /^\*\.keystore$/m);
+  });
+
+  test('google-services.json se ne commituje (CI ga dekodira iz secreta)', () => {
+    assert.match(gitignore, /^android\/app\/google-services\.json$/m);
   });
 });

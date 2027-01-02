@@ -1,9 +1,12 @@
+import { Capacitor } from '@capacitor/core';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
   signInWithRedirect,
+  signInWithCredential,
   getRedirectResult,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -35,6 +38,7 @@ import firebaseConfig from '../firebase-applet-config.json';
 import { Task, Category, AppNotification, AuthUser, FitnessEntry, UserProfile, Group, GroupTask, GroupMember, GroupTaskComment } from './types';
 import { groupMemberToHouseMember } from './groups/houseGroup';
 import type { HouseMember } from './house/types';
+import { extractNativeGoogleTokens } from './features/auth/nativeGoogle';
 
 // Initialize Firebase App
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
@@ -78,6 +82,9 @@ export function clearLocalAuthSession() {
 
 // Authentication Helpers
 export async function signInWithGoogle(): Promise<User> {
+  if (Capacitor.isNativePlatform()) {
+    return signInWithGoogleNative();
+  }
   try {
     const result = await signInWithPopup(auth, googleProvider);
     return result.user;
@@ -91,6 +98,21 @@ export async function signInWithGoogle(): Promise<User> {
       throw new Error('Redirecting to Google Sign-In…');
     }
     console.error('Google Sign-In Popup failed:', error);
+    throw error;
+  }
+}
+
+// Native Google Sign-In (Android/iOS): plugin obavi Google izbor naloga (Credential
+// Manager), vraća ID token, a Firebase JS SDK završava prijavu istim nalogom.
+async function signInWithGoogleNative(): Promise<User> {
+  try {
+    const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true });
+    const { idToken, accessToken } = extractNativeGoogleTokens(result);
+    const credential = GoogleAuthProvider.credential(idToken, accessToken);
+    const userCredential = await signInWithCredential(auth, credential);
+    return userCredential.user;
+  } catch (error) {
+    console.error('Native Google Sign-In failed:', error);
     throw error;
   }
 }
@@ -130,6 +152,11 @@ export async function signInAnonymouslyUser(): Promise<User> {
 
 export async function logoutUser(): Promise<void> {
   clearLocalAuthSession();
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await FirebaseAuthentication.signOut();
+    } catch {}
+  }
   try {
     await fbSignOut(auth);
   } catch {}
