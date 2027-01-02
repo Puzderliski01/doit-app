@@ -8,3 +8,6 @@ coverage/
 !.env.example
 archive/
 .idea/
+android/app/release.keystore
+*.jks
+*.keystore

@@ -1,6 +1,21 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
 
+// Release potpis se uključuje samo kada je ANDROID_KEYSTORE_PATH postavljen (CI / lokalno).
+// GitHub Actions release workflow popunjava sve četiri promenljive iz secrets.
+// Bez njih `assembleRelease` pravi unsigned APK (ne može da se instalira).
+def releaseKeystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+if (releaseKeystorePath) {
+    ['ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_ALIAS', 'ANDROID_KEY_PASSWORD'].each { name ->
+        if (!System.getenv(name)) {
+            throw new GradleException("Release signing: nedostaje env varijabla ${name}")
+        }
+    }
+    if (!file(releaseKeystorePath).exists()) {
+        throw new GradleException("Release signing: keystore ne postoji na ${releaseKeystorePath}")
+    }
+}
+
 android {
     namespace = "doit.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -8,8 +23,8 @@ android {
         applicationId "doit.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 300
+        versionName "3.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -17,8 +32,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (releaseKeystorePath) {
+                storeFile file(releaseKeystorePath)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (releaseKeystorePath) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

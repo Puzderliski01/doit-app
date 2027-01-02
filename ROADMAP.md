@@ -75,6 +75,13 @@ Gemini je već integrisan — ovo je dublja upotreba:
 
 ---
 
+## Faza 7 — Release za korisnike (GitHub Releases) ✅ (02.01.2027, čeka keystore + tag)
+
+- ~~**Potpisan release APK + GitHub Release workflow**~~ ✅ (02.01.2027) — `android/app/build.gradle`: `versionCode 300` / `versionName "3.0.0"`, `signingConfigs.release` iz env varijabli (`ANDROID_KEYSTORE_PATH/PASSWORD`, `ANDROID_KEY_ALIAS/PASSWORD`), bez njih `assembleRelease` daje unsigned APK; verzija se proverava testom protiv `package.json`. `.github/workflows/release.yml` na tag `v*`: lint → testovi → build bez `.env` (bez Gemini ključa u javnom APK-u) → `cap sync` → dekodira `ANDROID_KEYSTORE_BASE64` → `assembleRelease` → objavljuje release sa asset-om `doit.apk` (`gh release create --notes-file .github/release-notes.md`). Landing `APP_DOWNLOAD_URL` → `releases/latest/download/doit.apk` (direktan download); `.gitignore` čuva `*.jks`/`*.keystore`/`android/app/release.keystore`. `docs/RELEASE.md` (keytool, secrets, version bump, tag, checklist) + README sekcija. Testovi: `tests/release.test.ts` (+7) → **403/403**; lokalno verifikovan potpisan `assembleRelease` (7,751,898 B, testni keystore, obrisan). Napomena: `users.json` (lični podaci) je u javnom repou — ukloniti.
+- **Audit spremnosti za javnost (02.01.2027):** blokeri za "welcome" — Android launcher icon i splash su još default Capacitor (plavi X, teal grid); `LoginPage` je 100% engleski i koristi stari narandžasti `logo1.jpg`; `public/icon-*.png`, `og-image.png`, `apple-touch-icon.png` su bajt-identične kopije starog `logo1.jpg` (747 KB JPEG, narandžasto); `index.html`/`manifest.json` stari metadata (lang en, „Task Management Suite", theme `#3da578`, og:url `web.app`); `privacy.html` star (engleski, narandžast) i nigde linkovan; nema onboarding/welcome toka (native → engleski login → guest odmah u workspace sa demo kućom „Stan na Vračaru"); Google Sign-In u WebView (popup/redirect) verovatno ne radi bez native plugina; Gemini 404.
+
+---
+
 ## Kvalitet i infrastruktura (paralelno, nikad gotovo)
 
 - Testovi — bar `house/dates.ts` (rotacija je čista logika, idealna za unit testove)

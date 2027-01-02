@@ -9,8 +9,11 @@
 export const LANDING_HASH = '#/landing';
 export const WEB_APP_HASH = '#/home';
 
-/** Android APK izlazi na GitHub release-u (latest asset). */
-export const APP_DOWNLOAD_URL = 'https://github.com/Puzderliski01/doit-app/releases/latest';
+/**
+ * Android APK izlazi na GitHub release-u kao asset `doit.apk`; link direktno
+ * skida APK sa najnovijeg objavljenog release-a (ne vodi na release stranicu).
+ */
+export const APP_DOWNLOAD_URL = 'https://github.com/Puzderliski01/doit-app/releases/latest/download/doit.apk';
 export const WEB_APP_URL = 'https://doit-app.vercel.app';
 
 export const LANDING_ACTION_LABELS = {

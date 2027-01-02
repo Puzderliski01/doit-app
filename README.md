@@ -2,7 +2,13 @@
 
 Jedna aplikacija za sve obaveze: **lični zadaci, fitnes, ishrana — i kuća** (zadaci po smeni, lista za kupovinu, deljeni troškovi, bodovi).
 
-> Primarno: **prava aplikacija** (Android preko Capaccelitora). Web build postoji kao laka dostupna varijanta (vercel.json), ne kao pun PWA poduhvat.
+> Primarno: **prava aplikacija** (Android preko Capacitora). Web build postoji kao laka dostupna varijanta (vercel.json), ne kao pun PWA poduhvat.
+
+## Release za korisnike (Android)
+
+- **Preuzimanje:** [github.com/Puzderliski01/doit-app/releases/latest](https://github.com/Puzderliski01/doit-app/releases/latest) → `doit.apk` (direktan link: <https://github.com/Puzderliski01/doit-app/releases/latest/download/doit.apk>)
+- **Objavljivanje:** `git tag vX.Y.Z && git push origin vX.Y.Z` → GitHub Actions „Release Android APK" potpiše release APK iz GitHub secrets i napravi release
+- **Priprema (keystore, secrets, verzija, napomene):** [`docs/RELEASE.md`](docs/RELEASE.md)
 
 ## Pokretanje
 
