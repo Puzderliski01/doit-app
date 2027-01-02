@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { UserProfile, Category, AuthUser } from '../types';
+import { UserProfile, Category, AuthUser, Task, FitnessEntry } from '../types';
 import { storage } from '../utils/storage';
 import { getEmailJSConfig, saveEmailJSConfig, EmailJSConfig } from '../utils/notificationEngine';
-import { t, LANGUAGES, Language, setLanguage } from '../i18n';
+import { t, pickText, LANGUAGES, Language, setLanguage } from '../i18n';
 import {
   Settings as SettingsIcon, Moon, Sun, Volume2, VolumeX, Vibrate, VibrateOff,
   Bell, BellOff, Mail, Download, Trash2, ChevronRight, User, Palette,
@@ -15,6 +15,7 @@ import { isNativeRemindersSupported } from '../utils/nativeNotifications';
 import { NativeReminderSettings } from './NativeReminderSettings';
 import { PlanCard } from './PlanCard';
 import { AnalyticsCard } from './AnalyticsCard';
+import { SyncStatus } from './SyncStatus';
 import { BRAND, privacyUrl } from '../features/brand/brand';
 import { Capacitor } from '@capacitor/core';
 import { motion, AnimatePresence } from 'motion/react';
@@ -33,6 +34,10 @@ interface SettingsProps {
   onUserEmailChange: (email: string) => void;
   isOnline: boolean;
   lastSyncTime: string | null;
+  tasks: Task[];
+  fitnessEntries: FitnessEntry[];
+  canSyncToFirestore: boolean;
+  pendingQueueCount?: number;
   onOpenDocs: () => void;
   onExportData: () => void;
   onExportTasksPDF: () => void;
@@ -58,6 +63,10 @@ export const Settings: React.FC<SettingsProps> = ({
   onUserEmailChange,
   isOnline,
   lastSyncTime,
+  tasks,
+  fitnessEntries,
+  canSyncToFirestore,
+  pendingQueueCount = 0,
   onOpenDocs,
   onExportData,
   onExportTasksPDF,
@@ -135,16 +144,18 @@ export const Settings: React.FC<SettingsProps> = ({
   const Section = ({ id, title, icon, children }: { id: string; title: string; icon: React.ReactNode; children: React.ReactNode }) => {
     const isExpanded = expandedSection === id;
     return (
-      <div className={`rounded-2xl border overflow-hidden liquid-glass-card`}>
+      <div className={`rounded-2xl border overflow-hidden ${isLight ? 'bg-white border-black/[0.05]' : 'bg-white/[0.02] border-white/[0.06]'}`}>
         <button
+          type="button"
           onClick={() => { haptic.lightTap(); setExpandedSection(isExpanded ? null : id); }}
-          className={`w-full flex items-center gap-3 px-4 py-3 transition-colors cursor-pointer ${
-            isLight ? 'hover:bg-white/60' : 'hover:bg-white/[0.06]'
+          aria-expanded={isExpanded}
+          className={`w-full flex items-center gap-3 px-4 py-3.5 min-h-12 transition-colors cursor-pointer ${
+            isLight ? 'hover:bg-black/[0.02]' : 'hover:bg-white/[0.03]'
           }`}
         >
-          <span className={`${isLight ? 'text-stone-500' : 'text-white/50'}`}>{icon}</span>
-          <span className={`flex-1 text-left text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>{title}</span>
-          <ChevronRight className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''} ${isLight ? 'text-stone-400' : 'text-white/40'}`} />
+          <span className={`${isLight ? 'text-stone-500' : 'text-white/45'}`}>{icon}</span>
+          <span className={`flex-1 text-left text-[13px] font-semibold ${isLight ? 'text-[#1a1917]' : 'text-[#f5f2ec]'}`}>{title}</span>
+          <ChevronRight className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''} ${isLight ? 'text-stone-400' : 'text-white/35'}`} />
         </button>
         <AnimatePresence initial={false}>
           {isExpanded && (
@@ -155,7 +166,7 @@ export const Settings: React.FC<SettingsProps> = ({
               exit={{ height: 0, opacity: 0 }}
               transition={{ height: { duration: 0.25, ease: 'easeInOut' }, opacity: { duration: 0.15 } }}
             >
-              <div className={`px-4 py-3 border-t space-y-3 backdrop-blur-xl ${isLight ? 'bg-white/40 border-white/30' : 'bg-white/[0.02] border-white/10'}`}>
+              <div className={`px-4 py-3.5 border-t space-y-3 ${isLight ? 'bg-black/[0.012] border-black/[0.05]' : 'bg-white/[0.012] border-white/[0.06]'}`}>
                 {children}
               </div>
             </motion.div>
@@ -166,14 +177,18 @@ export const Settings: React.FC<SettingsProps> = ({
   };
 
   const ToggleRow = ({ label, description, enabled, onToggle }: { label: string; description?: string; enabled: boolean; onToggle: () => void }) => (
-    <div className="flex items-center justify-between">
-      <div>
+    <div className="flex items-center justify-between gap-3">
+      <div className="min-w-0">
         <p className={`text-xs font-semibold ${isLight ? 'text-stone-800' : 'text-white/90'}`}>{label}</p>
-        {description && <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{description}</p>}
+        {description && <p className={`text-[10px] mt-0.5 leading-relaxed ${isLight ? 'text-stone-500' : 'text-white/40'}`}>{description}</p>}
       </div>
       <button
+        type="button"
+        role="switch"
+        aria-checked={enabled}
+        aria-label={label}
         onClick={onToggle}
-        className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${
+        className={`relative w-11 h-6 min-h-0 shrink-0 rounded-full transition-colors cursor-pointer ${
           enabled ? 'bg-[#c6a667]' : isLight ? 'bg-stone-300' : 'bg-white/20'
         }`}
       >
@@ -184,14 +199,27 @@ export const Settings: React.FC<SettingsProps> = ({
     </div>
   );
 
+  const GOAL_LABELS: Record<string, { sr: string; en: string }> = {
+    lose_weight: { sr: 'Skidanje kilograma', en: 'Lose weight' },
+    gain_muscle: { sr: 'Dobijanje mišića', en: 'Gain muscle' },
+    maintain: { sr: 'Održavanje', en: 'Maintain' },
+    strength: { sr: 'Snaga', en: 'Strength' },
+    endurance: { sr: 'Izdržljivost', en: 'Endurance' },
+  };
+  const LEVEL_LABELS: Record<string, { sr: string; en: string }> = {
+    beginner: { sr: 'Početnik', en: 'Beginner' },
+    intermediate: { sr: 'Srednji nivo', en: 'Intermediate' },
+    advanced: { sr: 'Napredno', en: 'Advanced' },
+  };
+
   return (
-    <div className="space-y-5 pb-24">
+    <div className="space-y-4 pb-24">
       {/* Header */}
-      <div>
-        <h1 className={`text-2xl font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+      <div className="px-1">
+        <h1 className={`text-2xl font-heading font-medium tracking-tight ${isLight ? 'text-[#1a1917]' : 'text-[#f5f2ec]'}`}>
           {t('settings.title')}
         </h1>
-        <p className={`text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/60'}`}>
+        <p className={`text-xs sm:text-sm mt-1 ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
           {t('settings.subtitle')}
         </p>
       </div>
@@ -209,11 +237,11 @@ export const Settings: React.FC<SettingsProps> = ({
                 </div>
               )}
               <div>
-                <p className={`text-sm font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
-                  {currentUser.displayName || 'User'}
+                <p className={`text-sm font-semibold ${isLight ? 'text-stone-900' : 'text-white'}`}>
+                  {currentUser.displayName || pickText('Korisnik', 'User')}
                 </p>
                 <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
-                  {currentUser.email || 'Guest Account'}
+                  {currentUser.email || pickText('Gost nalog', 'Guest account')}
                 </p>
               </div>
             </div>
@@ -248,7 +276,7 @@ export const Settings: React.FC<SettingsProps> = ({
       </Section>
 
       {/* Plan & Privatnost (Faza 5: freemium + privatna analytics) */}
-      <Section id="plan" title="Plan i privatnost" icon={<Crown className="w-4 h-4" />}>
+      <Section id="plan" title={pickText('Plan i privatnost', 'Plan & Privacy')} icon={<Crown className="w-4 h-4" />}>
         <PlanCard theme={theme} />
         <div className={`border-t pt-3 ${isLight ? 'border-black/[0.06]' : 'border-white/[0.06]'}`}>
           <AnalyticsCard theme={theme} />
@@ -484,7 +512,7 @@ export const Settings: React.FC<SettingsProps> = ({
                     : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
-                {goal.replace(/_/g, ' ')}
+                {GOAL_LABELS[goal] ? pickText(GOAL_LABELS[goal].sr, GOAL_LABELS[goal].en) : goal.replace(/_/g, ' ')}
               </button>
             ))}
           </div>
@@ -502,14 +530,14 @@ export const Settings: React.FC<SettingsProps> = ({
                     : isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                 }`}
               >
-                {level}
+                {LEVEL_LABELS[level] ? pickText(LEVEL_LABELS[level].sr, LEVEL_LABELS[level].en) : level}
               </button>
             ))}
           </div>
         </div>
         <ToggleRow
           label={t('settings.publicLeaderboard')}
-          description="Show your profile on the leaderboard"
+          description={pickText('Prikaži svoj profil na rang listi', 'Show your profile on the leaderboard')}
           enabled={userProfile.leaderboardPublic}
           onToggle={() => { haptic.lightTap(); onProfileUpdate({ leaderboardPublic: !userProfile.leaderboardPublic }); }}
         />
@@ -566,38 +594,20 @@ export const Settings: React.FC<SettingsProps> = ({
         </div>
       </Section>
 
-      {/* Sync Status */}
+      {/* Cloud Sync */}
       <Section id="sync" title={t('settings.cloudSync')} icon={<Cloud className="w-4 h-4" />}>
-        <div className={`flex items-center gap-3 p-3 rounded-xl liquid-glass-subtle`}>
-          {currentUser?.isGuest ? (
-            <CloudOff className="w-5 h-5 text-[#c6a667]" />
-          ) : isOnline ? (
-            <Cloud className="w-5 h-5 text-emerald-500" />
-          ) : (
-            <CloudOff className="w-5 h-5 text-[#c6a667]" />
-          )}
-          <div>
-            <p className={`text-xs font-bold ${isLight ? 'text-stone-900' : 'text-white'}`}>
-              {currentUser?.isGuest ? t('settings.guestMode') : isOnline ? t('settings.connected') : t('settings.offlineMode')}
-            </p>
-            <p className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
-              {currentUser?.isGuest
-                ? t('settings.signInToSync')
-                : lastSyncTime ? `${t('settings.lastSync')} ${new Date(lastSyncTime).toLocaleString()}` : t('settings.notSyncedYet')
-              }
-            </p>
-          </div>
-        </div>
-        {!currentUser?.isGuest && (
-          <div className={`text-[10px] space-y-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
-            <p className="font-semibold">{t('settings.syncedData')}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {[t('settings.tasks'), t('settings.categories'), t('settings.fitnessEntries'), t('settings.profile'), t('settings.notifications2')].map(item => (
-                <span key={item} className={`px-2 py-0.5 rounded-full ${isLight ? 'bg-stone-100' : 'bg-white/5'}`}>{item}</span>
-              ))}
-            </div>
-          </div>
-        )}
+        <SyncStatus
+          theme={theme}
+          currentUser={currentUser}
+          tasks={tasks}
+          fitnessEntries={fitnessEntries}
+          categories={categories}
+          userProfile={userProfile}
+          canSync={canSyncToFirestore}
+          lastSyncTime={lastSyncTime}
+          isLight={isLight}
+          pendingQueueCount={pendingQueueCount}
+        />
       </Section>
 
       {/* Data Management */}
@@ -633,7 +643,7 @@ export const Settings: React.FC<SettingsProps> = ({
           isLight ? 'border-emerald-200 text-emerald-600 hover:bg-emerald-50' : 'border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/10'
         }`}>
           <Upload className="w-4 h-4" />
-          Import from JSON Backup
+          {pickText('Uvezi iz JSON backup-a', 'Import from JSON Backup')}
           <input
             type="file"
             accept=".json"
@@ -647,7 +657,7 @@ export const Settings: React.FC<SettingsProps> = ({
                     const data = JSON.parse(ev.target?.result as string);
                     onImportData(data);
                   } catch {
-                    alert('Invalid JSON file');
+                    alert(pickText('Nevažeći JSON fajl', 'Invalid JSON file'));
                   }
                 };
                 reader.readAsText(file);
@@ -679,7 +689,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 onClick={() => { haptic.mediumClick(); onClearData(); setShowClearConfirm(false); }}
                 className="flex-1 py-2 rounded-lg bg-red-500 text-white text-xs font-bold cursor-pointer"
               >
-                Yes, Clear
+                {pickText('Da, obriši', 'Yes, Clear')}
               </button>
               <button
                 onClick={() => setShowClearConfirm(false)}
@@ -727,10 +737,13 @@ export const Settings: React.FC<SettingsProps> = ({
 
       {/* Danger Zone - Delete Account */}
       {!currentUser?.isGuest && !(currentUser as AuthUser)?.isLocal && (
-        <Section id="danger" title="Danger Zone" icon={<AlertTriangle className="w-4 h-4" />}>
+        <Section id="danger" title={pickText('Opasna zona', 'Danger Zone')} icon={<AlertTriangle className="w-4 h-4" />}>
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-red-50/50 border-red-200/40' : 'bg-red-500/5 border-red-500/15'}`}>
-            <p className={`text-[11px] mb-3 ${isLight ? 'text-red-600' : 'text-red-400'}`}>
-              This will permanently delete your account and all associated data from our servers. This action cannot be undone.
+            <p className={`text-[11px] mb-3 leading-relaxed ${isLight ? 'text-red-600' : 'text-red-400'}`}>
+              {pickText(
+                'Ovo će trajno obrisati tvoj nalog i sve povezane podatke sa naših servera. Ova akcija se ne može poništiti.',
+                'This will permanently delete your account and all associated data from our servers. This action cannot be undone.',
+              )}
             </p>
             {!showDeleteConfirm ? (
               <button
@@ -738,19 +751,19 @@ export const Settings: React.FC<SettingsProps> = ({
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500 text-white text-xs font-bold cursor-pointer hover:bg-red-600"
               >
                 <Trash2 className="w-4 h-4" />
-                Delete Account & All Data
+                {pickText('Obriši nalog i sve podatke', 'Delete Account & All Data')}
               </button>
             ) : (
               <div>
                 <p className={`text-[11px] font-bold mb-2 ${isLight ? 'text-red-700' : 'text-red-300'}`}>
-                  Are you absolutely sure? This cannot be undone.
+                  {pickText('Da li si siguran? Ovo se ne može poništiti.', 'Are you absolutely sure? This cannot be undone.')}
                 </p>
                 <div className="flex gap-2">
                   <button
                     onClick={() => { haptic.mediumClick(); onDeleteAccount(); setShowDeleteConfirm(false); }}
                     className="flex-1 py-2 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer"
                   >
-                    Yes, Delete Forever
+                    {pickText('Da, obriši zauvek', 'Yes, Delete Forever')}
                   </button>
                   <button
                     onClick={() => setShowDeleteConfirm(false)}
@@ -758,7 +771,7 @@ export const Settings: React.FC<SettingsProps> = ({
                       isLight ? 'border-stone-200 text-stone-600' : 'border-white/10 text-white/60'
                     }`}
                   >
-                    Cancel
+                    {t('settings.cancel')}
                   </button>
                 </div>
               </div>

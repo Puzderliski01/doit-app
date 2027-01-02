@@ -5,7 +5,7 @@
  * sortiranje, bulk operacije, brzi unos, predlošci i statistika.
  * Svo stanje i akcije dolaze iz `useTasks` (App) — view samo renderuje.
  */
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import {
   BarChart3,
   Calendar,
@@ -22,7 +22,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import type { AuthUser, Category, FilterStatus, FitnessEntry, Group, Priority, RecurringType, Task } from '../../types';
 import type { User } from 'firebase/auth';
 import type { TaskGroup } from '../../utils/taskHelpers';
-import { t } from '../../i18n';
+import { pickText, t } from '../../i18n';
 import { haptic } from '../../utils/haptics';
 import { TaskCard } from '../../components/TaskCard';
 import { QuickAddBar } from '../../components/QuickAddBar';
@@ -194,6 +194,8 @@ export function TasksView({
     onOpenAuthModal,
   } = actions;
 
+  const [bulkPriorityOpen, setBulkPriorityOpen] = useState(false);
+
   // Kuća je grupa tipa 'house' — Groups tab je povezuje sa cloud kućom.
   const { s: houseState, houseId, createHouse, joinHouse, leaveHouse, completeShift, uncompleteShift } = useHouse();
   const openHouse = () => {
@@ -201,21 +203,77 @@ export function TasksView({
     setSubView('house');
   };
 
+  const completedCount = tasks.filter(task => task.completed).length;
+  const inputCls = isLight ? 'input-light' : 'input-dark';
+  const controlCls = `${inputCls} w-full min-w-0 min-h-10 py-2 px-3 text-xs font-semibold focus:outline-none cursor-pointer`;
+  const iconBtnCls = `shrink-0 min-h-9 min-w-9 px-2.5 py-1 rounded-lg text-[10px] font-semibold transition-all ${
+    isLight
+      ? 'bg-black/[0.04] text-stone-600 hover:bg-black/[0.07]'
+      : 'bg-white/[0.05] text-white/55 hover:bg-white/[0.08]'
+  }`;
+  const loadingFallback = (
+    <div className="flex items-center justify-center p-12">
+      <div className={`text-sm ${isLight ? 'text-stone-400' : 'text-white/40'}`}>{t('common.loading')}</div>
+    </div>
+  );
+
+  const dateGroupLabel = (group: TaskGroup): string => {
+    switch (group.id) {
+      case 'overdue':
+        return pickText('Prekoračeno', 'Overdue');
+      case 'today':
+        return pickText('Danas', 'Today');
+      case 'upcoming':
+        return pickText('Predstojeće', 'Upcoming');
+      case 'no-deadline':
+        return pickText('Bez roka', 'No Deadline');
+      case 'completed':
+        return pickText('Završeno', 'Completed');
+      default:
+        return group.label;
+    }
+  };
+
+  const renderTaskCard = (task: Task) => (
+    <TaskCard
+      key={task.id}
+      task={task}
+      category={categoriesMap.get(task.categoryId)}
+      theme={theme}
+      onToggleComplete={onToggleComplete}
+      onEdit={onEditTask}
+      onDelete={onDeleteTask}
+      onDuplicate={onDuplicateTask}
+      onChangePriority={onChangePriority}
+      onToggleSubtask={onToggleSubtask}
+      onTriggerEmailReminder={onTriggerEmailReminder}
+      onAIBreakdown={onAIBreakdown}
+      onToggleImportant={onToggleImportant}
+      isSelected={selectedTasks.has(task.id)}
+      onSelectToggle={onSelectTask}
+      bulkMode={bulkMode}
+    />
+  );
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Sub-view Toggle */}
       <div className="tab-group">
         {[
           { id: 'list' as const, label: t('tasks.taskList'), icon: <CheckSquare className="w-3.5 h-3.5" /> },
-          { id: 'kanban' as const, label: 'Board', icon: <LayoutGrid className="w-3.5 h-3.5" /> },
-          { id: 'calendar' as const, label: 'Calendar', icon: <Calendar className="w-3.5 h-3.5" /> },
+          { id: 'kanban' as const, label: pickText('Tabla', 'Board'), icon: <LayoutGrid className="w-3.5 h-3.5" /> },
+          { id: 'calendar' as const, label: pickText('Kalendar', 'Calendar'), icon: <Calendar className="w-3.5 h-3.5" /> },
           { id: 'matrix' as const, label: t('tasks.priorityMatrix'), icon: <LayoutGrid className="w-3.5 h-3.5" /> },
           { id: 'groups' as const, label: t('nav.groups'), icon: <Users className="w-3.5 h-3.5" /> },
-          { id: 'house' as const, label: 'Kuća', icon: <Home className="w-3.5 h-3.5" /> },
+          { id: 'house' as const, label: pickText('Kuća', 'House'), icon: <Home className="w-3.5 h-3.5" /> },
         ].map(tab => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => { haptic.lightTap(); setSubView(tab.id); }}
+            aria-label={tab.label}
+            title={tab.label}
+            aria-current={subView === tab.id ? 'page' : undefined}
             className={`tab-item ${subView === tab.id ? 'active' : ''}`}
           >
             {tab.icon}
@@ -224,24 +282,28 @@ export function TasksView({
         ))}
         {/* Stats & Templates buttons */}
         <button
+          type="button"
           onClick={() => { haptic.lightTap(); setIsStatsOpen(!isStatsOpen); }}
-          className={`p-2 rounded-lg transition-all ${
+          aria-label={pickText('Statistika zadataka', 'Task Statistics')}
+          title={pickText('Statistika zadataka', 'Task Statistics')}
+          className={`min-h-9 min-w-9 flex items-center justify-center rounded-lg transition-all ${
             isStatsOpen
-              ? 'bg-[#c6a667]/12 text-[#c6a667]'
-              : isLight ? 'text-gray-400 hover:text-gray-600' : 'text-white/25 hover:text-white/50'
+              ? 'bg-[#c6a667]/15 text-[#c6a667]'
+              : isLight ? 'text-stone-400 hover:text-stone-700' : 'text-white/40 hover:text-white/70'
           }`}
-          title="Task Statistics"
         >
           <BarChart3 className="w-3.5 h-3.5" />
         </button>
         <button
+          type="button"
           onClick={() => { haptic.lightTap(); setIsTemplatesOpen(!isTemplatesOpen); }}
-          className={`p-2 rounded-lg transition-all ${
+          aria-label={pickText('Šabloni zadataka', 'Task Templates')}
+          title={pickText('Šabloni zadataka', 'Task Templates')}
+          className={`min-h-9 min-w-9 flex items-center justify-center rounded-lg transition-all ${
             isTemplatesOpen
-              ? 'bg-[#c6a667]/12 text-[#c6a667]'
-              : isLight ? 'text-gray-400 hover:text-gray-600' : 'text-white/25 hover:text-white/50'
+              ? 'bg-[#c6a667]/15 text-[#c6a667]'
+              : isLight ? 'text-stone-400 hover:text-stone-700' : 'text-white/40 hover:text-white/70'
           }`}
-          title="Task Templates"
         >
           <Sparkles className="w-3.5 h-3.5" />
         </button>
@@ -258,93 +320,86 @@ export function TasksView({
             onOpenFullModal={onNewTask}
           />
 
-          {/* Hero Stats */}
-          <div className={`flex gap-2 overflow-x-auto pb-1 ${isLight ? 'bg-black/[0.015]' : 'bg-white/[0.02]'} rounded-xl px-2 py-1`}>
-            {[
-              { value: tasks.length, label: 'Total' },
-              { value: pendingCount, label: 'Pending' },
-              { value: todayCount, label: 'Today' },
-              { value: overdueCount, label: 'Overdue' },
-              { value: tasks.filter(t => t.completed).length, label: 'Done' },
-            ].map((stat) => (
-              <div key={stat.label} className="hero-stat shrink-0">
-                <span className={`hero-stat-value ${stat.label === 'Overdue' && stat.value > 0 ? 'text-[#c24b3e]' : isLight ? 'text-gray-900' : 'text-white'}`}>{stat.value}</span>
-                <span className={`hero-stat-label ${isLight ? 'text-gray-500' : 'text-white/40'}`}>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Search & Filter Row */}
-          <div className="space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <div className="relative flex-1 max-w-md">
-                <Search className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? 'text-gray-400' : 'text-white/40'}`} />
-                <input
-                  id="main-search-input"
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t('tasks.searchPlaceholder')}
-                  className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium focus:outline-none transition-all ${isLight ? 'input-light' : 'input-dark'}`}
-                />
-              </div>
-              <div className="flex items-center gap-2">
-                {/* Sort Order Toggle */}
-                <button
-                  onClick={() => { haptic.lightTap(); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}
-                  className={`p-2 rounded-xl transition-all ${isLight ? 'input-light hover:bg-gray-100' : 'input-dark hover:bg-white/[0.06]'}`}
-                  title={sortOrder === 'asc' ? 'Ascending' : 'Descending'}
-                >
-                  {sortOrder === 'asc' ? '↑' : '↓'}
-                </button>
-                <select
-                  value={sortBy}
-                  onChange={(e) => { haptic.lightTap(); setSortBy(e.target.value as 'dueDate' | 'priority' | 'createdAt' | 'title'); }}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none cursor-pointer ${isLight ? 'input-light' : 'input-dark'}`}
-                >
-                  <option value="dueDate">{t('tasks.deadline')}</option>
-                  <option value="priority">{t('tasks.priority')}</option>
-                  <option value="createdAt">{t('tasks.created')}</option>
-                  <option value="title">Title</option>
-                </select>
-                <select
-                  value={priorityFilter}
-                  onChange={(e) => { haptic.lightTap(); setPriorityFilter(e.target.value as Priority | 'all'); }}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none cursor-pointer ${isLight ? 'input-light' : 'input-dark'}`}
-                >
-                  <option value="all">All</option>
-                  <option value="urgent">Urgent</option>
-                  <option value="high">High</option>
-                  <option value="medium">Medium</option>
-                  <option value="low">Low</option>
-                </select>
-                {/* Category Filter */}
-                <select
-                  value={categoryFilter}
-                  onChange={(e) => { haptic.lightTap(); setCategoryFilter(e.target.value); }}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none cursor-pointer ${isLight ? 'input-light' : 'input-dark'}`}
-                >
-                  <option value="all">All Cats</option>
-                  {categories.map(c => (
-                    <option key={c.id} value={c.id}>{c.name}</option>
-                  ))}
-                </select>
-              </div>
+          {/* Search, Sort & Filters */}
+          <div className="space-y-2.5">
+            {/* Full-width Search */}
+            <div className="relative w-full">
+              <Search className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${isLight ? 'text-stone-400' : 'text-white/40'}`} />
+              <input
+                id="main-search-input"
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t('tasks.searchPlaceholder')}
+                aria-label={t('tasks.searchPlaceholder')}
+                className={`${inputCls} w-full min-h-11 pl-10 pr-4 text-xs sm:text-sm font-medium`}
+              />
             </div>
 
-            {/* Filter Chips + Group By + Bulk Mode */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            {/* Sort & Filter Controls — 2 col mobile, 4 col desktop */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button
+                type="button"
+                onClick={() => { haptic.lightTap(); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}
+                title={sortOrder === 'asc' ? pickText('Rastuće', 'Ascending') : pickText('Opadajuće', 'Descending')}
+                aria-label={sortOrder === 'asc' ? pickText('Rastuće', 'Ascending') : pickText('Opadajuće', 'Descending')}
+                className={`${controlCls} flex items-center justify-center gap-1.5`}
+              >
+                <span aria-hidden="true">{sortOrder === 'asc' ? '↑' : '↓'}</span>
+                <span className="truncate">
+                  {sortOrder === 'asc' ? pickText('Rastuće', 'Ascending') : pickText('Opadajuće', 'Descending')}
+                </span>
+              </button>
+              <select
+                value={sortBy}
+                onChange={(e) => { haptic.lightTap(); setSortBy(e.target.value as 'dueDate' | 'priority' | 'createdAt' | 'title'); }}
+                aria-label={pickText('Sortiraj po', 'Sort by')}
+                className={controlCls}
+              >
+                <option value="dueDate">{t('tasks.deadline')}</option>
+                <option value="priority">{t('tasks.priority')}</option>
+                <option value="createdAt">{t('tasks.created')}</option>
+                <option value="title">{t('tasks.alphabetical')}</option>
+              </select>
+              <select
+                value={priorityFilter}
+                onChange={(e) => { haptic.lightTap(); setPriorityFilter(e.target.value as Priority | 'all'); }}
+                aria-label={pickText('Prioritet', 'Priority')}
+                className={controlCls}
+              >
+                <option value="all">{t('tasks.allPriorities')}</option>
+                <option value="urgent">{t('tasks.urgent')}</option>
+                <option value="high">{t('tasks.high')}</option>
+                <option value="medium">{t('tasks.medium')}</option>
+                <option value="low">{t('tasks.low')}</option>
+              </select>
+              <select
+                value={categoryFilter}
+                onChange={(e) => { haptic.lightTap(); setCategoryFilter(e.target.value); }}
+                aria-label={pickText('Kategorija', 'Category')}
+                className={controlCls}
+              >
+                <option value="all">{t('tasks.allDomains')}</option>
+                {categories.map(c => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Horizontal scrollable filter chips & tools */}
+            <div className="-mx-1 px-1 flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
               {[
                 { id: 'all', label: t('tasks.allTasks'), count: tasks.length },
                 { id: 'pending', label: t('tasks.pending'), count: pendingCount },
                 { id: 'today', label: t('tasks.dueToday'), count: todayCount },
                 { id: 'overdue', label: t('home.overdue'), count: overdueCount },
-                { id: 'completed', label: t('tasks.done'), count: tasks.filter(task => task.completed).length }
+                { id: 'completed', label: t('tasks.done'), count: completedCount }
               ].map((item) => (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => { haptic.lightTap(); setStatusFilter(item.id as FilterStatus); }}
-                  className={`chip ${isLight ? 'chip-light' : 'chip-dark'} ${statusFilter === item.id ? 'active' : ''}`}
+                  className={`chip shrink-0 whitespace-nowrap min-h-8 ${isLight ? 'chip-light' : 'chip-dark'} ${statusFilter === item.id ? 'active' : ''}`}
                 >
                   {item.label}
                   <span className={`text-[10px] ${statusFilter === item.id ? 'opacity-70' : 'opacity-50'}`}>{item.count}</span>
@@ -353,60 +408,68 @@ export function TasksView({
 
               {onToggleHouseTasks && (
                 <button
+                  type="button"
                   onClick={() => { haptic.lightTap(); onToggleHouseTasks(); }}
-                  title={showHouseTasks ? 'Sakrij kućne smene iz liste' : 'Prikaži kućne smene u listi'}
-                  className={`chip ${isLight ? 'chip-light' : 'chip-dark'} ${showHouseTasks ? 'active' : 'opacity-60'}`}
+                  title={showHouseTasks ? pickText('Sakrij kućne smene iz liste', 'Hide house shifts from list') : pickText('Prikaži kućne smene u listi', 'Show house shifts in list')}
+                  className={`chip shrink-0 whitespace-nowrap min-h-8 ${isLight ? 'chip-light' : 'chip-dark'} ${showHouseTasks ? 'active' : 'opacity-60'}`}
                 >
                   <Home className="w-3 h-3" />
-                  Kućne
+                  {pickText('Kućne', 'House')}
                   <span className={`text-[10px] ${showHouseTasks ? 'opacity-70' : 'opacity-50'}`}>{houseTaskCount}</span>
                 </button>
               )}
 
-              <div className="w-px h-4 bg-gray-200 dark:bg-white/10 mx-1" />
+              <div className={`w-px h-4 shrink-0 mx-0.5 ${isLight ? 'bg-black/[0.08]' : 'bg-white/10'}`} />
 
               {/* Group By */}
               <select
                 value={groupBy}
-                onChange={(e) => { haptic.lightTap(); setGroupBy(e.target.value as any); }}
-                className={`px-2 py-1 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer ${isLight ? 'bg-gray-100 text-gray-500' : 'bg-white/5 text-white/40'}`}
+                onChange={(e) => { haptic.lightTap(); setGroupBy(e.target.value as TaskFilters['groupBy']); }}
+                aria-label={pickText('Grupisanje', 'Grouping')}
+                className={`${inputCls} shrink-0 min-h-8 py-1 pl-2 pr-1 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer`}
               >
-                <option value="date">Group: Date</option>
-                <option value="priority">Group: Priority</option>
-                <option value="category">Group: Category</option>
-                <option value="none">No Groups</option>
+                <option value="date">{pickText('Grupiši: Datum', 'Group: Date')}</option>
+                <option value="priority">{pickText('Grupiši: Prioritet', 'Group: Priority')}</option>
+                <option value="category">{pickText('Grupiši: Kategorija', 'Group: Category')}</option>
+                <option value="none">{pickText('Bez grupa', 'No Groups')}</option>
               </select>
 
               {/* Bulk Mode Toggle */}
               <button
+                type="button"
                 onClick={() => { haptic.lightTap(); onToggleBulkMode(); }}
-                className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
+                className={`shrink-0 whitespace-nowrap min-h-8 px-2.5 py-1 rounded-lg text-[10px] font-semibold transition-all ${
                   bulkMode
-                    ? 'bg-[#c6a667]/15 text-[#c6a667]'
-                    : isLight ? 'bg-gray-100 text-gray-500 hover:bg-gray-200' : 'bg-white/5 text-white/40 hover:bg-white/10'
+                    ? 'bg-[#c6a667]/15 text-[#7a6233]'
+                    : isLight ? 'bg-black/[0.04] text-stone-600 hover:bg-black/[0.07]' : 'bg-white/[0.05] text-white/55 hover:bg-white/[0.08]'
                 }`}
               >
-                {bulkMode ? `✓ ${selectedTasks.size} selected` : 'Select'}
+                {bulkMode ? `✓ ${selectedTasks.size} ${pickText('izabrano', 'selected')}` : pickText('Izaberi', 'Select')}
               </button>
 
               {/* Keyboard Shortcuts */}
               <button
+                type="button"
                 onClick={() => { haptic.lightTap(); setShowShortcuts(!showShortcuts); }}
-                className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
-                  isLight ? 'bg-gray-100 text-gray-500 hover:bg-gray-200' : 'bg-white/5 text-white/40 hover:bg-white/10'
+                aria-label={pickText('Prečice na tastaturi', 'Keyboard shortcuts')}
+                title={pickText('Prečice na tastaturi', 'Keyboard shortcuts')}
+                className={`shrink-0 min-h-8 min-w-8 px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
+                  showShortcuts
+                    ? 'bg-[#c6a667]/15 text-[#7a6233]'
+                    : isLight ? 'bg-black/[0.04] text-stone-600 hover:bg-black/[0.07]' : 'bg-white/[0.05] text-white/55 hover:bg-white/[0.08]'
                 }`}
-                title="Keyboard shortcuts"
               >
                 ⌨️
               </button>
 
-              {tasks.filter(t => t.completed).length > 0 && (
+              {completedCount > 0 && (
                 <button
+                  type="button"
                   onClick={onClearCompleted}
-                  className={`ml-auto chip ${isLight ? 'text-[#a83a2e] hover:bg-[#c24b3e]/5' : 'text-[#c24b3e] hover:bg-[#c24b3e]/10'}`}
+                  className={`shrink-0 whitespace-nowrap min-h-8 ml-auto chip ${isLight ? 'text-[#a83a2e] hover:bg-[#c24b3e]/5' : 'text-[#c24b3e] hover:bg-[#c24b3e]/10'}`}
                 >
                   <Trash2 className="w-3 h-3" />
-                  Clear Done ({tasks.filter(t => t.completed).length})
+                  {pickText(`Počisti završene (${completedCount})`, `Clear Done (${completedCount})`)}
                 </button>
               )}
             </div>
@@ -419,24 +482,26 @@ export function TasksView({
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className={`overflow-hidden rounded-2xl ${isLight ? 'bg-white shadow-sm' : 'bg-white/[0.04]'}`}
+                className={`overflow-hidden rounded-2xl border ${isLight ? 'bg-white border-black/[0.05]' : 'bg-white/[0.03] border-white/[0.06]'}`}
               >
                 <div className="p-4">
-                  <h4 className={`text-xs font-bold mb-3 ${isLight ? 'text-gray-700' : 'text-white/70'}`}>Keyboard Shortcuts</h4>
+                  <h4 className={`text-xs font-bold mb-3 ${isLight ? 'text-stone-700' : 'text-white/75'}`}>
+                    {pickText('Prečice na tastaturi', 'Keyboard Shortcuts')}
+                  </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
-                      { key: 'N', action: 'New task' },
-                      { key: '/', action: 'Search' },
-                      { key: 'B', action: 'Bulk mode' },
-                      { key: 'Esc', action: 'Close' },
-                      { key: '1-5', action: 'Switch view' },
-                      { key: 'D', action: 'Toggle sort' },
+                      { key: 'N', action: pickText('Novi zadatak', 'New task') },
+                      { key: '/', action: pickText('Pretraga', 'Search') },
+                      { key: 'B', action: pickText('Grupni režim', 'Bulk mode') },
+                      { key: 'Esc', action: pickText('Zatvori', 'Close') },
+                      { key: '1-5', action: pickText('Promeni prikaz', 'Switch view') },
+                      { key: 'D', action: pickText('Promeni sortiranje', 'Toggle sort') },
                     ].map(s => (
                       <div key={s.key} className="flex items-center gap-2">
-                        <kbd className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${isLight ? 'bg-gray-100 text-gray-600' : 'bg-white/10 text-white/60'}`}>
+                        <kbd className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${isLight ? 'bg-black/[0.05] text-stone-600' : 'bg-white/10 text-white/60'}`}>
                           {s.key}
                         </kbd>
-                        <span className={`text-[10px] ${isLight ? 'text-gray-500' : 'text-white/40'}`}>{s.action}</span>
+                        <span className={`text-[10px] ${isLight ? 'text-stone-500' : 'text-white/45'}`}>{s.action}</span>
                       </div>
                     ))}
                   </div>
@@ -445,65 +510,100 @@ export function TasksView({
             )}
           </AnimatePresence>
 
-          {/* Bulk Operations Toolbar */}
+          {/* Bulk Operations Toolbar — iznad mobilne navigacije */}
           <AnimatePresence>
             {bulkMode && selectedTasks.size > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
-                className={`fixed bottom-24 left-1/2 -translate-x-1/2 z-[55] flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg ${
-                  isLight ? 'bg-white border border-black/[0.06]' : 'bg-[#191817] border border-white/10'
+                className={`fixed bottom-[calc(6.25rem+var(--safe-bottom,0px)+0.5rem)] left-1/2 -translate-x-1/2 z-[55] max-w-[calc(100vw-1.5rem)] overflow-x-auto scrollbar-none flex items-center gap-1.5 px-3 py-2 rounded-xl shadow-lg border ${
+                  isLight ? 'bg-white border-black/[0.08]' : 'bg-[#191817] border-white/10'
                 }`}
               >
-                <span className={`text-xs font-medium mr-2 ${isLight ? 'text-gray-700' : 'text-white/70'}`}>
-                  {selectedTasks.size} selected
+                <span className={`text-xs font-medium mr-1 whitespace-nowrap ${isLight ? 'text-stone-700' : 'text-white/75'}`}>
+                  {selectedTasks.size} {pickText('izabrano', 'selected')}
                 </span>
-                <button onClick={onSelectAll} className={`px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-black/[0.04] text-gray-600' : 'bg-white/10 text-white/60'}`}>
-                  {selectedTasks.size === filteredTasks.length ? 'Deselect All' : 'Select All'}
+                <button
+                  type="button"
+                  onClick={onSelectAll}
+                  className={`shrink-0 whitespace-nowrap min-h-8 px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-black/[0.04] text-stone-600' : 'bg-white/10 text-white/60'}`}
+                >
+                  {selectedTasks.size === filteredTasks.length ? pickText('Poništi izbor', 'Deselect All') : pickText('Izaberi sve', 'Select All')}
                 </button>
-                <button onClick={onBulkComplete} className={`px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-[#c6a667]/12 text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'}`}>
-                  ✓ Complete
+                <button
+                  type="button"
+                  onClick={onBulkComplete}
+                  className={`shrink-0 whitespace-nowrap min-h-8 px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-[#c6a667]/15 text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'}`}
+                >
+                  ✓ {pickText('Završi', 'Complete')}
                 </button>
-                <div className="relative group">
-                  <button className={`px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-black/[0.04] text-gray-600' : 'bg-white/10 text-white/60'}`}>
-                    Priority ▾
+                <div className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setBulkPriorityOpen(v => !v)}
+                    aria-expanded={bulkPriorityOpen}
+                    className={`whitespace-nowrap min-h-8 px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-black/[0.04] text-stone-600' : 'bg-white/10 text-white/60'}`}
+                  >
+                    {pickText('Prioritet', 'Priority')} ▾
                   </button>
-                  <div className="absolute bottom-full left-0 mb-1 hidden group-hover:block">
-                    <div className={`p-1 rounded-lg shadow-lg ${isLight ? 'bg-white border border-black/[0.08]' : 'bg-[#191817] border border-white/10'}`}>
+                  {bulkPriorityOpen && (
+                    <div className={`absolute bottom-full left-0 mb-1 p-1 rounded-lg shadow-lg border z-10 ${
+                      isLight ? 'bg-white border-black/[0.08]' : 'bg-[#191817] border-white/10'
+                    }`}>
                       {(['urgent', 'high', 'medium', 'low'] as Priority[]).map(p => (
-                        <button key={p} onClick={() => onBulkChangePriority(p)} className={`block w-full text-left px-3 py-1.5 rounded text-[10px] font-semibold uppercase ${isLight ? 'hover:bg-gray-100' : 'hover:bg-white/5'}`}>
-                          {p}
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => { onBulkChangePriority(p); setBulkPriorityOpen(false); }}
+                          className={`block w-full text-left px-3 py-1.5 rounded text-[10px] font-semibold whitespace-nowrap ${
+                            isLight ? 'text-stone-700 hover:bg-black/[0.04]' : 'text-white/70 hover:bg-white/5'
+                          }`}
+                        >
+                          {t(p === 'urgent' ? 'tasks.urgent' : p === 'high' ? 'tasks.high' : p === 'medium' ? 'tasks.medium' : 'tasks.low')}
                         </button>
                       ))}
                     </div>
-                  </div>
+                  )}
                 </div>
-                <button onClick={onBulkDelete} className={`px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-[#c24b3e]/8 text-[#a83a2e]' : 'bg-[#c24b3e]/10 text-[#c24b3e]'}`}>
-                  Delete
+                <button
+                  type="button"
+                  onClick={onBulkDelete}
+                  className={`shrink-0 whitespace-nowrap min-h-8 px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-[#c24b3e]/8 text-[#a83a2e]' : 'bg-[#c24b3e]/10 text-[#c24b3e]'}`}
+                >
+                  {pickText('Obriši', 'Delete')}
                 </button>
-                <button onClick={onToggleBulkMode} className={`px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-black/[0.04] text-gray-600' : 'bg-white/10 text-white/60'}`}>
-                  Cancel
+                <button
+                  type="button"
+                  onClick={() => { setBulkPriorityOpen(false); onToggleBulkMode(); }}
+                  className={`shrink-0 whitespace-nowrap min-h-8 px-2 py-1 rounded-lg text-[10px] font-medium ${isLight ? 'bg-black/[0.04] text-stone-600' : 'bg-white/10 text-white/60'}`}
+                >
+                  {pickText('Otkaži', 'Cancel')}
                 </button>
               </motion.div>
             )}
           </AnimatePresence>
 
           {/* Grouped Task List */}
-          <div className="space-y-5 stagger-children">
+          <div className="space-y-4 stagger-children">
             {filteredTasks.length === 0 ? (
-              <div className={`p-12 text-center rounded-2xl ${isLight ? 'bg-gray-50' : 'bg-white/[0.02]'}`}>
-                <Inbox className={`w-16 h-16 mx-auto mb-4 ${isLight ? 'text-gray-200' : 'text-white/10'}`} />
-                <p className={`text-base font-bold mb-1 ${isLight ? 'text-gray-700' : 'text-white/60'}`}>No tasks found</p>
-                <p className={`text-xs mb-4 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
-                  {searchQuery ? 'Try a different search term' : 'Create your first task to get started'}
+              <div className={`p-10 text-center rounded-2xl border ${isLight ? 'bg-white border-black/[0.05]' : 'bg-white/[0.02] border-white/[0.06]'}`}>
+                <Inbox className={`w-12 h-12 mx-auto mb-3 ${isLight ? 'text-stone-300' : 'text-white/15'}`} />
+                <p className={`text-base font-medium mb-1 ${isLight ? 'text-stone-800' : 'text-white/70'}`}>
+                  {t('tasks.noTasks')}
+                </p>
+                <p className={`text-xs mb-4 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+                  {searchQuery
+                    ? pickText('Pokušaj drugi pojam za pretragu.', 'Try a different search term.')
+                    : pickText('Napravi prvi zadatak da počneš.', 'Create your first task to get started.')}
                 </p>
                 {!searchQuery && (
                   <button
+                    type="button"
                     onClick={onNewTask}
                     className="px-5 py-2.5 rounded-full bg-[#c6a667] text-[#14120e] font-semibold text-xs hover:bg-[#d0b078] active:scale-95 transition-all"
                   >
-                    Create Task
+                    {pickText('Napravi zadatak', 'Create Task')}
                   </button>
                 )}
               </div>
@@ -514,26 +614,7 @@ export function TasksView({
                   return (
                     <div className="space-y-2">
                       <AnimatePresence mode="popLayout">
-                        {filteredTasks.map((task) => (
-                          <TaskCard
-                            key={task.id}
-                            task={task}
-                            category={categoriesMap.get(task.categoryId)}
-                            theme={theme}
-                            onToggleComplete={onToggleComplete}
-                            onEdit={onEditTask}
-                            onDelete={onDeleteTask}
-                            onDuplicate={onDuplicateTask}
-                            onChangePriority={onChangePriority}
-                            onToggleSubtask={onToggleSubtask}
-                            onTriggerEmailReminder={onTriggerEmailReminder}
-                            onAIBreakdown={onAIBreakdown}
-                            onToggleImportant={onToggleImportant}
-                            isSelected={selectedTasks.has(task.id)}
-                            onSelectToggle={onSelectTask}
-                            bulkMode={bulkMode}
-                          />
-                        ))}
+                        {filteredTasks.map(renderTaskCard)}
                       </AnimatePresence>
                     </div>
                   );
@@ -542,46 +623,27 @@ export function TasksView({
                 // Group by priority
                 if (groupBy === 'priority') {
                   const priorityGroups = [
-                    { id: 'urgent', label: 'Urgent', color: 'red', tasks: filteredTasks.filter(t => t.priority === 'urgent') },
-                    { id: 'high', label: 'High', color: 'amber', tasks: filteredTasks.filter(t => t.priority === 'high') },
-                    { id: 'medium', label: 'Medium', color: 'blue', tasks: filteredTasks.filter(t => t.priority === 'medium') },
-                    { id: 'low', label: 'Low', color: 'green', tasks: filteredTasks.filter(t => t.priority === 'low') },
+                    { id: 'urgent', label: t('tasks.urgent'), color: 'red', tasks: filteredTasks.filter(t => t.priority === 'urgent') },
+                    { id: 'high', label: t('tasks.high'), color: 'amber', tasks: filteredTasks.filter(t => t.priority === 'high') },
+                    { id: 'medium', label: t('tasks.medium'), color: 'blue', tasks: filteredTasks.filter(t => t.priority === 'medium') },
+                    { id: 'low', label: t('tasks.low'), color: 'green', tasks: filteredTasks.filter(t => t.priority === 'low') },
                   ].filter(g => g.tasks.length > 0);
 
                   return priorityGroups.map(group => (
                     <div key={group.id} className="space-y-2">
                       <div className="task-section-header">
-                        <span className={`task-section-dot`} style={{
+                        <span className="task-section-dot" style={{
                           backgroundColor: group.color === 'red' ? '#c24b3e'
                             : group.color === 'amber' ? '#c6a667'
                             : group.color === 'blue' ? '#6e8ca0'
                             : '#7f9c78'
                         }} />
-                        <span className={isLight ? 'text-gray-600' : 'text-white/50'}>{group.label}</span>
-                        <span className={`task-section-count ${isLight ? 'text-gray-400' : 'text-white/30'}`}>{group.tasks.length}</span>
+                        <span className={isLight ? 'text-stone-600' : 'text-white/55'}>{group.label}</span>
+                        <span className={`task-section-count ${isLight ? 'text-stone-400' : 'text-white/35'}`}>{group.tasks.length}</span>
                       </div>
                       <div className="space-y-2">
                         <AnimatePresence mode="popLayout">
-                          {group.tasks.map((task) => (
-                            <TaskCard
-                              key={task.id}
-                              task={task}
-                              category={categoriesMap.get(task.categoryId)}
-                              theme={theme}
-                              onToggleComplete={onToggleComplete}
-                              onEdit={onEditTask}
-                              onDelete={onDeleteTask}
-                              onDuplicate={onDuplicateTask}
-                              onChangePriority={onChangePriority}
-                              onToggleSubtask={onToggleSubtask}
-                              onTriggerEmailReminder={onTriggerEmailReminder}
-                              onAIBreakdown={onAIBreakdown}
-                              onToggleImportant={onToggleImportant}
-                              isSelected={selectedTasks.has(task.id)}
-                              onSelectToggle={onSelectTask}
-                              bulkMode={bulkMode}
-                            />
-                          ))}
+                          {group.tasks.map(renderTaskCard)}
                         </AnimatePresence>
                       </div>
                     </div>
@@ -594,79 +656,43 @@ export function TasksView({
                     .map(c => ({ id: c.id, label: c.name, color: c.color, tasks: filteredTasks.filter(t => t.categoryId === c.id) }))
                     .filter(g => g.tasks.length > 0);
                   const ungrouped = filteredTasks.filter(t => !categories.find(c => c.id === t.categoryId));
-                  if (ungrouped.length > 0) catGroups.push({ id: 'none', label: 'Uncategorized', color: '#9ca3af', tasks: ungrouped });
+                  if (ungrouped.length > 0) {
+                    catGroups.push({ id: 'none', label: pickText('Bez kategorije', 'Uncategorized'), color: '#9ca3af', tasks: ungrouped });
+                  }
 
                   return catGroups.map(group => (
                     <div key={group.id} className="space-y-2">
                       <div className="task-section-header">
                         <span className="task-section-dot" style={{ backgroundColor: group.color }} />
-                        <span className={isLight ? 'text-gray-600' : 'text-white/50'}>{group.label}</span>
-                        <span className={`task-section-count ${isLight ? 'text-gray-400' : 'text-white/30'}`}>{group.tasks.length}</span>
+                        <span className={isLight ? 'text-stone-600' : 'text-white/55'}>{group.label}</span>
+                        <span className={`task-section-count ${isLight ? 'text-stone-400' : 'text-white/35'}`}>{group.tasks.length}</span>
                       </div>
                       <div className="space-y-2">
                         <AnimatePresence mode="popLayout">
-                          {group.tasks.map((task) => (
-                            <TaskCard
-                              key={task.id}
-                              task={task}
-                              category={categoriesMap.get(task.categoryId)}
-                              theme={theme}
-                              onToggleComplete={onToggleComplete}
-                              onEdit={onEditTask}
-                              onDelete={onDeleteTask}
-                              onDuplicate={onDuplicateTask}
-                              onChangePriority={onChangePriority}
-                              onToggleSubtask={onToggleSubtask}
-                              onTriggerEmailReminder={onTriggerEmailReminder}
-                              onAIBreakdown={onAIBreakdown}
-                              onToggleImportant={onToggleImportant}
-                              isSelected={selectedTasks.has(task.id)}
-                              onSelectToggle={onSelectTask}
-                              bulkMode={bulkMode}
-                            />
-                          ))}
+                          {group.tasks.map(renderTaskCard)}
                         </AnimatePresence>
                       </div>
                     </div>
                   ));
                 }
 
-                // Default: group by date (existing)
+                // Default: group by date
                 return groupedTasks.map((group) => (
                   <div key={group.id} className="space-y-2">
                     <div className="task-section-header">
-                      <span className={`task-section-dot`} style={{
+                      <span className="task-section-dot" style={{
                         backgroundColor: group.color === 'red' ? '#c24b3e'
                           : group.color === 'amber' ? '#c6a667'
                           : group.color === 'blue' ? '#6e8ca0'
                           : group.color === 'green' ? '#7f9c78'
                           : '#6b675f'
                       }} />
-                      <span className={isLight ? 'text-gray-600' : 'text-white/50'}>{group.label}</span>
-                      <span className={`task-section-count ${isLight ? 'text-gray-400' : 'text-white/30'}`}>{group.tasks.length}</span>
+                      <span className={isLight ? 'text-stone-600' : 'text-white/55'}>{dateGroupLabel(group)}</span>
+                      <span className={`task-section-count ${isLight ? 'text-stone-400' : 'text-white/35'}`}>{group.tasks.length}</span>
                     </div>
                     <div className="space-y-2">
                       <AnimatePresence mode="popLayout">
-                        {group.tasks.map((task) => (
-                          <TaskCard
-                            key={task.id}
-                            task={task}
-                            category={categoriesMap.get(task.categoryId)}
-                            theme={theme}
-                            onToggleComplete={onToggleComplete}
-                            onEdit={onEditTask}
-                            onDelete={onDeleteTask}
-                            onDuplicate={onDuplicateTask}
-                            onChangePriority={onChangePriority}
-                            onToggleSubtask={onToggleSubtask}
-                            onTriggerEmailReminder={onTriggerEmailReminder}
-                            onAIBreakdown={onAIBreakdown}
-                            onToggleImportant={onToggleImportant}
-                            isSelected={selectedTasks.has(task.id)}
-                            onSelectToggle={onSelectTask}
-                            bulkMode={bulkMode}
-                          />
-                        ))}
+                        {group.tasks.map(renderTaskCard)}
                       </AnimatePresence>
                     </div>
                   </div>
@@ -679,7 +705,7 @@ export function TasksView({
 
       {/* Kanban View */}
       {subView === 'kanban' && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={loadingFallback}>
           <KanbanBoard
             tasks={tasks}
             categories={categories}
@@ -696,7 +722,7 @@ export function TasksView({
 
       {/* Calendar View */}
       {subView === 'calendar' && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={loadingFallback}>
           <FullCalendar
             tasks={tasks}
             categories={categories}
@@ -719,14 +745,14 @@ export function TasksView({
 
       {/* Stats Panel */}
       {isStatsOpen && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={loadingFallback}>
           <TaskStats tasks={tasks} theme={theme} />
         </Suspense>
       )}
 
       {/* Templates Panel */}
       {isTemplatesOpen && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={loadingFallback}>
           <TaskTemplates
             theme={theme}
             categories={categories}
@@ -738,7 +764,7 @@ export function TasksView({
 
       {/* Matrix View */}
       {subView === 'matrix' && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={loadingFallback}>
           <EisenhowerMatrix
             tasks={tasks}
             categories={categories}
@@ -753,7 +779,7 @@ export function TasksView({
 
       {/* Groups View */}
       {subView === 'groups' && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={loadingFallback}>
           {!currentUser || (currentUser as AuthUser).isGuest ? (
             <div className={`text-center py-16 rounded-2xl border ${theme === 'light' ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'}`}>
               <Users className={`w-16 h-16 mx-auto mb-4 ${theme === 'light' ? 'text-stone-300' : 'text-white/20'}`} />
@@ -792,7 +818,7 @@ export function TasksView({
 
       {/* House View — Kuća: zadaci po smeni, lista za kupovinu, troškovi, bodovi */}
       {subView === 'house' && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={loadingFallback}>
           <HouseView theme={theme} onNotify={onHouseNotify} onOpenGroups={() => setSubView('groups')} />
         </Suspense>
       )}

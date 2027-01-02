@@ -239,44 +239,46 @@ body.light .tab-item.active {
 }
 
 /* ===== INPUTS ===== */
-.input-dark {
-  background: var(--surface-2);
-  border: 1px solid rgba(245, 242, 236, 0.07);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 13px;
-  color: var(--text-primary);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  outline: none;
-}
+@layer components {
+  .input-dark {
+    background: var(--surface-2);
+    border: 1px solid rgba(245, 242, 236, 0.07);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+  }
 
-.input-dark:focus {
-  border-color: rgba(198, 166, 103, 0.45);
-  box-shadow: 0 0 0 3px rgba(198, 166, 103, 0.08);
-}
+  .input-dark:focus {
+    border-color: rgba(198, 166, 103, 0.45);
+    box-shadow: 0 0 0 3px rgba(198, 166, 103, 0.08);
+  }
 
-.input-dark::placeholder {
-  color: rgba(245, 242, 236, 0.25);
-}
+  .input-dark::placeholder {
+    color: rgba(245, 242, 236, 0.25);
+  }
 
-.input-light {
-  background: #ffffff;
-  border: 1px solid rgba(26, 25, 23, 0.08);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 13px;
-  color: var(--text-primary-light);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  outline: none;
-}
+  .input-light {
+    background: #ffffff;
+    border: 1px solid rgba(26, 25, 23, 0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-primary-light);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+  }
 
-.input-light:focus {
-  border-color: rgba(150, 121, 63, 0.5);
-  box-shadow: 0 0 0 3px rgba(198, 166, 103, 0.1);
-}
+  .input-light:focus {
+    border-color: rgba(150, 121, 63, 0.5);
+    box-shadow: 0 0 0 3px rgba(198, 166, 103, 0.1);
+  }
 
-.input-light::placeholder {
-  color: rgba(26, 25, 23, 0.3);
+  .input-light::placeholder {
+    color: rgba(26, 25, 23, 0.3);
+  }
 }
 
 /* ===== BUTTONS ===== */
@@ -486,10 +488,8 @@ body.light .progress-ring-bg {
   padding-top: var(--safe-top);
 }
 
-@media (max-width: 1023px) {
-  .mobile-nav-spacer {
-    padding-bottom: calc(5rem + var(--safe-bottom, 0px));
-  }
+.mobile-nav-spacer {
+  padding-bottom: calc(6.25rem + var(--safe-bottom, 0px));
 }
 
 .scrollbar-none {
@@ -517,18 +517,20 @@ body.light .progress-ring-bg {
 }
 
 /* ===== MOBILE OPTIMIZATIONS ===== */
-@media (max-width: 1023px) {
-  html {
-    overflow-x: hidden;
-  }
+@layer base {
+  @media (max-width: 1023px) {
+    html {
+      overflow-x: hidden;
+    }
 
-  * {
-    -webkit-tap-highlight-color: transparent;
-    -webkit-overflow-scrolling: touch;
-  }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-overflow-scrolling: touch;
+    }
 
-  button, a, input, select, textarea {
-    min-height: var(--touch-min);
+    button, a, input, select, textarea {
+      min-height: var(--touch-min);
+    }
   }
 }
 

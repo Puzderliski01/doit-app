@@ -8,7 +8,7 @@
  * AppWorkspace/AppModals objektima (taskFilters, taskActions, notifications,
  * fitness, nutrition, settings).
  */
-import React from 'react';
+import React, { useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type {
   AuthUser,
@@ -28,7 +28,8 @@ import { useLayoutMode } from '../platform/useLayoutMode';
 import { AppWorkspace } from './AppWorkspace';
 import { AppModals } from '../modals/AppModals';
 import { AnimatePresence, motion } from 'motion/react';
-import { Sparkles, LogIn, Lock } from 'lucide-react';
+import { Sparkles, LogIn, Lock, X } from 'lucide-react';
+import { pickText } from '../../i18n';
 import type { useTaskFilters } from '../tasks/useTaskFilters';
 import type { useTasks } from '../tasks/useTasks';
 import type { useAppNotifications } from '../notifications/useAppNotifications';
@@ -168,10 +169,26 @@ export function AppShell({
   const { theme, isLight, toggleTheme } = settings;
   const { recurringBanner, setRecurringBanner } = taskFilters;
   const { appNotifications, activeToasts, isOnline, handleDismissToast, handleToastAction } = notifications;
+  const [guestBannerDismissed, setGuestBannerDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem('doit_guest_banner_dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const dismissGuestBanner = () => {
+    setGuestBannerDismissed(true);
+    try {
+      sessionStorage.setItem('doit_guest_banner_dismissed', '1');
+    } catch {
+      // ignore storage errors
+    }
+  };
+  const isGuestUser = !!(currentUser as AuthUser)?.isGuest;
 
   return (
-    <div className={`min-h-screen text-white transition-colors duration-200 relative overflow-x-hidden ${
-      theme === 'light' ? 'bg-[#faf9f6]' : 'bg-[#0b0a09]'
+    <div className={`min-h-screen transition-colors duration-200 relative overflow-x-hidden ${
+      theme === 'light' ? 'bg-[#faf9f6] text-[#1a1917]' : 'bg-[#0b0a09] text-[#f5f2ec]'
     }`}>
 
       {/* Offline Indicator */}
@@ -199,29 +216,47 @@ export function AppShell({
         />
       )}
 
-      {/* Guest User Workspace Notice Banner */}
-      {(currentUser as AuthUser)?.isGuest && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.025] border border-white/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className={`p-2 rounded-lg shrink-0 ${isLight ? 'bg-black/[0.04] text-gray-500' : 'bg-white/[0.05] text-white/50'}`}>
-                <Lock className="w-4 h-4" />
-              </div>
-              <div>
-                <p className={`text-xs font-semibold ${isLight ? 'text-gray-700' : 'text-white/70'}`}>
-                  Guest Mode Active • Local Storage Only (No Cloud Sync)
-                </p>
-                <p className={`text-[11px] mt-0.5 ${isLight ? 'text-gray-400' : 'text-white/35'}`}>
-                  You can create and manage tasks on this device. Sign in to automatically sync and access your tasks across all your phones, tablets, and computers.
-                </p>
-              </div>
+      {/* Guest User Workspace Notice Banner — kompaktan, lokalizovan, može da se zatvori */}
+      {isGuestUser && !guestBannerDismissed && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
+          <div className={`px-3 py-2 sm:px-4 rounded-xl border flex items-center gap-2.5 ${
+            isLight
+              ? 'bg-white border-black/[0.06] text-stone-700'
+              : 'bg-white/[0.03] border-white/[0.08] text-white/70'
+          }`}>
+            <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+              isLight ? 'bg-[#c6a667]/12 text-[#7a6233]' : 'bg-white/[0.05] text-[#c6a667]'
+            }`}>
+              <Lock className="w-3.5 h-3.5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p
+                className="text-[11px] sm:text-xs font-semibold truncate"
+                title={pickText('Gost režim · podaci se čuvaju samo na ovom uređaju', 'Guest mode · data is stored on this device only')}
+              >
+                {pickText('Gost režim · čuva se lokalno', 'Guest mode · saved locally')}
+              </p>
+              <p className={`text-[10px] mt-0.5 hidden sm:block ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+                {pickText('Prijavi se za automatsku sinhronizaciju na svim uređajima.', 'Sign in to sync automatically across all your devices.')}
+              </p>
             </div>
             <button
               onClick={() => setIsAuthModalOpen(true)}
-              className="w-full sm:w-auto px-4 py-2 rounded-lg border border-[#c6a667]/35 text-[#c6a667] hover:bg-[#c6a667]/10 font-medium text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer shrink-0"
+              className={`shrink-0 min-h-9 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#c6a667]/40 font-medium text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
+                isLight ? 'text-[#7a6233] hover:bg-[#c6a667]/10' : 'text-[#c6a667] hover:bg-[#c6a667]/10'
+              }`}
             >
               <LogIn className="w-3.5 h-3.5" />
-              <span>Sign In to Sync</span>
+              <span>{pickText('Prijavi se', 'Sign in')}</span>
+            </button>
+            <button
+              onClick={dismissGuestBanner}
+              aria-label={pickText('Zatvori obaveštenje', 'Dismiss notice')}
+              className={`shrink-0 min-h-9 w-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                isLight ? 'text-stone-400 hover:text-stone-600 hover:bg-black/[0.03]' : 'text-white/35 hover:text-white/60 hover:bg-white/[0.05]'
+              }`}
+            >
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -234,18 +269,25 @@ export function AppShell({
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4"
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3"
           >
-            <div className="p-3.5 rounded-2xl bg-[#c6a667]/[0.07] border border-[#c6a667]/20 text-[#c6a667] text-xs font-medium flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
+            <div className={`p-3 rounded-xl border text-xs font-medium flex items-center justify-between gap-3 ${
+              isLight
+                ? 'bg-[#c6a667]/[0.08] border-[#c6a667]/25 text-[#7a6233]'
+                : 'bg-[#c6a667]/[0.07] border-[#c6a667]/20 text-[#c6a667]'
+            }`}>
+              <div className="flex items-center gap-2.5 min-w-0">
                 <Sparkles className="w-4 h-4 shrink-0" />
-                <span>{recurringBanner}</span>
+                <span className="min-w-0">{recurringBanner}</span>
               </div>
               <button
                 onClick={() => setRecurringBanner(null)}
-                className="text-[#c6a667]/60 hover:text-[#c6a667] ml-3 cursor-pointer"
+                aria-label={pickText('Zatvori obaveštenje', 'Dismiss notice')}
+                className={`shrink-0 min-h-8 min-w-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                  isLight ? 'text-[#7a6233]/70 hover:text-[#7a6233] hover:bg-[#c6a667]/10' : 'text-[#c6a667]/60 hover:text-[#c6a667] hover:bg-[#c6a667]/10'
+                }`}
               >
-                ✕
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
           </motion.div>
@@ -253,7 +295,7 @@ export function AppShell({
       </AnimatePresence>
 
       {/* Main Content Workspace */}
-      <main className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 ${isPhoneLayout ? 'mobile-nav-spacer' : ''}`}>
+      <main className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 ${isPhoneLayout ? 'mobile-nav-spacer' : ''}`}>
         <AppWorkspace
           currentView={currentView}
           theme={theme}

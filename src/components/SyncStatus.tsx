@@ -1,26 +1,47 @@
 import { useState, useEffect } from 'react';
-import { RefreshCw, Cloud, CloudOff, CheckCircle, AlertTriangle, Wifi, WifiOff, Dumbbell } from 'lucide-react';
-import { Task, AuthUser, FitnessEntry, Category, UserProfile } from '../types';
+import { RefreshCw, Cloud, CloudOff, CheckCircle, AlertTriangle, Dumbbell } from 'lucide-react';
+import { Task, FitnessEntry, Category, UserProfile } from '../types';
 import { saveUserTaskToFirestore, saveFitnessEntryToFirestore, saveUserCategoryToFirestore, saveUserProfileToFirestore } from '../firebase';
 import { haptic } from '../utils/haptics';
+import { getLocale, pickText, t } from '../i18n';
+
+interface SyncCurrentUser {
+  uid: string;
+  email?: string | null;
+  displayName?: string | null;
+  photoURL?: string | null;
+  isGuest?: boolean;
+  isLocal?: boolean;
+}
 
 interface SyncStatusProps {
   theme: 'light' | 'dark';
-  currentUser: AuthUser | null;
+  currentUser: SyncCurrentUser | null;
   tasks: Task[];
   fitnessEntries: FitnessEntry[];
   categories: Category[];
   userProfile: UserProfile | null;
   canSync: boolean;
-  lastSyncTime: string;
+  lastSyncTime: string | null;
   isLight: boolean;
   /** Broj promena u offline queue-u koje čekaju cloud sync. */
   pendingQueueCount?: number;
 }
 
-export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categories, userProfile, canSync, lastSyncTime, isLight, pendingQueueCount = 0 }: SyncStatusProps) {
+export function SyncStatus({
+  currentUser,
+  tasks,
+  fitnessEntries,
+  categories,
+  userProfile,
+  canSync,
+  lastSyncTime,
+  isLight,
+  pendingQueueCount = 0,
+}: SyncStatusProps) {
   const [isPushing, setIsPushing] = useState(false);
   const [pushResult, setPushResult] = useState<string | null>(null);
+  const [pushFailed, setPushFailed] = useState(false);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   useEffect(() => {
@@ -39,6 +60,7 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
     haptic.mediumClick();
     setIsPushing(true);
     setPushResult(null);
+    setPushFailed(false);
 
     let taskSuccess = 0;
     let taskFail = 0;
@@ -48,7 +70,6 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
     let catFail = 0;
     let profileOk = false;
 
-    // Push tasks
     for (const task of tasks) {
       try {
         await saveUserTaskToFirestore(currentUser.uid, task);
@@ -59,7 +80,6 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
       }
     }
 
-    // Push fitness entries
     for (const entry of fitnessEntries) {
       try {
         await saveFitnessEntryToFirestore(currentUser.uid, entry);
@@ -70,7 +90,6 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
       }
     }
 
-    // Push categories
     for (const cat of categories) {
       try {
         await saveUserCategoryToFirestore(currentUser.uid, cat);
@@ -81,7 +100,6 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
       }
     }
 
-    // Push user profile
     if (userProfile) {
       try {
         await saveUserProfileToFirestore(currentUser.uid, userProfile);
@@ -93,121 +111,192 @@ export function SyncStatus({ theme, currentUser, tasks, fitnessEntries, categori
 
     setIsPushing(false);
     const parts: string[] = [];
-    if (tasks.length > 0) parts.push(`${taskSuccess}/${tasks.length} tasks`);
-    if (fitnessEntries.length > 0) parts.push(`${fitnessSuccess}/${fitnessEntries.length} workouts`);
-    if (categories.length > 0) parts.push(`${catSuccess}/${categories.length} categories`);
-    if (userProfile) parts.push(profileOk ? 'profile OK' : 'profile FAILED');
+    if (tasks.length > 0) parts.push(pickText(`${taskSuccess}/${tasks.length} zadataka`, `${taskSuccess}/${tasks.length} tasks`));
+    if (fitnessEntries.length > 0) parts.push(pickText(`${fitnessSuccess}/${fitnessEntries.length} treninga`, `${fitnessSuccess}/${fitnessEntries.length} workouts`));
+    if (categories.length > 0) parts.push(pickText(`${catSuccess}/${categories.length} kategorija`, `${catSuccess}/${categories.length} categories`));
+    if (userProfile) parts.push(profileOk ? pickText('profil OK', 'profile OK') : pickText('profil nije prošao', 'profile failed'));
     const totalFail = taskFail + fitnessFail + catFail + (!profileOk && userProfile ? 1 : 0);
-    setPushResult(`Synced ${parts.join(' + ')}${totalFail > 0 ? ` (${totalFail} failed)` : ''}`);
+    setPushFailed(totalFail > 0);
+    setPushResult(
+      totalFail > 0
+        ? pickText(`Sinhronizovano: ${parts.join(' + ')} (${totalFail} grešaka)`, `Synced ${parts.join(' + ')} (${totalFail} failed)`)
+        : pickText(`Sinhronizovano: ${parts.join(' + ')}`, `Synced ${parts.join(' + ')}`),
+    );
 
     setTimeout(() => setPushResult(null), 5000);
   };
 
-  const uid = currentUser?.uid ? `${currentUser.uid.substring(0, 8)}...` : 'N/A';
+  const isGuest = !!currentUser?.isGuest;
+  const lastSyncLabel = lastSyncTime
+    ? new Date(lastSyncTime).toLocaleString(getLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+    : pickText('Nikad', 'Never');
+
+  const metrics = [
+    { label: pickText('Zadaci', 'Tasks'), value: tasks.length },
+    { label: pickText('Treninzi', 'Workouts'), value: fitnessEntries.length },
+    { label: pickText('Kategorije', 'Categories'), value: categories.length },
+    {
+      label: pickText('Na čekanju', 'Queued'),
+      value: pendingQueueCount,
+      accent: pendingQueueCount > 0,
+    },
+  ];
+
+  const syncedItems = [
+    t('settings.tasks'),
+    t('settings.categories'),
+    t('settings.fitnessEntries'),
+    t('settings.profile'),
+    t('settings.notifications2'),
+  ];
 
   return (
-    <div className={`rounded-2xl border overflow-hidden ${
-      isLight
-        ? 'bg-white/80 border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.04)] backdrop-blur-xl'
-        : 'bg-white/[0.06] border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.15)] backdrop-blur-xl'
-    }`}>
-      {/* Header */}
-      <div className={`flex items-center justify-between px-4 py-3 border-b ${
-        isLight ? 'border-stone-100' : 'border-white/5'
-      }`}>
-        <div className="flex items-center gap-2">
-          {isOnline ? (
-            <Wifi className={`w-4 h-4 ${isLight ? 'text-emerald-500' : 'text-emerald-400'}`} />
-          ) : (
-            <WifiOff className="w-4 h-4 text-red-500" />
-          )}
-          <span className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-stone-500' : 'text-white/50'}`}>
-            Cloud Sync
-          </span>
+    <div className="space-y-3">
+      {/* Status row */}
+      <div
+        className={`flex items-center gap-3 p-3 rounded-xl border ${
+          isLight
+            ? 'bg-black/[0.02] border-black/[0.05]'
+            : 'bg-white/[0.02] border-white/[0.06]'
+        }`}
+      >
+        <span
+          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+            isGuest || !isOnline
+              ? isLight
+                ? 'bg-[#c6a667]/15 text-[#7a6233]'
+                : 'bg-[#c6a667]/12 text-[#c6a667]'
+              : 'bg-emerald-500/10 text-emerald-500'
+          }`}
+        >
+          {isGuest || !isOnline ? <CloudOff className="w-4 h-4" /> : <Cloud className="w-4 h-4" />}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={`text-xs font-semibold ${isLight ? 'text-[#1a1917]' : 'text-[#f5f2ec]'}`}>
+            {isGuest
+              ? t('settings.guestMode')
+              : isOnline
+                ? t('settings.connected')
+                : t('settings.offlineMode')}
+          </p>
+          <p className={`text-[10px] mt-0.5 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+            {isGuest
+              ? t('settings.signInToSync')
+              : `${t('settings.lastSync')} ${lastSyncLabel}`}
+          </p>
         </div>
         {canSync ? (
-          <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500">
-            <CheckCircle className="w-3 h-3" /> Active
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 shrink-0">
+            <CheckCircle className="w-3 h-3" />
+            {pickText('Aktivno', 'Active')}
           </span>
         ) : (
-          <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#c6a667]/10 text-[#c6a667]">
-            <AlertTriangle className="w-3 h-3" /> {currentUser?.isGuest ? 'Guest Mode' : 'Offline Only'}
-          </span>
-        )}
-      </div>
-
-      {/* Status Details */}
-      <div className="px-4 py-3 space-y-2">
-        <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>User ID</span>
-          <span className={`text-[11px] font-mono ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{uid}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Local Tasks</span>
-          <span className={`text-[11px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{tasks.length}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className={`text-[11px] flex items-center gap-1 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
-            <Dumbbell className="w-3 h-3" /> Workouts
-          </span>
-          <span className={`text-[11px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{fitnessEntries.length}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Categories</span>
-          <span className={`text-[11px] font-bold ${isLight ? 'text-stone-700' : 'text-white/70'}`}>{categories.length}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Last Sync</span>
-          <span className={`text-[11px] ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
-            {lastSyncTime ? new Date(lastSyncTime).toLocaleTimeString() : 'Never'}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className={`text-[11px] ${isLight ? 'text-stone-500' : 'text-white/40'}`}>Queued Changes</span>
-          <span className={`text-[11px] font-bold ${
-            pendingQueueCount > 0
-              ? 'text-[#c6a667]'
-              : isLight ? 'text-stone-700' : 'text-white/70'
-          }`}>
-            {pendingQueueCount}
-          </span>
-        </div>
-
-        {/* Force Sync Button */}
-        {canSync && (tasks.length > 0 || fitnessEntries.length > 0 || categories.length > 0 || !!userProfile) && (
-          <button
-            onClick={handleForceSync}
-            disabled={isPushing}
-            className={`w-full mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              isPushing
-                ? 'bg-[#c6a667]/20 text-[#c6a667] cursor-wait'
-                : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]'
+          <span
+            className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+              isLight ? 'bg-[#c6a667]/15 text-[#7a6233]' : 'bg-[#c6a667]/12 text-[#c6a667]'
             }`}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isPushing ? 'animate-spin' : ''}`} />
-            {isPushing ? 'Syncing...' : 'Force Push All Data to Cloud'}
-          </button>
-        )}
-
-        {/* Push Result */}
-        {pushResult && (
-          <div className={`text-[11px] text-center font-medium py-1.5 rounded-lg ${
-            pushResult.includes('failed')
-              ? 'bg-red-500/10 text-red-400'
-              : 'bg-emerald-500/10 text-emerald-400'
-          }`}>
-            {pushResult}
-          </div>
-        )}
-
-        {!canSync && currentUser?.isGuest && (
-          <div className={`text-[10px] text-center py-2 rounded-lg ${
-            isLight ? 'bg-[#f3ead6] text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'
-          }`}>
-            Sign in to enable cloud sync. Tasks are stored locally only.
-          </div>
+            <AlertTriangle className="w-3 h-3" />
+            {isGuest ? pickText('Gost', 'Guest') : pickText('Lokalno', 'Local')}
+          </span>
         )}
       </div>
+
+      {/* Counts */}
+      <div className="grid grid-cols-4 gap-2">
+        {metrics.map((metric) => (
+          <div
+            key={metric.label}
+            className={`rounded-xl px-2 py-2 text-center ${
+              isLight ? 'bg-black/[0.025]' : 'bg-white/[0.025]'
+            }`}
+          >
+            <p
+              className={`text-base leading-none font-heading ${
+                metric.accent
+                  ? isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'
+                  : isLight ? 'text-[#1a1917]' : 'text-[#f5f2ec]'
+              }`}
+            >
+              {metric.value}
+            </p>
+            <p className={`text-[9px] font-semibold uppercase tracking-[0.08em] mt-1 truncate ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+              {metric.label}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Synced data types */}
+      {!isGuest && (
+        <div className={`text-[10px] space-y-1.5 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+          <p className="font-semibold flex items-center gap-1.5">
+            <Dumbbell className="w-3 h-3" />
+            {t('settings.syncedData')}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {syncedItems.map((item) => (
+              <span
+                key={item}
+                className={`px-2 py-0.5 rounded-full ${
+                  isLight ? 'bg-black/[0.035] text-stone-600' : 'bg-white/[0.04] text-white/50'
+                }`}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Force Sync Button */}
+      {canSync && (tasks.length > 0 || fitnessEntries.length > 0 || categories.length > 0 || !!userProfile) && (
+        <button
+          type="button"
+          onClick={handleForceSync}
+          disabled={isPushing}
+          className={`w-full min-h-10 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            isPushing
+              ? 'bg-[#c6a667]/20 text-[#c6a667] cursor-wait'
+              : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078] active:scale-[0.99]'
+          }`}
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${isPushing ? 'animate-spin' : ''}`} />
+          {isPushing
+            ? pickText('Sinhronizacija…', 'Syncing…')
+            : pickText('Pošalji sve u cloud', 'Force Push to Cloud')}
+        </button>
+      )}
+
+      {/* Push Result */}
+      {pushResult && (
+        <div
+          className={`text-[11px] text-center font-medium py-2 px-3 rounded-lg ${
+            pushFailed
+              ? isLight
+                ? 'bg-[#c24b3e]/8 text-[#a83a2e]'
+                : 'bg-[#c24b3e]/12 text-[#e07a6c]'
+              : isLight
+                ? 'bg-emerald-500/10 text-emerald-700'
+                : 'bg-emerald-500/10 text-emerald-400'
+          }`}
+        >
+          {pushResult}
+        </div>
+      )}
+
+      {!canSync && isGuest && (
+        <div
+          className={`text-[10px] leading-relaxed text-center py-2 px-3 rounded-lg ${
+            isLight ? 'bg-[#c6a667]/10 text-[#7a6233]' : 'bg-[#c6a667]/10 text-[#c6a667]'
+          }`}
+        >
+          {pickText(
+            'Prijavi se da uključiš sinhronizaciju u cloudu. Zadaci se za sada čuvaju samo na ovom uređaju.',
+            'Sign in to enable cloud sync. Tasks are stored on this device only for now.',
+          )}
+        </div>
+      )}
     </div>
   );
 }

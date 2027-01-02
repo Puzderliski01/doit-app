@@ -1686,6 +1686,16 @@ export function t(key: keyof TranslationKeys): string {
   return translations[currentLanguage]?.[key] || translations.en[key] || key;
 }
 
+/** Dvojezični helper za tekstove koji još nisu u TranslationKeys (srpski je primarni). */
+export function pickText(sr: string, en: string): string {
+  return currentLanguage === 'sr' ? sr : en;
+}
+
+/** Lokalizovani BCP-47 locale za Intl formatiranje datuma (latinica za srpski UI). */
+export function getLocale(): string {
+  return currentLanguage === 'sr' ? 'sr-Latn-RS' : 'en-US';
+}
+
 export function useTranslation() {
   const [lang, setLangState] = useState<Language>(currentLanguage);
 

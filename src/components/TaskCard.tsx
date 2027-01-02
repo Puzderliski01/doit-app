@@ -21,8 +21,9 @@ import {
 import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { haptic } from '../utils/haptics';
-import { formatDeadlineRelative, formatDateTime, isOverdue } from '../utils/dateHelpers';
+import { formatDeadlineRelative, isOverdue } from '../utils/dateHelpers';
 import { getRecurringLabel } from '../utils/recurring';
+import { pickText, t } from '../i18n';
 
 interface TaskCardProps {
   task: Task;
@@ -49,7 +50,39 @@ const PRIORITY_STYLES: Record<Priority, { dot: string; label: string; lightLabel
   low: { dot: 'bg-[#7f9c78]', label: 'text-[#7f9c78]', lightLabel: 'text-[#5f7c58]' },
 };
 
+const PRIORITY_LABEL_KEYS: Record<Priority, 'tasks.urgent' | 'tasks.high' | 'tasks.medium' | 'tasks.low'> = {
+  urgent: 'tasks.urgent',
+  high: 'tasks.high',
+  medium: 'tasks.medium',
+  low: 'tasks.low',
+};
+
 const PRIORITY_CYCLE: Priority[] = ['low', 'medium', 'high', 'urgent'];
+
+const RECURRING_SHORT: Record<string, { sr: string; en: string }> = {
+  daily: { sr: 'Dnevno', en: 'Daily' },
+  weekdays: { sr: 'Radni dani', en: 'Weekdays' },
+  weekly: { sr: 'Nedeljno', en: 'Weekly' },
+  biweekly: { sr: '2 nedelje', en: 'Biweekly' },
+  monthly: { sr: 'Mesečno', en: 'Monthly' },
+  custom: { sr: 'Po meri', en: 'Custom' },
+};
+
+function localizeDeadlineText(text: string, status: string): string {
+  if (status === 'completed') return pickText('Završeno', text);
+  if (text === 'No deadline') return pickText('Bez roka', text);
+  const overdueMatch = text.match(/^Overdue by (.+)$/);
+  if (overdueMatch) return pickText(`Prekoračeno ${overdueMatch[1]}`, text);
+  const dueInMatch = text.match(/^Due in (.+)$/);
+  if (dueInMatch) return pickText(`Za ${dueInMatch[1]}`, text);
+  const dueTodayMatch = text.match(/^Due today in (.+)$/);
+  if (dueTodayMatch) return pickText(`Danas za ${dueTodayMatch[1]}`, text);
+  const tomorrowMatch = text.match(/^Tomorrow at (.+)$/);
+  if (tomorrowMatch) return pickText(`Sutra u ${tomorrowMatch[1]}`, text);
+  const weekdayAtMatch = text.match(/^(.+) at (.+)$/);
+  if (weekdayAtMatch) return pickText(`${weekdayAtMatch[1]} u ${weekdayAtMatch[2]}`, text);
+  return text;
+}
 
 export const TaskCard: React.FC<TaskCardProps> = ({
   task,
@@ -83,6 +116,8 @@ export const TaskCard: React.FC<TaskCardProps> = ({
   const ps = PRIORITY_STYLES[task.priority];
   // Virtualna kućna smena: badge "Kuća", bez editorial akcija (edit/delete/priority/star)
   const isHouse = !!task.houseTaskId;
+  const priorityLabel = t(PRIORITY_LABEL_KEYS[task.priority]);
+  const recurringShort = RECURRING_SHORT[task.recurring.type];
 
   // Swipe handling
   const x = useMotionValue(0);
@@ -160,6 +195,14 @@ export const TaskCard: React.FC<TaskCardProps> = ({
     onChangePriority(task.id, nextPriority);
   };
 
+  const cardSurface = task.completed
+    ? isLight
+      ? 'bg-[#f6f4ef] border-black/[0.04]'
+      : 'bg-white/[0.012] border-white/[0.035]'
+    : isLight
+      ? 'bg-white border-black/[0.05] hover:border-black/10'
+      : 'bg-white/[0.025] border-white/[0.06] hover:border-white/[0.12]';
+
   return (
     <motion.div
       ref={constraintRef}
@@ -178,14 +221,14 @@ export const TaskCard: React.FC<TaskCardProps> = ({
             className="flex items-center gap-2 pl-4"
           >
             <Trash2 className="w-5 h-5 text-[#c24b3e]" />
-            <span className="text-xs font-medium text-[#c24b3e]">Delete</span>
+            <span className="text-xs font-medium text-[#c24b3e]">{pickText('Obriši', 'Delete')}</span>
           </motion.div>
         )}
         <motion.div
           style={{ opacity: completeOpacity, scale: completeScale }}
           className="flex items-center gap-2 pr-4"
         >
-          <span className="text-xs font-medium text-[#c6a667]">Complete</span>
+          <span className="text-xs font-medium text-[#c6a667]">{pickText('Završi', 'Complete')}</span>
           <CheckCircle2 className="w-5 h-5 text-[#c6a667]" />
         </motion.div>
       </div>
@@ -198,19 +241,20 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         onDrag={handleDrag}
         onDragEnd={handleDragEnd}
         style={{ x }}
-        className={`group relative rounded-xl border transition-colors duration-200 touch-pan-y ${
-          isLight
-            ? `bg-white border-black/[0.05] hover:border-black/10 ${task.completed ? 'opacity-45' : ''}`
-            : `bg-white/[0.025] border-white/[0.06] hover:border-white/[0.12] ${task.completed ? 'opacity-45' : ''}`
-        } ${isSelected ? 'border-[#c6a667]/60 bg-[#c6a667]/[0.04]' : ''}`}
+        className={`group relative rounded-xl border transition-colors duration-200 touch-pan-y ${cardSurface} ${
+          isSelected ? 'border-[#c6a667]/60 bg-[#c6a667]/[0.04]' : ''
+        }`}
       >
         <div className="p-4">
           <div className="flex items-start gap-3.5">
             {/* Checkbox / Bulk Select */}
             {bulkMode && onSelectToggle && !isHouse ? (
               <button
+                type="button"
+                aria-label={pickText('Izaberi zadatak', 'Select task')}
+                aria-pressed={isSelected}
                 onClick={(e) => { e.stopPropagation(); haptic.lightTap(); onSelectToggle(task.id); }}
-                className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 ${
+                className={`mt-0.5 w-5 h-5 min-h-5 min-w-5 rounded-md flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 ${
                   isSelected
                     ? 'bg-[#c6a667] text-[#14120e]'
                     : isLight ? 'border-[1.5px] border-black/15 hover:border-[#c6a667]' : 'border-[1.5px] border-white/20 hover:border-[#c6a667]'
@@ -220,9 +264,14 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               </button>
             ) : (
               <button
+                type="button"
                 id={`task-check-${task.id}`}
+                aria-label={task.completed
+                  ? pickText('Označi kao nezavršeno', 'Mark as incomplete')
+                  : pickText('Označi kao završeno', 'Mark as complete')}
+                aria-pressed={task.completed}
                 onClick={handleCheckboxClick}
-                className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 ${
+                className={`mt-0.5 w-5 h-5 min-h-5 min-w-5 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 ${
                   task.completed
                     ? 'bg-[#c6a667] text-[#14120e]'
                     : isLight
@@ -240,8 +289,8 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               <div className="flex items-start gap-2 mb-1">
                 <h3 className={`text-[14px] font-medium leading-snug break-words flex-1 min-w-0 ${
                   task.completed
-                    ? isLight ? 'line-through text-gray-300' : 'line-through text-white/25'
-                    : isLight ? 'text-gray-900' : 'text-white'
+                    ? isLight ? 'line-through text-stone-400' : 'line-through text-white/40'
+                    : isLight ? 'text-stone-900' : 'text-white'
                 }`}>
                   {task.title}
                 </h3>
@@ -249,24 +298,27 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 {/* House badge (virtualna smena iz Kuće) */}
                 {isHouse && (
                   <span
-                    title="Zadatak iz Kuće — klik na krug završava smenu"
+                    title={pickText('Zadatak iz Kuće — klik na krug završava smenu', 'House task — tap the circle to complete the shift')}
                     className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-semibold uppercase tracking-[0.08em] shrink-0 ${
                       isLight ? 'bg-[#7f9c78]/15 text-[#5f7c58]' : 'bg-[#7f9c78]/15 text-[#7f9c78]'
                     }`}
                   >
                     <Home className="w-2.5 h-2.5" />
-                    Kuća
+                    {pickText('Kuća', 'Home')}
                   </span>
                 )}
 
                 {/* Importance Star */}
                 {onToggleImportant && !isHouse && (
                   <button
+                    type="button"
+                    aria-label={pickText('Važno', 'Important')}
+                    aria-pressed={!!task.isImportant}
                     onClick={(e) => { e.stopPropagation(); haptic.lightTap(); onToggleImportant(task.id); }}
-                    className={`min-w-[24px] min-h-[24px] flex items-center justify-center rounded-md transition-all cursor-pointer shrink-0 ${
+                    className={`min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md transition-all cursor-pointer shrink-0 ${
                       task.isImportant
                         ? 'text-[#c6a667]'
-                        : isLight ? 'text-gray-300 hover:text-[#c6a667]' : 'text-white/15 hover:text-[#c6a667]'
+                        : isLight ? 'text-stone-300 hover:text-[#c6a667]' : 'text-white/20 hover:text-[#c6a667]'
                     }`}
                   >
                     <Star className="w-3.5 h-3.5" fill={task.isImportant ? 'currentColor' : 'none'} />
@@ -276,11 +328,14 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 {/* Action Button */}
                 {!isHouse && (
                   <button
+                    type="button"
+                    aria-label={showMenu ? pickText('Zatvori meni', 'Close menu') : pickText('Više akcija', 'More actions')}
+                    aria-expanded={showMenu}
                     onClick={() => { haptic.lightTap(); setShowMenu(!showMenu); }}
                     className={`min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md transition-all cursor-pointer shrink-0 ${
                       showMenu
                         ? 'bg-[#c6a667]/10 text-[#c6a667]'
-                        : isLight ? 'text-gray-300 hover:text-gray-500 hover:bg-gray-50' : 'text-white/20 hover:text-white/60 hover:bg-white/[0.05]'
+                        : isLight ? 'text-stone-400 hover:text-stone-600 hover:bg-black/[0.04]' : 'text-white/30 hover:text-white/70 hover:bg-white/[0.06]'
                     }`}
                   >
                     {showMenu ? <X className="w-3.5 h-3.5" /> : <MoreVertical className="w-3.5 h-3.5" />}
@@ -290,7 +345,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
               {/* Description */}
               {task.description && (
-                <p className={`text-xs line-clamp-1 mb-2 ${isLight ? 'text-gray-400' : 'text-white/35'}`}>
+                <p className={`text-xs line-clamp-1 mb-2 ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
                   {task.description}
                 </p>
               )}
@@ -301,22 +356,23 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 {isHouse ? (
                   <span className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] ${isLight ? ps.lightLabel : ps.label}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${ps.dot}`} />
-                    {task.priority}
+                    {priorityLabel}
                   </span>
                 ) : (
                   <button
+                    type="button"
                     onClick={handlePriorityCycle}
-                    title="Click to change priority"
-                    className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] transition-opacity cursor-pointer hover:opacity-70 ${isLight ? ps.lightLabel : ps.label}`}
+                    title={pickText('Klikni da promeniš prioritet', 'Click to change priority')}
+                    className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] transition-opacity cursor-pointer hover:opacity-75 ${isLight ? ps.lightLabel : ps.label}`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full ${ps.dot}`} />
-                    {task.priority}
+                    {priorityLabel}
                   </button>
                 )}
 
                 {/* Category */}
                 {category && (
-                  <span className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
+                  <span className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.08em] ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
                     <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: category.color }} />
                     {category.name}
                   </span>
@@ -326,32 +382,38 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 {task.dueDate && (
                   <span className={`inline-flex items-center gap-1 text-[10px] font-medium ${
                     overdue
-                      ? 'text-[#c24b3e]'
+                      ? isLight ? 'text-[#a83a2e]' : 'text-[#d96b5e]'
                       : deadlineInfo.status === 'today'
                         ? isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'
-                        : isLight ? 'text-gray-400' : 'text-white/25'
+                        : isLight ? 'text-stone-500' : 'text-white/45'
                   }`}>
                     <Clock className="w-3 h-3" />
-                    {deadlineInfo.text}
+                    {localizeDeadlineText(deadlineInfo.text, deadlineInfo.status)}
                   </span>
                 )}
 
                 {/* Recurring */}
                 {task.recurring.type !== 'none' && (
-                  <span title={getRecurringLabel(task.recurring)} className={`inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.08em] ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]/70'}`}>
+                  <span
+                    title={pickText(
+                      `Ponavlja se: ${recurringShort?.sr ?? task.recurring.type}`,
+                      getRecurringLabel(task.recurring) || 'Recurring',
+                    )}
+                    className={`inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.08em] ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]/80'}`}
+                  >
                     <Repeat className="w-3 h-3" />
-                    {task.recurring.type}
+                    {recurringShort ? pickText(recurringShort.sr, recurringShort.en) : task.recurring.type}
                   </span>
                 )}
 
                 {/* Tags */}
                 {task.tags.slice(0, 2).map((tag) => (
-                  <span key={tag} className={`inline-flex text-[10px] font-mono ${isLight ? 'text-gray-300' : 'text-white/15'}`}>
+                  <span key={tag} className={`inline-flex text-[10px] font-mono ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
                     #{tag}
                   </span>
                 ))}
                 {task.tags.length > 2 && (
-                  <span className={`text-[10px] font-mono ${isLight ? 'text-gray-300' : 'text-white/15'}`}>
+                  <span className={`text-[10px] font-mono ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
                     +{task.tags.length - 2}
                   </span>
                 )}
@@ -361,28 +423,30 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               {totalSubtasksCount > 0 && (
                 <div className="mt-3">
                   <button
+                    type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => { haptic.lightTap(); setIsExpanded(!isExpanded); }}
-                    className="w-full text-left cursor-pointer"
+                    className="w-full text-left cursor-pointer min-h-8"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
-                        <ListTodo className={`w-3 h-3 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
-                        <span className={`text-[10px] font-semibold ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
-                          {completedSubtasksCount}/{totalSubtasksCount} subtasks
+                        <ListTodo className={`w-3 h-3 ${isLight ? 'text-stone-500' : 'text-white/40'}`} />
+                        <span className={`text-[10px] font-semibold ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
+                          {completedSubtasksCount}/{totalSubtasksCount} {pickText('koraka', 'subtasks')}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className={`text-[10px] font-bold ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
+                        <span className={`text-[10px] font-bold ${isLight ? 'text-stone-600' : 'text-white/50'}`}>
                           {Math.round(subtasksProgress)}%
                         </span>
                         {isExpanded ? (
-                          <ChevronUp className={`w-3 h-3 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
+                          <ChevronUp className={`w-3 h-3 ${isLight ? 'text-stone-500' : 'text-white/40'}`} />
                         ) : (
-                          <ChevronDown className={`w-3 h-3 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
+                          <ChevronDown className={`w-3 h-3 ${isLight ? 'text-stone-500' : 'text-white/40'}`} />
                         )}
                       </div>
                     </div>
-                    <div className={`h-1 rounded-full overflow-hidden ${isLight ? 'bg-black/[0.06]' : 'bg-white/[0.07]'}`}>
+                    <div className={`h-1 rounded-full overflow-hidden ${isLight ? 'bg-black/[0.06]' : 'bg-white/[0.08]'}`}>
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${subtasksProgress}%` }}
@@ -402,28 +466,30 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                         className="mt-2 space-y-1"
                       >
                         {task.subtasks.map((sub) => (
-                          <div
+                          <button
                             key={sub.id}
+                            type="button"
                             onClick={() => handleSubtaskToggleInternal(sub.id)}
-                            className={`flex items-center gap-2.5 p-2 rounded-lg cursor-pointer transition-colors ${
-                              isLight ? 'hover:bg-gray-50' : 'hover:bg-white/[0.04]'
+                            aria-pressed={sub.completed}
+                            className={`w-full flex items-center gap-2.5 p-2 rounded-lg cursor-pointer transition-colors text-left ${
+                              isLight ? 'hover:bg-black/[0.03]' : 'hover:bg-white/[0.04]'
                             }`}
                           >
-                            <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center border transition-all shrink-0 ${
+                            <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center border transition-all shrink-0 ${
                               sub.completed
                                 ? 'bg-[#c6a667] border-[#c6a667] text-[#14120e]'
                                 : isLight ? 'border-black/15 bg-white' : 'border-white/20 bg-transparent'
                             }`}>
                               {sub.completed && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-                            </div>
+                            </span>
                             <span className={`text-[11px] select-none flex-1 min-w-0 ${
                               sub.completed
-                                ? isLight ? 'line-through text-gray-300' : 'line-through text-white/20'
-                                : isLight ? 'text-gray-600' : 'text-white/70'
+                                ? isLight ? 'line-through text-stone-400' : 'line-through text-white/35'
+                                : isLight ? 'text-stone-700' : 'text-white/75'
                             }`}>
                               {sub.title}
                             </span>
-                          </div>
+                          </button>
                         ))}
                       </motion.div>
                     )}
@@ -444,34 +510,37 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               >
                 <div className={`flex flex-wrap items-center gap-1.5 pt-3 mt-3 border-t ${isLight ? 'border-black/[0.06]' : 'border-white/[0.06]'}`}>
                   <button
+                    type="button"
                     onClick={() => { setShowMenu(false); haptic.mediumClick(); onEdit(task); }}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 min-h-8 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
                       isLight
-                        ? 'text-gray-600 border border-black/[0.08] hover:bg-black/[0.03]'
-                        : 'text-white/55 border border-white/[0.07] hover:bg-white/[0.05]'
+                        ? 'text-stone-600 border border-black/[0.08] hover:bg-black/[0.03]'
+                        : 'text-white/60 border border-white/[0.07] hover:bg-white/[0.05]'
                     }`}
                   >
-                    <Edit3 className="w-3 h-3" /> Edit
+                    <Edit3 className="w-3 h-3" /> {pickText('Uredi', 'Edit')}
                   </button>
                   <button
+                    type="button"
                     onClick={() => { setShowMenu(false); onTriggerEmailReminder(task); }}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 min-h-8 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
                       isLight
-                        ? 'text-gray-600 border border-black/[0.08] hover:bg-black/[0.03]'
-                        : 'text-white/55 border border-white/[0.07] hover:bg-white/[0.05]'
+                        ? 'text-stone-600 border border-black/[0.08] hover:bg-black/[0.03]'
+                        : 'text-white/60 border border-white/[0.07] hover:bg-white/[0.05]'
                     }`}
                   >
                     <Mail className="w-3 h-3" /> Email
                   </button>
                   <button
+                    type="button"
                     onClick={() => { setShowMenu(false); haptic.lightTap(); onDuplicate(task); }}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 min-h-8 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
                       isLight
-                        ? 'text-gray-600 border border-black/[0.08] hover:bg-black/[0.03]'
-                        : 'text-white/55 border border-white/[0.07] hover:bg-white/[0.05]'
+                        ? 'text-stone-600 border border-black/[0.08] hover:bg-black/[0.03]'
+                        : 'text-white/60 border border-white/[0.07] hover:bg-white/[0.05]'
                     }`}
                   >
-                    <Copy className="w-3 h-3" /> Copy
+                    <Copy className="w-3 h-3" /> {pickText('Kopiraj', 'Copy')}
                   </button>
 
                   {/* Priority Quick-Set */}
@@ -481,9 +550,11 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                     {(['urgent', 'high', 'medium', 'low'] as Priority[]).map((p) => (
                       <button
                         key={p}
+                        type="button"
                         onClick={() => { setShowMenu(false); haptic.lightTap(); onChangePriority(task.id, p); }}
-                        title={p}
-                        className={`w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${PRIORITY_STYLES[p].dot} ${
+                        title={t(PRIORITY_LABEL_KEYS[p])}
+                        aria-label={t(PRIORITY_LABEL_KEYS[p])}
+                        className={`w-2.5 h-2.5 min-h-2.5 min-w-2.5 rounded-full transition-all cursor-pointer ${PRIORITY_STYLES[p].dot} ${
                           task.priority === p ? 'ring-2 ring-offset-1 ring-white/20 scale-110' : 'opacity-40 hover:opacity-80'
                         }`}
                       />
@@ -491,20 +562,22 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => { setShowMenu(false); haptic.deleteAction(); onDelete(task.id); }}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 min-h-8 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
                       isLight
                         ? 'text-[#a83a2e] border border-[#c24b3e]/20 hover:bg-[#c24b3e]/5'
                         : 'text-[#c24b3e] border border-[#c24b3e]/20 hover:bg-[#c24b3e]/10'
                     }`}
                   >
-                    <Trash2 className="w-3 h-3" /> Delete
+                    <Trash2 className="w-3 h-3" /> {pickText('Obriši', 'Delete')}
                   </button>
 
                   {onAIBreakdown && (
                     <button
+                      type="button"
                       onClick={() => { setShowMenu(false); haptic.mediumClick(); onAIBreakdown(task); }}
-                      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                      className={`flex items-center gap-1.5 min-h-8 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
                         isLight
                           ? 'text-[#7a6233] border border-[#c6a667]/25 hover:bg-[#c6a667]/10'
                           : 'text-[#c6a667] border border-[#c6a667]/25 hover:bg-[#c6a667]/10'

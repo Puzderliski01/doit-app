@@ -36,6 +36,7 @@ import type { useNutrition } from '../nutrition/useNutrition';
 import type { useSettings } from '../settings/useSettings';
 import type { HouseXPSummary } from '../../house/xpBridge';
 import type { ShoppingListItem } from '../../house/types';
+import { pickText, t } from '../../i18n';
 
 const StudyView = lazy(() => import('../study/StudyView').then(m => ({ default: m.StudyView })));
 const TasksView = lazy(() => import('../tasks/TasksView').then(m => ({ default: m.TasksView })));
@@ -43,7 +44,6 @@ const FitnessView = lazy(() => import('../fitness/FitnessView').then(m => ({ def
 const NutritionView = lazy(() => import('../nutrition/NutritionView').then(m => ({ default: m.NutritionView })));
 const Leaderboard = lazy(() => import('../../components/Leaderboard').then(m => ({ default: m.Leaderboard })));
 const Settings = lazy(() => import('../../components/Settings').then(m => ({ default: m.Settings })));
-const SyncStatus = lazy(() => import('../../components/SyncStatus').then(m => ({ default: m.SyncStatus })));
 
 type TaskSubView = 'list' | 'matrix' | 'groups' | 'kanban' | 'calendar' | 'house';
 type FitnessSubView = 'dashboard' | 'trainer' | 'nutrition';
@@ -242,7 +242,7 @@ export function AppWorkspace({
         <div className="space-y-5">
           <HomeScreen
             theme={theme}
-            userName={currentUser?.displayName || 'there'}
+            userName={currentUser?.displayName || pickText('prijatelju', 'there')}
             tasks={tasks}
             fitnessEntries={fitnessEntries}
             totalWorkoutsLogged={fitnessEntries.length}
@@ -269,7 +269,7 @@ export function AppWorkspace({
       {/* HOUSE VIEW (legacy `#/house` hash) — Kuća je iz 2.0 u.TasksView kao sub-tab;
          ovde ostaje samo kao sigurnosni fallback za stare linkove. */}
       {currentView === 'house' && !showWorkoutDetail && !showTrainerProfile && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">{t('common.loading')}</div></div>}>
           <TasksView
             theme={theme}
             isLight={isLight}
@@ -337,7 +337,7 @@ export function AppWorkspace({
                 type: 'house',
                 title,
                 message,
-                actionLabel: 'Otvori kuću',
+                actionLabel: pickText('Otvori kuću', 'Open House'),
                 actionType: 'open_house',
               })
             }
@@ -347,7 +347,7 @@ export function AppWorkspace({
 
       {/* STUDY VIEW - Učenje i fokus: predmeti, sesije, Pomodoro, ciljevi */}
       {currentView === 'study' && !showWorkoutDetail && !showTrainerProfile && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">{t('common.loading')}</div></div>}>
           <StudyView theme={theme} userId={currentUser?.uid ?? null} />
         </Suspense>
       )}
@@ -402,7 +402,7 @@ export function AppWorkspace({
 
       {/* TASKS VIEW - List + Kanban + Calendar + Matrix + Groups */}
       {currentView === 'tasks' && !showWorkoutDetail && !showTrainerProfile && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">{t('common.loading')}</div></div>}>
           <TasksView
             theme={theme}
             isLight={isLight}
@@ -470,7 +470,7 @@ export function AppWorkspace({
                 type: 'house',
                 title,
                 message,
-                actionLabel: 'Otvori kuću',
+                actionLabel: pickText('Otvori kuću', 'Open House'),
                 actionType: 'open_house',
               })
             }
@@ -480,7 +480,7 @@ export function AppWorkspace({
 
       {/* FITNESS VIEW - Dashboard + Trainer + Nutrition */}
       {currentView === 'fitness' && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
+        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">{t('common.loading')}</div></div>}>
           <FitnessView
             theme={theme}
             isLight={isLight}
@@ -531,8 +531,8 @@ export function AppWorkspace({
       {currentView === 'rewards' && !showWorkoutDetail && !showTrainerProfile && (
         <div className="space-y-5">
           <div className="flex items-center justify-between">
-            <h1 className={`text-2xl font-bold ${isLight ? 'text-[#1a1a1a]' : 'text-white'}`}>
-              Rewards
+            <h1 className={`text-2xl font-heading font-medium tracking-tight ${isLight ? 'text-[#1a1917]' : 'text-[#f5f2ec]'}`}>
+              {pickText('Nagrade', 'Rewards')}
             </h1>
           </div>
           <Suspense fallback={null}>
@@ -547,46 +547,35 @@ export function AppWorkspace({
 
       {/* SETTINGS VIEW */}
       {currentView === 'settings' && (
-        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
-          <div className="space-y-4">
-            {/* Sync Status Panel */}
-            <SyncStatus
-              theme={theme}
-              currentUser={currentUser}
-              tasks={tasks}
-              fitnessEntries={fitnessEntries}
-              categories={categories}
-              userProfile={userProfile}
-              canSync={!!canSyncToFirestore}
-              lastSyncTime={lastSyncTime}
-              isLight={isLight}
-              pendingQueueCount={pendingQueueCount}
-            />
-            <Settings
-              theme={theme}
-              onToggleTheme={settings.toggleTheme}
-              userProfile={userProfile}
-              onProfileUpdate={(updates) => setUserProfile(prev => ({ ...prev, ...updates }))}
-              currentUser={currentUser}
-              onOpenAuth={() => setIsAuthModalOpen(true)}
-              onSignOut={settings.handleLogout}
-              categories={categories}
-              onCategoriesChange={setCategories}
-              userEmail={userEmail}
-              onUserEmailChange={setUserEmail}
-              isOnline={isOnline}
-              lastSyncTime={lastSyncTime}
-              onOpenDocs={() => setIsDocsModalOpen(true)}
-              onExportData={settings.handleExportData}
-              onExportTasksPDF={settings.handleExportTasksPDF}
-              onExportFitnessPDF={settings.handleExportFitnessPDF}
-              onSyncToCalendar={settings.handleSyncToCalendar}
-              calendarSyncing={settings.calendarSyncing}
-              onImportData={settings.handleImportData}
-              onClearData={settings.handleClearData}
-              onDeleteAccount={settings.handleDeleteAccount}
-            />
-          </div>
+        <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">{t('common.loading')}</div></div>}>
+          <Settings
+            theme={theme}
+            onToggleTheme={settings.toggleTheme}
+            userProfile={userProfile}
+            onProfileUpdate={(updates) => setUserProfile(prev => ({ ...prev, ...updates }))}
+            currentUser={currentUser}
+            onOpenAuth={() => setIsAuthModalOpen(true)}
+            onSignOut={settings.handleLogout}
+            categories={categories}
+            onCategoriesChange={setCategories}
+            userEmail={userEmail}
+            onUserEmailChange={setUserEmail}
+            isOnline={isOnline}
+            lastSyncTime={lastSyncTime}
+            tasks={tasks}
+            fitnessEntries={fitnessEntries}
+            canSyncToFirestore={!!canSyncToFirestore}
+            pendingQueueCount={pendingQueueCount}
+            onOpenDocs={() => setIsDocsModalOpen(true)}
+            onExportData={settings.handleExportData}
+            onExportTasksPDF={settings.handleExportTasksPDF}
+            onExportFitnessPDF={settings.handleExportFitnessPDF}
+            onSyncToCalendar={settings.handleSyncToCalendar}
+            calendarSyncing={settings.calendarSyncing}
+            onImportData={settings.handleImportData}
+            onClearData={settings.handleClearData}
+            onDeleteAccount={settings.handleDeleteAccount}
+          />
         </Suspense>
       )}
 

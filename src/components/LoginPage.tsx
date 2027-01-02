@@ -164,14 +164,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   return (
     <div className="min-h-screen w-full bg-[#0b0a09] text-white flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden selection:bg-[#c6a667]/30 selection:text-[#e8d7ae]">
       {/* Jezik */}
-      <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+      <div className="absolute right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] z-20 flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.04] p-1">
         {(['sr', 'en'] as const).map((code) => (
           <button
             key={code}
             type="button"
             onClick={() => switchLanguage(code)}
             aria-pressed={lang === code}
-            className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+            className={`min-h-7 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
               lang === code ? 'bg-[#c6a667] text-[#14120e]' : 'text-white/45 hover:text-white/80'
             }`}
           >
@@ -454,34 +454,34 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </motion.div>
 
         {/* Landing + pravni linkovi */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] text-white/35">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-0.5 gap-y-0 text-[11px] text-white/35">
           <button
             type="button"
             onClick={() => {
               haptic.lightTap();
               window.location.hash = LANDING_HASH;
             }}
-            className="font-semibold text-white/45 hover:text-white/75 transition-colors cursor-pointer"
+            className="inline-flex items-center min-h-8 rounded-md px-2 py-1.5 font-medium text-white/45 hover:text-white/80 transition-colors cursor-pointer"
           >
             {copy.whatIs}
           </button>
-          <span className="text-white/15">·</span>
+          <span className="text-white/15 select-none" aria-hidden="true">·</span>
           <a
             href={privacyUrl(isNative)}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-white/45 hover:text-white/75 transition-colors"
+            className="inline-flex items-center min-h-8 rounded-md px-2 py-1.5 font-medium text-white/45 hover:text-white/80 transition-colors"
           >
             {copy.privacy}
           </a>
           {!isNative && (
             <>
-              <span className="text-white/15">·</span>
+              <span className="text-white/15 select-none" aria-hidden="true">·</span>
               <a
                 href={APP_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-white/45 hover:text-white/75 transition-colors"
+                className="inline-flex items-center min-h-8 rounded-md px-2 py-1.5 font-medium text-white/45 hover:text-white/80 transition-colors"
               >
                 {copy.download}
               </a>

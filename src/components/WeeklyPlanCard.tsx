@@ -12,6 +12,7 @@ import { haptic } from '../utils/haptics';
 import { usePlan } from '../features/billing/usePlan';
 import { AI_PRO_NOTICE } from '../features/billing/plan';
 import { trackAction } from '../features/analytics/useAnalytics';
+import { getLocale, pickText } from '../i18n';
 
 interface WeeklyPlanCardProps {
   theme: 'dark' | 'light';
@@ -59,21 +60,21 @@ export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, on
         try {
           const aiProposal = await aiGenerateWeeklyPlan(input);
           setProposal(aiProposal);
-          setNotice('AI predlog spreman');
+          setNotice(pickText('AI predlog spreman', 'AI proposal ready'));
           trackAction('ai_used');
         } catch {
           setProposal(buildLocalWeeklyPlan(input));
-          setNotice('AI nije odgovorio — lokalni predlog');
+          setNotice(pickText('AI nije odgovorio — lokalni predlog', 'AI did not respond — local proposal'));
         }
       } else if (isAIConfigured() && !isPro) {
         setProposal(buildLocalWeeklyPlan(input));
-        setNotice(AI_PRO_NOTICE);
+        setNotice(pickText(AI_PRO_NOTICE, 'AI is part of the Pro plan — showing the local result.'));
       } else {
         setProposal(buildLocalWeeklyPlan(input));
-        setNotice('Lokalni predlog (AI ključ nije podešen)');
+        setNotice(pickText('Lokalni predlog (AI ključ nije podešen)', 'Local proposal (AI key not configured)'));
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Greška pri izradi plana');
+      setError(e instanceof Error ? e.message : pickText('Greška pri izradi plana', 'Failed to build the plan'));
     } finally {
       setLoading(false);
     }
@@ -86,54 +87,75 @@ export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, on
     setAppliedCount(updates.length);
   };
 
+  const formatDayLabel = (dateKey: string, fallback: string): string => {
+    const d = new Date(`${dateKey}T12:00:00`);
+    if (Number.isNaN(d.getTime())) return fallback;
+    return d.toLocaleDateString(getLocale(), { weekday: 'short', day: 'numeric', month: 'short' });
+  };
+
+  const appliedLabel = appliedCount === null
+    ? ''
+    : pickText(
+        `Primenjeno: ${appliedCount} ${appliedCount === 1 ? 'zadatak' : 'zadataka'}`,
+        `Applied: ${appliedCount} ${appliedCount === 1 ? 'task' : 'tasks'}`,
+      );
+
   return (
     <section
       data-testid="weekly-plan-card"
-      className={`rounded-2xl p-4 ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
+      className={`rounded-2xl p-4 border ${isLight ? 'bg-white border-black/[0.05]' : 'bg-white/[0.02] border-white/[0.06]'}`}
     >
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-2">
-          <Calendar className={`w-3.5 h-3.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`} />
-          <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
-            Nedeljni plan
+          <Calendar className={`w-3.5 h-3.5 ${isLight ? 'text-stone-400' : 'text-white/35'}`} />
+          <h3 className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
+            {pickText('Nedeljni plan', 'Weekly Plan')}
           </h3>
         </div>
         <button
+          type="button"
           onClick={handleGenerate}
           disabled={loading}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all active:scale-95 disabled:opacity-50 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 min-h-8 rounded-full text-[11px] font-semibold transition-all active:scale-95 disabled:opacity-50 ${
             isLight ? 'bg-[#c6a667]/15 text-[#7a6233] hover:bg-[#c6a667]/25' : 'bg-[#c6a667]/15 text-[#c6a667] hover:bg-[#c6a667]/25'
           }`}
         >
           <Sparkles className="w-3 h-3" />
-          {loading ? 'Pravim plan…' : proposal ? 'Novi predlog' : 'Predloži plan'}
+          {loading
+            ? pickText('Pravim plan…', 'Building plan…')
+            : proposal
+              ? pickText('Novi predlog', 'New proposal')
+              : pickText('Predloži plan', 'Suggest plan')}
         </button>
       </div>
 
       {!proposal && !loading && (
-        <p className={`text-xs leading-relaxed ${isLight ? 'text-gray-500' : 'text-white/40'}`}>
-          Predlog rasporeda za narednih 7 dana na osnovu rokova, istorije završavanja i tvojih kućnih smena.
+        <p className={`text-xs leading-relaxed ${isLight ? 'text-stone-500' : 'text-white/45'}`}>
+          {pickText(
+            'Predlog rasporeda za narednih 7 dana na osnovu rokova, istorije završavanja i tvojih kućnih smena.',
+            'A proposed schedule for the next 7 days based on deadlines, completion history and your home shifts.',
+          )}
         </p>
       )}
 
       {proposal && (
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <p className={`text-[10px] font-medium ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
+            <p className={`text-[10px] font-medium ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
               {notice}
             </p>
             <span
               className={`px-1.5 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wider ${
                 proposal.source === 'ai'
-                  ? 'bg-[#c6a667]/15 text-[#c6a667]'
-                  : isLight ? 'bg-black/[0.04] text-gray-500' : 'bg-white/[0.06] text-white/40'
+                  ? isLight ? 'bg-[#c6a667]/15 text-[#7a6233]' : 'bg-[#c6a667]/15 text-[#c6a667]'
+                  : isLight ? 'bg-black/[0.04] text-stone-500' : 'bg-white/[0.06] text-white/40'
               }`}
             >
-              {proposal.source === 'ai' ? 'AI' : 'lokalno'}
+              {proposal.source === 'ai' ? 'AI' : pickText('lokalno', 'local')}
             </span>
           </div>
           {proposal.summary && (
-            <p className={`text-xs leading-relaxed ${isLight ? 'text-gray-700' : 'text-white/65'}`}>
+            <p className={`text-xs leading-relaxed ${isLight ? 'text-stone-700' : 'text-white/65'}`}>
               {proposal.summary}
             </p>
           )}
@@ -149,11 +171,13 @@ export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, on
                       : isLight ? 'bg-black/[0.02]' : 'bg-white/[0.02]'
                   }`}
                 >
-                  <p className={`text-[10px] font-semibold uppercase tracking-wider mb-1.5 ${isToday ? (isLight ? 'text-[#7a6233]' : 'text-[#c6a667]') : isLight ? 'text-gray-400' : 'text-white/30'}`}>
-                    {day.label}{isToday ? ' · danas' : ''}
+                  <p className={`text-[10px] font-semibold uppercase tracking-wider mb-1.5 ${isToday ? (isLight ? 'text-[#7a6233]' : 'text-[#c6a667]') : isLight ? 'text-stone-500' : 'text-white/40'}`}>
+                    {formatDayLabel(day.date, day.label)}{isToday ? pickText(' · danas', ' · today') : ''}
                   </p>
                   {day.items.length === 0 ? (
-                    <p className={`text-[11px] ${isLight ? 'text-gray-300' : 'text-white/20'}`}>Slobodan dan</p>
+                    <p className={`text-[11px] ${isLight ? 'text-stone-400' : 'text-white/25'}`}>
+                      {pickText('Slobodan dan', 'Free day')}
+                    </p>
                   ) : (
                     <ul className="space-y-1">
                       {day.items.map((item) => (
@@ -163,14 +187,14 @@ export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, on
                           ) : (
                             <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${PRIORITY_DOT[item.priority || 'medium']}`} />
                           )}
-                          <span className={`text-[11px] flex-1 truncate ${isLight ? 'text-gray-700' : 'text-white/70'}`}>
+                          <span className={`text-[11px] flex-1 truncate ${isLight ? 'text-stone-700' : 'text-white/70'}`}>
                             {item.title}
                           </span>
                           {item.startTime ? (
-                            <span className={`text-[9px] shrink-0 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>{item.startTime}</span>
+                            <span className={`text-[9px] shrink-0 ${isLight ? 'text-stone-500' : 'text-white/35'}`}>{item.startTime}</span>
                           ) : item.minutes ? (
-                            <span className={`flex items-center gap-0.5 text-[9px] shrink-0 ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
-                              <Clock className="w-2.5 h-2.5" />{item.minutes}m
+                            <span className={`flex items-center gap-0.5 text-[9px] shrink-0 ${isLight ? 'text-stone-500' : 'text-white/30'}`}>
+                              <Clock className="w-2.5 h-2.5" />{pickText(`${item.minutes} min`, `${item.minutes}m`)}
                             </span>
                           ) : null}
                         </li>
@@ -183,27 +207,33 @@ export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, on
           </div>
 
           {onApplyUpdates && (
-            <div className="pt-1 flex items-center gap-2">
+            <div className="pt-1 flex items-center gap-2 flex-wrap">
               <button
+                type="button"
                 onClick={handleApply}
                 disabled={updates.length === 0}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] font-semibold transition-all active:scale-95 disabled:opacity-45 ${
+                className={`flex items-center gap-1.5 px-4 py-2 min-h-9 rounded-full text-[11px] font-semibold transition-all active:scale-95 disabled:opacity-45 ${
                   isLight ? 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]' : 'bg-[#c6a667] text-[#14120e] hover:bg-[#d0b078]'
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                {updates.length > 0 ? `Primeni plan (${updates.length})` : 'Plan je usklađen'}
+                {updates.length > 0
+                  ? pickText(`Primeni plan (${updates.length})`, `Apply plan (${updates.length})`)
+                  : pickText('Plan je usklađen', 'Plan is up to date')}
               </button>
               {appliedCount !== null && updates.length === 0 && (
                 <span className={`text-[10px] font-medium ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`}>
-                  Primenjeno: {appliedCount} {appliedCount === 1 ? 'zadatak' : 'zadataka'}
+                  {appliedLabel}
                 </span>
               )}
             </div>
           )}
           {!onApplyUpdates && (
-            <p className={`text-[10px] ${isLight ? 'text-gray-400' : 'text-white/25'}`}>
-              Predlog je samo prikaz — primena roka nije povezana.
+            <p className={`text-[10px] ${isLight ? 'text-stone-400' : 'text-white/25'}`}>
+              {pickText(
+                'Predlog je samo prikaz — primena roka nije povezana.',
+                'Preview only — applying deadline changes is not connected.',
+              )}
             </p>
           )}
         </div>
@@ -214,8 +244,9 @@ export const WeeklyPlanCard: React.FC<WeeklyPlanCardProps> = ({ theme, tasks, on
       )}
 
       {loading && (
-        <p className={`mt-2 text-[11px] flex items-center gap-1.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
-          <RotateCcw className="w-3 h-3 animate-spin" /> Raspoređujem zadatke i smene…
+        <p className={`mt-2 text-[11px] flex items-center gap-1.5 ${isLight ? 'text-stone-400' : 'text-white/35'}`}>
+          <RotateCcw className="w-3 h-3 animate-spin" />
+          {pickText('Raspoređujem zadatke i smene…', 'Scheduling tasks and shifts…')}
         </p>
       )}
     </section>

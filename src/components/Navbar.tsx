@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Home, ListTodo, Dumbbell, Plus, Bell, FileText, Moon, Sun, Flame, LogOut, User, GraduationCap, Settings as SettingsIcon } from 'lucide-react';
+import { pickText, t } from '../i18n';
 
 interface NavbarProps {
   currentView: string;
@@ -36,74 +37,108 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [showActions, setShowActions] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
 
+  useEffect(() => {
+    if (!showActions && !showUserMenu) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowActions(false);
+        setShowUserMenu(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showActions, showUserMenu]);
+
   const tabs = [
-    { id: 'home', label: 'Home', icon: <Home className="w-4 h-4" /> },
-    { id: 'tasks', label: 'Tasks', icon: <ListTodo className="w-4 h-4" /> },
-    { id: 'study', label: 'Study', icon: <GraduationCap className="w-4 h-4" /> },
-    { id: 'fitness', label: 'Fitness', icon: <Dumbbell className="w-4 h-4" /> },
+    { id: 'home', label: t('nav.home'), icon: <Home className="w-4 h-4" /> },
+    { id: 'tasks', label: t('nav.tasks'), icon: <ListTodo className="w-4 h-4" /> },
+    { id: 'study', label: pickText('Učenje', 'Study'), icon: <GraduationCap className="w-4 h-4" /> },
+    { id: 'fitness', label: t('nav.fitness'), icon: <Dumbbell className="w-4 h-4" /> },
   ];
 
   const isGuest = currentUser?.isGuest || currentUser?.isLocal;
+  const iconButton = isLight
+    ? 'bg-black/[0.04] text-stone-600 hover:bg-black/[0.07] hover:text-stone-800'
+    : 'bg-white/[0.05] text-white/55 hover:bg-white/[0.09] hover:text-white/80';
+  const menuSurface = isLight
+    ? 'bg-white shadow-[0_12px_32px_rgba(26,25,23,0.12)] border-black/[0.06]'
+    : 'bg-[#191817] border-white/[0.07]';
+  const menuItem = isLight
+    ? 'text-stone-700 hover:bg-black/[0.04]'
+    : 'text-white/80 hover:bg-white/[0.05]';
 
   return (
     <header
       className={`sticky top-[var(--statusbar-total)] z-40 ${
-        isLight ? 'bg-white/80' : 'bg-[#0b0a09]/80'
+        isLight ? 'bg-[#faf9f6]/85' : 'bg-[#0b0a09]/85'
       } backdrop-blur-2xl`}
       style={{
         boxShadow: isLight
-          ? '0 1px 0 rgba(0,0,0,0.04)'
-          : '0 1px 0 rgba(255,255,255,0.04)',
+          ? '0 1px 0 rgba(26,25,23,0.06)'
+          : '0 1px 0 rgba(255,255,255,0.05)',
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2 min-h-14">
           {/* Logo */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-[#c6a667] flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => onViewChange('home')}
+            className="flex items-center gap-2.5 shrink-0 rounded-lg focus-brand"
+            aria-label={pickText('DoIT — početna', 'DoIT — home')}
+          >
+            <span className="w-8 h-8 rounded-lg bg-[#c6a667] flex items-center justify-center">
               <span className="text-[15px] font-heading font-semibold text-[#14120e] leading-none">D</span>
-            </div>
-            <span className={`text-sm font-heading font-medium tracking-wide ${isLight ? 'text-gray-900' : 'text-white'}`}>
+            </span>
+            <span className={`text-sm font-heading font-medium tracking-wide ${isLight ? 'text-[#1a1917]' : 'text-[#f5f2ec]'}`}>
               DoIT
             </span>
-          </div>
+          </button>
 
           {/* Center Nav — na uskom desktop prozoru prelazi u drugi red i skroluje */}
-          <nav className={`order-last w-full md:order-none md:w-auto max-w-full overflow-x-auto scrollbar-none flex gap-0.5 p-1 rounded-xl ${isLight ? 'bg-black/[0.04]' : 'bg-white/[0.03]'}`}>
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => onViewChange(tab.id)}
-                className={`shrink-0 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
-                  currentView === tab.id
-                    ? isLight
-                      ? 'bg-white text-gray-900 shadow-[0_1px_2px_rgba(0,0,0,0.05)]'
-                      : 'bg-white/[0.08] text-white'
-                    : isLight
-                      ? 'text-gray-400 hover:text-gray-600'
-                      : 'text-white/35 hover:text-white/55'
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            ))}
+          <nav
+            aria-label={pickText('Glavna navigacija', 'Main navigation')}
+            className={`order-last w-full md:order-none md:w-auto max-w-full overflow-x-auto scrollbar-none flex gap-0.5 p-1 rounded-xl ${
+              isLight ? 'bg-black/[0.04]' : 'bg-white/[0.035]'
+            }`}
+          >
+            {tabs.map((tab) => {
+              const active = currentView === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onViewChange(tab.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`shrink-0 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                    active
+                      ? isLight
+                        ? 'bg-white text-[#1a1917] font-semibold shadow-[0_1px_2px_rgba(26,25,23,0.07)]'
+                        : 'bg-white/[0.09] text-[#f5f2ec] font-semibold'
+                      : isLight
+                        ? 'text-stone-500 font-medium hover:text-stone-800 hover:bg-black/[0.03]'
+                        : 'text-white/55 font-medium hover:text-white/85 hover:bg-white/[0.04]'
+                  }`}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              );
+            })}
           </nav>
 
           {/* Right Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Notifications */}
             <button
+              type="button"
               onClick={onOpenNotifications}
-              className={`relative w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
-                isLight
-                  ? 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-                  : 'bg-white/5 text-white/40 hover:bg-white/10'
-              }`}
+              aria-label={pickText('Obaveštenja', 'Notifications')}
+              className={`relative w-9 h-9 rounded-xl flex items-center justify-center transition-all ${iconButton}`}
             >
-              <Bell className="w-4 h-4" />
+              <Bell className="w-[17px] h-[17px]" />
               {unreadNotifsCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#c6a667] text-[#0b0a09] text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#c6a667] text-[#14120e] text-[9px] font-bold flex items-center justify-center">
                   {unreadNotifsCount > 9 ? '9+' : unreadNotifsCount}
                 </span>
               )}
@@ -111,40 +146,40 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Docs */}
             <button
+              type="button"
               onClick={onOpenDocs}
-              className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
-                isLight
-                  ? 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-                  : 'bg-white/5 text-white/40 hover:bg-white/10'
-              }`}
+              aria-label={pickText('Dokumentacija', 'Docs')}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${iconButton}`}
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-[17px] h-[17px]" />
             </button>
 
-            {/* Settings */}
+            {/* Settings — zadržan literalni aria-label zbog testova i pristupačnosti */}
             <button
+              type="button"
               onClick={() => onViewChange('settings')}
               aria-label="Settings"
-              title="Settings"
+              title={t('settings.title')}
               aria-current={currentView === 'settings' ? 'page' : undefined}
-              className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
+              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
                 currentView === 'settings'
                   ? isLight
                     ? 'bg-[#c6a667]/15 text-[#7a6233]'
                     : 'bg-[#c6a667]/15 text-[#c6a667]'
-                  : isLight
-                    ? 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-                    : 'bg-white/5 text-white/40 hover:bg-white/10'
+                  : iconButton
               }`}
             >
-              <SettingsIcon className="w-4 h-4" />
+              <SettingsIcon className="w-[17px] h-[17px]" />
             </button>
 
             {/* FAB */}
             <div className="relative">
               <button
+                type="button"
                 onClick={() => setShowActions(!showActions)}
-                className="w-8 h-8 rounded-lg bg-[#c6a667] hover:bg-[#d0b078] flex items-center justify-center transition-all active:scale-95"
+                aria-label={pickText('Brze akcije', 'Quick actions')}
+                aria-expanded={showActions}
+                className="w-9 h-9 rounded-lg bg-[#c6a667] hover:bg-[#d0b078] flex items-center justify-center transition-all active:scale-95"
               >
                 <Plus className={`w-4 h-4 text-[#14120e] transition-transform ${showActions ? 'rotate-45' : ''}`} />
               </button>
@@ -153,26 +188,22 @@ export const Navbar: React.FC<NavbarProps> = ({
               {showActions && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowActions(false)} />
-                  <div className={`absolute right-0 top-12 z-50 w-48 py-2 rounded-xl border ${
-                    isLight ? 'bg-white shadow-lg shadow-black/8 border-gray-100' : 'bg-[#191817] border-white/5'
-                  }`}>
+                  <div className={`absolute right-0 top-11 z-50 w-52 py-2 rounded-xl border ${menuSurface}`}>
                     <button
+                      type="button"
                       onClick={() => { onOpenNewTask(); setShowActions(false); }}
-                      className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium ${
-                        isLight ? 'text-gray-700 hover:bg-gray-50' : 'text-white/80 hover:bg-white/5'
-                      }`}
+                      className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium ${menuItem}`}
                     >
                       <ListTodo className="w-4 h-4 text-[#c6a667]" />
-                      New Task
+                      {pickText('Novi zadatak', 'New Task')}
                     </button>
                     <button
+                      type="button"
                       onClick={() => { onLogWorkout(); setShowActions(false); }}
-                      className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium ${
-                        isLight ? 'text-gray-700 hover:bg-gray-50' : 'text-white/80 hover:bg-white/5'
-                      }`}
+                      className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium ${menuItem}`}
                     >
                       <Flame className="w-4 h-4 text-[#c6a667]" />
-                      Workout Mode
+                      {pickText('Trening', 'Workout Mode')}
                     </button>
                   </div>
                 </>
@@ -181,23 +212,28 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Theme Toggle */}
             <button
+              type="button"
               onClick={onToggleTheme}
-              className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
+              aria-label={isLight ? pickText('Tamna tema', 'Dark theme') : pickText('Svetla tema', 'Light theme')}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
                 isLight
                   ? 'bg-[#c6a667]/12 text-[#7a6233] hover:bg-[#c6a667]/20'
-                  : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/70'
+                  : 'bg-white/[0.05] text-white/55 hover:bg-white/[0.09] hover:text-white/80'
               }`}
             >
-              {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+              {isLight ? <Moon className="w-[17px] h-[17px]" /> : <Sun className="w-[17px] h-[17px]" />}
             </button>
 
             {/* User */}
             {currentUser && !isGuest ? (
               <div className="relative">
                 <button
+                  type="button"
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold ${
-                    isLight ? 'bg-gray-100 text-gray-700' : 'bg-white/10 text-white/70'
+                  aria-label={pickText('Korisnički meni', 'User menu')}
+                  aria-expanded={showUserMenu}
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold ${
+                    isLight ? 'bg-black/[0.05] text-stone-700 hover:bg-black/[0.08]' : 'bg-white/[0.08] text-white/75 hover:bg-white/[0.12]'
                   }`}
                 >
                   {currentUser.displayName?.[0]?.toUpperCase() || 'U'}
@@ -206,28 +242,33 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {showUserMenu && (
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setShowUserMenu(false)} />
-                    <div className={`absolute right-0 top-12 z-50 w-56 py-2 rounded-xl border ${
-                      isLight ? 'bg-white shadow-lg shadow-black/8 border-gray-100' : 'bg-[#191817] border-white/5'
-                    }`}>
-                      <div className={`px-4 py-2 border-b ${isLight ? 'border-gray-100' : 'border-white/5'}`}>
-                        <p className={`text-xs font-semibold ${isLight ? 'text-gray-900' : 'text-white'}`}>{currentUser.displayName || 'User'}</p>
-                        <p className={`text-[10px] mt-0.5 ${isLight ? 'text-gray-400' : 'text-white/30'}`}>{currentUser.email}</p>
+                    <div className={`absolute right-0 top-11 z-50 w-60 py-2 rounded-xl border ${menuSurface}`}>
+                      <div className={`px-4 py-2 border-b ${isLight ? 'border-black/[0.05]' : 'border-white/[0.06]'}`}>
+                        <p className={`text-xs font-semibold ${isLight ? 'text-[#1a1917]' : 'text-[#f5f2ec]'}`}>
+                          {currentUser.displayName || pickText('Korisnik', 'User')}
+                        </p>
+                        <p className={`text-[10px] mt-0.5 truncate ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
+                          {currentUser.email}
+                        </p>
                       </div>
                       {isGuest && (
                         <button
+                          type="button"
                           onClick={() => { onOpenAuth(); setShowUserMenu(false); }}
-                          className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium ${
-                            isLight ? 'text-gray-700 hover:bg-gray-50' : 'text-white/80 hover:bg-white/5'
-                          }`}
+                          className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium ${menuItem}`}
                         >
                           <User className="w-4 h-4 text-[#c6a667]" />
-                          Sign In / Sign Up
+                          {pickText('Prijavi se / Registruj se', 'Sign In / Sign Up')}
                         </button>
                       )}
-                      <div className={`px-4 py-1.5 flex items-center gap-2 ${isLight ? 'text-gray-400' : 'text-white/20'}`}>
+                      <div className={`px-4 py-1.5 flex items-center gap-2 ${isLight ? 'text-stone-500' : 'text-white/40'}`}>
                         <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-[#7f9c78]' : 'bg-[#c24b3e]'}`}></span>
-                        <span className="text-[10px]">{isOnline ? 'Online' : 'Offline'}</span>
-                        {lastSyncTime && <span className="text-[10px] ml-auto">Synced {lastSyncTime}</span>}
+                        <span className="text-[10px]">{isOnline ? pickText('Na mreži', 'Online') : pickText('Bez mreže', 'Offline')}</span>
+                        {lastSyncTime && (
+                          <span className="text-[10px] ml-auto">
+                            {pickText('Sinhronizovano', 'Synced')} {lastSyncTime}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </>
@@ -235,11 +276,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             ) : (
               <button
+                type="button"
                 onClick={onOpenAuth}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#c6a667]/30 text-[#c6a667] text-xs font-medium hover:bg-[#c6a667]/10 transition-all"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
+                  isLight
+                    ? 'border-[#c6a667]/45 text-[#7a6233] hover:bg-[#c6a667]/10'
+                    : 'border-[#c6a667]/35 text-[#c6a667] hover:bg-[#c6a667]/10'
+                }`}
               >
                 <LogOut className="w-3.5 h-3.5" />
-                Sign In
+                {pickText('Prijavi se', 'Sign In')}
               </button>
             )}
           </div>
