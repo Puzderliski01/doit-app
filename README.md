@@ -86,3 +86,7 @@ Bez naloga (guest mode) kuća radi lokalno (demo "Stan na Vračaru": Ana 🦩, M
 - Kuća modul: lokal je `sr-Latn-RS` (latinica)
 - Git repo: ovaj projekat (ranije u podfolderu `DoIT/`) — remote: `github.com/Puzderliski01/doit-app`
 - Stari Next.js prototip "Naša kuća" sačuvan je u `archive/` (ne kompajlija se, ne ulazi u build)
+
+## Licenca
+
+Sva prava zadržana — vidi [`LICENSE`](LICENSE). Izvorni kod je javan radi uvida; korišćenje, kopiranje, izmena i distribucija van GitHub Terms of Service nisu dozvoljeni bez pisane dozvole autora.
