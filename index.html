@@ -1,40 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="sr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="DoIT" />
-    <link rel="apple-touch-icon" href="/logo1.jpg" />
+    <meta name="application-name" content="DoIT" />
     <meta name="theme-color" content="#0B0A09" />
-    <link rel="icon" type="image/jpeg" sizes="32x32" href="/logo1.jpg" />
-    <link rel="icon" type="image/jpeg" sizes="16x16" href="/logo1.jpg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>DoIT — Task Management Suite</title>
-    <meta name="description" content="Modern task management app with priority matrices, deadline tracking, fitness tracking, AI insights, and cloud sync. Available in 10 languages." />
+    <link rel="canonical" href="https://doit-app.vercel.app/" />
+    <title>DoIT — Zadaci, kuća i trening</title>
+    <meta name="description" content="DoIT spaja pametne zadatke, kućne smene, trening i učenje u jedan miran interfejs. Besplatno, bez reklama — na webu i Androidu." />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="DoIT — Task Management Suite" />
-    <meta property="og:description" content="Modern task management with priority matrices, deadline tracking, fitness tracking, AI insights, and cloud sync." />
-    <meta property="og:image" content="/logo1.jpg" />
-    <meta property="og:url" content="https://doit-app.web.app" />
+    <meta property="og:locale" content="sr_RS" />
     <meta property="og:site_name" content="DoIT" />
+    <meta property="og:title" content="DoIT — Zadaci, kuća i trening na jednom mestu" />
+    <meta property="og:description" content="Pametni zadaci, kuća i smene, trening i ishrana, učenje i fokus — sve u jednoj aplikaciji. Bez reklama." />
+    <meta property="og:url" content="https://doit-app.vercel.app/" />
+    <meta property="og:image" content="https://doit-app.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DoIT — Zadaci, kuća i trening — na jednom mestu." />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DoIT — Task Management Suite" />
-    <meta name="twitter:description" content="Modern task management with priority matrices, deadline tracking, fitness tracking, AI insights, and cloud sync." />
-    <meta name="twitter:image" content="/logo1.jpg" />
+    <meta name="twitter:title" content="DoIT — Zadaci, kuća i trening na jednom mestu" />
+    <meta name="twitter:description" content="Pametni zadaci, kuća i smene, trening i ishrana, učenje i fokus — sve u jednoj aplikaciji. Bez reklama." />
+    <meta name="twitter:image" content="https://doit-app.vercel.app/og-image.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="antialiased">
     <div id="root"></div>
-    <noscript>You need to enable JavaScript to run DoIT.</noscript>
+    <noscript>DoIT aplikacija radi uz JavaScript. Uključi JavaScript u pregledaču da bi nastavio.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

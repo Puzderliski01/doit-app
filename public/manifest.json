@@ -1,25 +1,40 @@
 {
-  "name": "DoIT - Task Management Suite",
+  "name": "DoIT — Zadaci, kuća i trening",
   "short_name": "DoIT",
-  "description": "Ultra-luxurious, high-performance task management application with Firebase sync",
+  "description": "Zadaci, kuća i trening — na jednom mestu. Bez reklama, tvoji podaci ostaju tvoji.",
+  "lang": "sr",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#050508",
-  "theme_color": "#3da578",
+  "background_color": "#0B0A09",
+  "theme_color": "#0B0A09",
   "orientation": "portrait-primary",
-  "categories": ["productivity", "business"],
+  "categories": ["productivity", "lifestyle"],
   "icons": [
     {
-      "src": "/logo1.jpg",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/logo1.jpg",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

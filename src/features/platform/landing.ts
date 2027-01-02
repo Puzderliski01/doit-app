@@ -57,6 +57,7 @@ export const LANDING_TEXT = {
     'DoIT spaja lične zadatke, kućne smene i fitnes u jedan miran, brz interfejs. Radi na webu bez instalacije, a kao aplikacija stiže na Android.',
   footnote: 'Android APK · iOS u pripremi · web radi u svakom pretraživaču',
   loginLink: 'Prijavi se',
+  privacyLink: 'Politika privatnosti',
 } as const;
 
 /** Da li dati hash predstavlja landing rutu. Query se ignoriše. */

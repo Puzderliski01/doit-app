@@ -1,12 +1,15 @@
 // DoIT Service Worker — Push Notifications & Offline Caching
-const CACHE_NAME = 'doit-v3';
+const CACHE_NAME = 'doit-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/privacy.html',
   '/manifest.json',
   '/favicon-32x32.png',
   '/favicon-16x16.png',
   '/apple-touch-icon.png',
+  '/icon-192.png',
+  '/icon-512.png',
 ];
 
 // Install — precache static assets

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Capacitor } from '@capacitor/core';
 import {
   LogIn,
   UserPlus,
-  Sparkles,
   User as UserIcon,
   Mail,
   Lock,
@@ -12,12 +12,10 @@ import {
   ArrowRight,
   CloudOff,
   Dumbbell,
+  Home,
   ListChecks,
-  Apple,
   Target,
-  Zap,
-  Trophy,
-  Flame,
+  Globe,
 } from 'lucide-react';
 import {
   signInWithGoogle,
@@ -29,26 +27,35 @@ import { AuthUser } from '../types';
 import { haptic } from '../utils/haptics';
 import {
   APP_DOWNLOAD_URL,
-  LANDING_ACTION_LABELS,
   LANDING_HASH,
 } from '../features/platform/landing';
+import { privacyUrl } from '../features/brand/brand';
+import { BrandMark } from './BrandMark';
+import { getLanguage, setLanguage } from '../i18n';
+import {
+  LOGIN_COPY,
+  authMethodsFor,
+  mapAuthError,
+  pickLoginLanguage,
+  type LoginLanguage,
+} from '../features/auth/loginCopy';
 
 interface LoginPageProps {
   onAuthSuccess: (user: AuthUser) => void;
   onContinueGuest: () => void;
 }
 
-const features = [
-  { icon: ListChecks, label: 'Smart Tasks', color: 'text-[#c6a667]' },
-  { icon: Dumbbell, label: 'Track Workouts', color: 'text-indigo-400' },
-  { icon: Apple, label: 'Meal Plans', color: 'text-emerald-400' },
-  { icon: Trophy, label: 'Leaderboards', color: 'text-rose-400' },
-];
+const FEATURE_ICONS = [ListChecks, Home, Dumbbell, Target];
 
 export const LoginPage: React.FC<LoginPageProps> = ({
   onAuthSuccess,
   onContinueGuest,
 }) => {
+  const [lang, setLangState] = useState<LoginLanguage>(() => pickLoginLanguage(getLanguage()));
+  const copy = LOGIN_COPY[lang];
+  const isNative = Capacitor.isNativePlatform();
+  const methods = authMethodsFor({ isNative });
+
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -57,6 +64,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [showEmailForm, setShowEmailForm] = useState(false);
+
+  const switchLanguage = (next: LoginLanguage) => {
+    haptic.lightTap();
+    setLangState(next);
+    setLanguage(next);
+    setError(null);
+  };
 
   const handleGoogleSignIn = async () => {
     try {
@@ -72,16 +86,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         isLocal: false,
         isGuest: false,
       };
-      setSuccessMsg(`Welcome, ${user.displayName || user.email}!`);
+      setSuccessMsg(copy.welcomeBack(user.displayName || user.email || ''));
       saveLocalAuthSession(authUser);
       setTimeout(() => onAuthSuccess(authUser), 500);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Google Sign In Error:', err);
-      if (err.code === 'auth/operation-not-allowed') {
-        setError('Google Sign-In is not enabled in Firebase Console. Try email sign-in.');
-      } else {
-        setError(err.message || 'Google Sign-In was cancelled or failed.');
-      }
+      setError(mapAuthError(err as { code?: string }, lang));
     } finally {
       setLoading(false);
     }
@@ -90,7 +100,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
-      setError('Please enter both email and password.');
+      setError(copy.errors.missingFields);
+      return;
+    }
+    if (mode === 'signup' && password.length < 6) {
+      setError(copy.errors.passwordMin);
       return;
     }
 
@@ -110,7 +124,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           isLocal: false,
           isGuest: false,
         };
-        setSuccessMsg(`Welcome back, ${authUser.displayName}!`);
+        setSuccessMsg(copy.welcomeBack(authUser.displayName || ''));
       } else {
         const user = await registerWithEmail(email, password, displayName);
         authUser = {
@@ -121,24 +135,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           isLocal: false,
           isGuest: false,
         };
-        setSuccessMsg(`Account created! Welcome, ${authUser.displayName}!`);
+        setSuccessMsg(copy.accountCreated(authUser.displayName || ''));
       }
 
       saveLocalAuthSession(authUser);
       setTimeout(() => onAuthSuccess(authUser), 500);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Auth error:', err);
-      if (err.code === 'auth/operation-not-allowed') {
-        setError('Email sign-in is disabled in Firebase Console.');
-      } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') {
-        setError('Invalid email or password.');
-      } else if (err.code === 'auth/email-already-in-use') {
-        setError('This email is already registered. Try signing in.');
-      } else if (err.code === 'auth/weak-password') {
-        setError('Password should be at least 6 characters.');
-      } else {
-        setError(err.message || 'Something went wrong.');
-      }
+      setError(mapAuthError(err as { code?: string }, lang));
     } finally {
       setLoading(false);
     }
@@ -149,7 +153,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
     const guestUser: AuthUser = {
       uid: 'guest_user',
       email: null,
-      displayName: 'Guest',
+      displayName: copy.guestName,
       photoURL: null,
       isLocal: true,
       isGuest: true,
@@ -160,6 +164,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
   return (
     <div className="min-h-screen w-full bg-[#0b0a09] text-white flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden selection:bg-[#c6a667]/30 selection:text-[#e8d7ae]">
+      {/* Jezik */}
+      <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+        {(['sr', 'en'] as const).map((code) => (
+          <button
+            key={code}
+            type="button"
+            onClick={() => switchLanguage(code)}
+            aria-pressed={lang === code}
+            className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+              lang === code ? 'bg-[#c6a667] text-[#14120e]' : 'text-white/45 hover:text-white/80'
+            }`}
+          >
+            {code}
+          </button>
+        ))}
+      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -168,18 +188,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         className="w-full max-w-[400px] z-10 space-y-4 my-auto"
       >
         {/* Hero */}
-        <div className="text-center space-y-4 pt-4">
+        <div className="text-center space-y-4 pt-8">
           <motion.div
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.1, type: 'spring', damping: 18 }}
-            className="w-24 h-24 mx-auto rounded-[28px] overflow-hidden shadow-2xl shadow-black/40"
+            className="flex justify-center"
           >
-            <img
-              src="/logo1.jpg"
-              alt="DoIT"
-              className="w-full h-full object-cover"
-            />
+            <BrandMark size={88} />
           </motion.div>
 
           <div>
@@ -187,7 +203,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-4xl font-black tracking-tight"
+              className="font-heading text-4xl font-semibold tracking-tight"
             >
               Do<span className="text-[#c6a667]">IT</span>
             </motion.h1>
@@ -195,9 +211,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
-              className="text-sm text-white/45 mt-1 font-medium"
+              className="text-sm text-white/45 mt-1.5 font-medium"
             >
-              Tasks. Fitness. Nutrition. All in one.
+              {copy.heroTagline}
             </motion.p>
           </div>
 
@@ -208,18 +224,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             transition={{ delay: 0.35 }}
             className="flex items-center justify-center gap-2 flex-wrap"
           >
-            {features.map((f, i) => (
-              <motion.div
-                key={f.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4 + i * 0.06 }}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06]"
-              >
-                <f.icon className={`w-3 h-3 ${f.color}`} />
-                <span className="text-[10px] text-white/50 font-medium">{f.label}</span>
-              </motion.div>
-            ))}
+            {copy.features.map((label, i) => {
+              const Icon = FEATURE_ICONS[i] ?? ListChecks;
+              return (
+                <motion.div
+                  key={label}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.4 + i * 0.06 }}
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06]"
+                >
+                  <Icon className="w-3 h-3 text-[#c6a667]" />
+                  <span className="text-[10px] text-white/55 font-medium">{label}</span>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </div>
 
@@ -260,38 +279,48 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             )}
           </AnimatePresence>
 
-          {/* Google Button */}
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-2xl bg-white hover:bg-white/95 text-black font-semibold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50"
-          >
-            <svg className="w-5 h-5" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-            </svg>
-            Continue with Google
-          </button>
+          {/* Google: web samo — u native WebView-u popup/redirect nije pouzdan */}
+          {methods.google ? (
+            <>
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                disabled={loading}
+                className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-2xl bg-white hover:bg-white/95 text-black font-semibold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                </svg>
+                {copy.googleButton}
+              </button>
 
-          {/* Divider */}
-          <div className="flex items-center gap-3">
-            <div className="flex-1 h-px bg-white/[0.06]" />
-            <span className="text-[11px] uppercase tracking-widest text-white/25 font-semibold">or</span>
-            <div className="flex-1 h-px bg-white/[0.06]" />
-          </div>
+              <div className="flex items-center gap-3">
+                <div className="flex-1 h-px bg-white/[0.06]" />
+                <span className="text-[11px] uppercase tracking-widest text-white/25 font-semibold">
+                  {copy.orDivider}
+                </span>
+                <div className="flex-1 h-px bg-white/[0.06]" />
+              </div>
+            </>
+          ) : (
+            <p className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-[11px] leading-relaxed text-white/40">
+              <Globe className="w-3.5 h-3.5 text-[#c6a667] shrink-0 mt-0.5" />
+              {copy.nativeGoogleNote}
+            </p>
+          )}
 
           {/* Email toggle */}
           {!showEmailForm ? (
             <button
               type="button"
-              onClick={() => setShowEmailForm(true)}
+              onClick={() => { haptic.lightTap(); setShowEmailForm(true); }}
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-white/60 text-sm font-semibold transition-all cursor-pointer"
             >
               <Mail className="w-4 h-4" />
-              Continue with Email
+              {copy.emailButton}
             </button>
           ) : (
             <motion.form
@@ -311,7 +340,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                       : 'text-white/50 hover:text-white'
                   }`}
                 >
-                  Sign In
+                  {copy.signInTab}
                 </button>
                 <button
                   type="button"
@@ -322,7 +351,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                       : 'text-white/50 hover:text-white'
                   }`}
                 >
-                  Sign Up
+                  {copy.signUpTab}
                 </button>
               </div>
 
@@ -333,7 +362,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     type="text"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="Your name"
+                    placeholder={copy.namePlaceholder}
+                    autoComplete="name"
                     className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#c6a667]/60 transition-colors"
                   />
                 </div>
@@ -346,7 +376,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email address"
+                  placeholder={copy.emailPlaceholder}
+                  autoComplete="email"
                   className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#c6a667]/60 transition-colors"
                 />
               </div>
@@ -359,7 +390,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password"
+                  placeholder={copy.passwordPlaceholder}
+                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
                   className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#c6a667]/60 transition-colors"
                 />
               </div>
@@ -374,7 +406,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 ) : (
                   <>
                     {mode === 'signin' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
-                    {mode === 'signin' ? 'Sign In' : 'Create Account'}
+                    {mode === 'signin' ? copy.submitSignIn : copy.submitSignUp}
                   </>
                 )}
               </button>
@@ -385,9 +417,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 className="w-full text-center text-[11px] text-white/35 hover:text-white/60 transition-colors cursor-pointer"
               >
                 {mode === 'signin' ? (
-                  <>Don't have an account? <span className="text-[#c6a667] font-semibold">Sign Up</span></>
+                  <>{copy.noAccount} <span className="text-[#c6a667] font-semibold">{copy.signUpLink}</span></>
                 ) : (
-                  <>Already have an account? <span className="text-[#c6a667] font-semibold">Sign In</span></>
+                  <>{copy.hasAccount} <span className="text-[#c6a667] font-semibold">{copy.signInLink}</span></>
                 )}
               </button>
             </motion.form>
@@ -407,11 +439,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                Guest Mode
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/[0.06] text-white/50 font-mono">Local</span>
+                {copy.guestTitle}
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/[0.06] text-white/50 font-mono">
+                  {copy.guestBadge}
+                </span>
               </h3>
               <p className="text-[11px] text-white/40">
-                Try everything offline. No cloud sync.
+                {copy.guestDesc}
               </p>
             </div>
           </div>
@@ -420,13 +454,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             onClick={handleGuestEntry}
             className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] active:scale-[0.99] text-white/70 font-semibold text-xs transition-all border border-white/[0.06] cursor-pointer"
           >
-            Continue as Guest
+            {copy.guestButton}
             <ArrowRight className="w-3.5 h-3.5 text-white/40" />
           </button>
         </motion.div>
 
-        {/* Faza 5 / 1: web landing — Preuzmi app / otvori web varijantu */}
-        <div className="mt-4 flex items-center justify-center gap-4 text-[11px] text-white/35">
+        {/* Landing + pravni linkovi */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] text-white/35">
           <button
             type="button"
             onClick={() => {
@@ -435,17 +469,30 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             }}
             className="font-semibold text-white/45 hover:text-white/75 transition-colors cursor-pointer"
           >
-            Šta je DoIT?
+            {copy.whatIs}
           </button>
           <span className="text-white/15">·</span>
           <a
-            href={APP_DOWNLOAD_URL}
+            href={privacyUrl(isNative)}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-white/45 hover:text-white/75 transition-colors"
           >
-            {LANDING_ACTION_LABELS.download}
+            {copy.privacy}
           </a>
+          {!isNative && (
+            <>
+              <span className="text-white/15">·</span>
+              <a
+                href={APP_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white/45 hover:text-white/75 transition-colors"
+              >
+                {copy.download}
+              </a>
+            </>
+          )}
         </div>
       </motion.div>
     </div>

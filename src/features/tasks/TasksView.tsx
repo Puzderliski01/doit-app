@@ -757,13 +757,13 @@ export function TasksView({
           {!currentUser || (currentUser as AuthUser).isGuest ? (
             <div className={`text-center py-16 rounded-2xl border ${theme === 'light' ? 'bg-white border-stone-200' : 'bg-white/5 border-white/10'}`}>
               <Users className={`w-16 h-16 mx-auto mb-4 ${theme === 'light' ? 'text-stone-300' : 'text-white/20'}`} />
-              <h2 className={`text-xl font-bold mb-2 ${theme === 'light' ? 'text-stone-900' : 'text-white'}`}>Groups</h2>
-              <p className={`text-sm mb-4 ${theme === 'light' ? 'text-stone-500' : 'text-white/50'}`}>Sign in to create and join groups</p>
+              <h2 className={`text-xl font-bold mb-2 ${theme === 'light' ? 'text-stone-900' : 'text-white'}`}>Grupe</h2>
+              <p className={`text-sm mb-4 ${theme === 'light' ? 'text-stone-500' : 'text-white/50'}`}>Prijavi se da napraviš i pridružiš se grupama.</p>
               <button
                 onClick={onOpenAuthModal}
                 className="px-6 py-3 rounded-xl bg-[#c6a667] text-[#14120e] font-semibold text-sm hover:bg-[#d0b078] active:scale-95 transition-all cursor-pointer"
               >
-                Sign In
+                Prijavi se
               </button>
             </div>
           ) : selectedGroup ? (
@@ -793,7 +793,7 @@ export function TasksView({
       {/* House View — Kuća: zadaci po smeni, lista za kupovinu, troškovi, bodovi */}
       {subView === 'house' && (
         <Suspense fallback={<div className="flex items-center justify-center p-12"><div className="text-sm text-neutral-400 dark:text-neutral-500">Loading...</div></div>}>
-          <HouseView theme={theme} onNotify={onHouseNotify} />
+          <HouseView theme={theme} onNotify={onHouseNotify} onOpenGroups={() => setSubView('groups')} />
         </Suspense>
       )}
     </div>

@@ -31,7 +31,7 @@ export const DailyBriefing: React.FC<DailyBriefingProps> = ({
   useEffect(() => {
     if (!isAIConfigured()) return;
     setAiLoading(true);
-    aiGenerateBriefing(tasks, fitnessStats || userProfile.fitnessStats, userProfile.language || 'en')
+    aiGenerateBriefing(tasks, fitnessStats || userProfile.fitnessStats, userProfile.language || 'sr')
       .then(setAiResult)
       .catch(() => {})
       .finally(() => setAiLoading(false));

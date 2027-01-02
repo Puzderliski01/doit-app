@@ -13,6 +13,7 @@ import { unifiedProfile, EMPTY_HOUSE_XP_SUMMARY, type HouseXPSummary } from '../
 import { isOverdue as checkOverdue, isDueToday, isDueThisWeek } from '../utils/dateHelpers';
 import { WeeklyPlanCard } from './WeeklyPlanCard';
 import { WeeklyInsightsCard } from './WeeklyInsightsCard';
+import { BrandMark } from './BrandMark';
 
 interface HomeScreenProps {
   theme: 'dark' | 'light';
@@ -272,7 +273,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="relative flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-3.5 mb-4">
-              <img src="/logo1.jpg" alt="DoIT" className="w-11 h-11 rounded-xl object-cover" />
+              <BrandMark size={44} />
               <div>
                 <h1 className={`text-xl sm:text-2xl font-medium tracking-tight ${isLight ? 'text-gray-900' : 'text-white'}`}>
                   {getGreeting()}, {userName || 'there'}
@@ -994,16 +995,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           transition={{ duration: 0.5 }}
           className={`text-center py-16 rounded-3xl ${isLight ? 'bg-white border border-black/[0.04]' : 'bg-white/[0.02] border border-white/[0.05]'}`}
         >
-          <img src="/logo1.jpg" alt="DoIT" className="w-14 h-14 rounded-2xl object-cover mx-auto mb-4" />
-          <p className={`text-lg font-heading font-medium ${isLight ? 'text-gray-900' : 'text-white'}`}>Welcome to DoIT</p>
+          <div className="mb-4 flex justify-center">
+            <BrandMark size={56} />
+          </div>
+          <p className={`text-lg font-heading font-medium ${isLight ? 'text-gray-900' : 'text-white'}`}>Dobrodošli u DoIT</p>
           <p className={`text-xs mt-2 max-w-[240px] mx-auto leading-relaxed ${isLight ? 'text-gray-400' : 'text-white/30'}`}>
-            Your personal task & fitness command center. Start by creating your first task.
+            Tvoj prostor za zadatke, kuću i trening. Počni prvim zadatkom.
           </p>
           <button
             onClick={onNewTask}
             className="mt-6 px-6 py-2.5 rounded-full bg-[#c6a667] text-[#14120e] font-semibold text-xs hover:bg-[#d0b078] active:scale-95 transition-all"
           >
-            Create First Task
+            Prvi zadatak
           </button>
         </motion.div>
       )}

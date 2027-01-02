@@ -1671,7 +1671,7 @@ const translations: Record<Language, TranslationKeys> = {
   },
 };
 
-let currentLanguage: Language = (localStorage.getItem('doit_language') as Language) || 'en';
+let currentLanguage: Language = (localStorage.getItem('doit_language') as Language) || 'sr';
 
 export function setLanguage(lang: Language) {
   currentLanguage = lang;

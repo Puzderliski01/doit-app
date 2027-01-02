@@ -15,6 +15,8 @@ import { isNativeRemindersSupported } from '../utils/nativeNotifications';
 import { NativeReminderSettings } from './NativeReminderSettings';
 import { PlanCard } from './PlanCard';
 import { AnalyticsCard } from './AnalyticsCard';
+import { BRAND, privacyUrl } from '../features/brand/brand';
+import { Capacitor } from '@capacitor/core';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface SettingsProps {
@@ -251,6 +253,20 @@ export const Settings: React.FC<SettingsProps> = ({
         <div className={`border-t pt-3 ${isLight ? 'border-black/[0.06]' : 'border-white/[0.06]'}`}>
           <AnalyticsCard theme={theme} />
         </div>
+        <a
+          href={privacyUrl(Capacitor.isNativePlatform())}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`flex items-center justify-between gap-2 border-t pt-3 text-xs font-semibold transition-colors cursor-pointer ${
+            isLight ? 'border-black/[0.06] text-stone-700 hover:text-[#7a6233]' : 'border-white/[0.06] text-white/75 hover:text-[#c6a667]'
+          }`}
+        >
+          <span className="flex items-center gap-2">
+            <Shield className="w-3.5 h-3.5" />
+            {BRAND.privacyTitle}
+          </span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </a>
       </Section>
 
       {/* Appearance */}
@@ -296,7 +312,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   onProfileUpdate({ language: lang.id });
                 }}
                 className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer text-left ${
-                  (userProfile.language || 'en') === lang.id
+                  (userProfile.language || 'sr') === lang.id
                     ? `border-[#c6a667] bg-[#c6a667]/10 ${isLight ? 'text-[#7a6233]' : 'text-[#c6a667]'}`
                     : isLight ? 'border-stone-200 text-stone-600 hover:border-stone-300' : 'border-white/10 text-white/60 hover:border-white/20'
                 }`}

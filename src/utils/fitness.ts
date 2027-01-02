@@ -242,7 +242,7 @@ export const DEFAULT_USER_PROFILE: UserProfile = {
   fitnessMode: false,
   fitnessStats: DEFAULT_FITNESS_STATS,
   weightUnit: 'kg',
-  language: 'en',
+  language: 'sr',
   onboardingCompleted: false,
   leaderboardPublic: false,
   showGroupTasksOnHome: true,

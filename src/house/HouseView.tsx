@@ -27,11 +27,14 @@ import type { HouseMember, HouseRepeat } from './types';
 import { haptic } from '../utils/haptics';
 import { consumePendingHouseTab, onHouseTabRequest, type HouseTabId } from './tabRequest';
 import { HouseCoachCard } from './HouseCoachCard';
+import { DEMO_HOUSE_NOTICE, isDemoHouse } from './demo';
 
 interface HouseViewProps {
   theme: 'dark' | 'light';
   /** Faza 4 / 3: in-app notifikacija (podsetnik iz Kuća coach kartice) */
   onNotify?: (title: string, message: string) => void;
+  /** Demo kuća: CTA vodi na tab Grupe (pravljenje/pridruživanje pravoj kući). */
+  onOpenGroups?: () => void;
 }
 
 /* ===== Mala UI pomoćna, u DoIT stilu ===== */
@@ -103,7 +106,7 @@ const HousePill = ({
 
 type HouseTab = HouseTabId;
 
-export const HouseView: React.FC<HouseViewProps> = ({ theme, onNotify }) => {
+export const HouseView: React.FC<HouseViewProps> = ({ theme, onNotify, onOpenGroups }) => {
   const isLight = theme === 'light';
   // Spoljni zahtev (Android shortcut „Lista za kupovinu") stiže pre mounta ili dok je view otvoren.
   const [tab, setTab] = useState<HouseTab>(() => consumePendingHouseTab() ?? 'danas');
@@ -120,6 +123,7 @@ export const HouseView: React.FC<HouseViewProps> = ({ theme, onNotify }) => {
   } = useHouse();
 
   const inputCls = isLight ? 'input-light' : 'input-dark';
+  const demo = isDemoHouse(s, houseId);
 
   const syncBadge =
     syncStatus === 'live'
@@ -145,6 +149,43 @@ export const HouseView: React.FC<HouseViewProps> = ({ theme, onNotify }) => {
         </div>
         <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${syncBadge.cls}`}>{syncBadge.text}</span>
       </div>
+
+      {demo && (
+        <div
+          data-testid="demo-house-banner"
+          className={`flex flex-col gap-3 rounded-2xl border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
+            isLight
+              ? 'border-[#c6a667]/35 bg-[#c6a667]/[0.09]'
+              : 'border-[#c6a667]/25 bg-[#c6a667]/[0.07]'
+          }`}
+        >
+          <div className="flex items-start gap-2.5">
+            <span className="mt-0.5 inline-flex shrink-0 items-center rounded-full bg-[#c6a667] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#14120e]">
+              {DEMO_HOUSE_NOTICE.badge}
+            </span>
+            <div>
+              <p className={`text-xs font-semibold ${isLight ? 'text-stone-900' : 'text-white/90'}`}>
+                {DEMO_HOUSE_NOTICE.title}
+              </p>
+              <p className={`mt-0.5 text-[11px] leading-relaxed ${isLight ? 'text-stone-600' : 'text-white/45'}`}>
+                {DEMO_HOUSE_NOTICE.description}
+              </p>
+            </div>
+          </div>
+          {onOpenGroups && (
+            <button
+              type="button"
+              onClick={() => {
+                haptic.lightTap();
+                onOpenGroups();
+              }}
+              className="shrink-0 self-start rounded-xl bg-[#c6a667] px-3.5 py-2 text-xs font-bold text-[#14120e] transition hover:bg-[#d0b078] active:scale-[0.98] sm:self-center cursor-pointer"
+            >
+              {DEMO_HOUSE_NOTICE.cta}
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="tab-group">
         {([
